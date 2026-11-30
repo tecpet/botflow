@@ -22,13 +22,14 @@ env:
   AWS_ROLE_ARN: "arn:aws:iam::280655931130:role/github-actions-oidc"
   EKS_CLUSTER: tecpet-development
   BUILDER_DEPLOYMENT: botflow-builder-deploy
+  VIEWER_DEPLOYMENT: botflow-viewer-deploy
 
 jobs:
   sync:
     name: Upload flows to the builder
     if: github.ref_name == 'dev' || github.ref_name == 'homolog'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     permissions:
       contents: "read"
       id-token: "write"
@@ -67,34 +68,37 @@ jobs:
       - name: Update kubeconfig
         run: aws eks update-kubeconfig --region "$AWS_REGION" --name "$EKS_CLUSTER"
 
-      # The builder must already run this commit's code: a builder without a
-      # block action drops its options from the flow. The builder deploy
-      # workflow runs on the same push, so wait until the deployed image is this
-      # commit or a newer one.
-      - name: Wait for the builder of this commit
+      # The builder and the viewer must already run this commit's code: a
+      # builder without a block action drops its options from the flow, and the
+      # viewer runs the published flow for the shop's clients. Their deploy
+      # workflows run on the same push, so wait until both deployed images are
+      # this commit or a newer one.
+      - name: Wait for the builder and viewer of this commit
         run: |
           deadline=$((SECONDS + 3600))
-          while true; do
-            image=$(kubectl get deployment "$BUILDER_DEPLOYMENT" -n "$NAMESPACE" \
-              -o jsonpath='{.spec.template.spec.containers[0].image}')
-            tag="${image##*:}"
-            if git merge-base --is-ancestor "$GITHUB_SHA" "$tag" 2>/dev/null; then
-              echo "builder com a imagem $tag"
-              break
-            fi
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::error::O builder de $FLOWS_ENV não recebeu o deploy de $GITHUB_SHA em 1h (imagem atual: $image)."
+          for deployment in "$BUILDER_DEPLOYMENT" "$VIEWER_DEPLOYMENT"; do
+            while true; do
+              image=$(kubectl get deployment "$deployment" -n "$NAMESPACE" \
+                -o jsonpath='{.spec.template.spec.containers[0].image}')
+              tag="${image##*:}"
+              if git merge-base --is-ancestor "$GITHUB_SHA" "$tag" 2>/dev/null; then
+                echo "$deployment com a imagem $tag"
+                break
+              fi
+              if [ "$SECONDS" -ge "$deadline" ]; then
+                echo "::error::$deployment de $FLOWS_ENV não recebeu o deploy de $GITHUB_SHA em 1h (imagem atual: $image). Veja se o workflow de deploy desse commit falhou (ex.: tag já existente no ECR, TP-6319)."
+                exit 1
+              fi
+              echo "$deployment ainda em $tag; aguardando o deploy de $GITHUB_SHA"
+              sleep 30
+            done
+            kubectl rollout status deployment/"$deployment" -n "$NAMESPACE" --timeout=15m
+            ready=$(kubectl get deployment "$deployment" -n "$NAMESPACE" -o jsonpath='{.status.readyReplicas}')
+            if [ "${ready:-0}" -lt 1 ]; then
+              echo "::error::$deployment de $FLOWS_ENV está com 0 réplicas (o KEDA desliga builder e viewer fora de 8h–20h, seg a sex). Rode de novo em horário comercial (Re-run jobs)."
               exit 1
             fi
-            echo "builder ainda em $tag; aguardando o deploy de $GITHUB_SHA"
-            sleep 30
           done
-          kubectl rollout status deployment/"$BUILDER_DEPLOYMENT" -n "$NAMESPACE" --timeout=15m
-          ready=$(kubectl get deployment "$BUILDER_DEPLOYMENT" -n "$NAMESPACE" -o jsonpath='{.status.readyReplicas}')
-          if [ "${ready:-0}" -lt 1 ]; then
-            echo "::error::O builder de $FLOWS_ENV está com 0 réplicas (o KEDA desliga fora de 8h–20h, seg a sex). Rode de novo em horário comercial (Re-run jobs)."
-            exit 1
-          fi
 
       - name: Upload flows
         run: bun flows/scripts/sync.ts --env "$FLOWS_ENV"

@@ -48,8 +48,9 @@ bloco vão junto com o JSON, então os links que apontam para um grupo continuam
 3. Abra o PR para `dev` ou `homolog` com os JSONs. No merge, o workflow sobe os fluxos.
 
 O código do bloco tem que chegar ao ambiente **antes ou junto** com o fluxo. Um builder sem a ação
-descarta as opções dela. O `sync.ts` recusa fluxo com ação que não existe no código da branch, e o
-workflow espera o deploy do builder do mesmo commit antes de subir.
+descarta as opções dela, e um viewer sem a ação não consegue rodar o fluxo publicado. O `sync.ts`
+recusa fluxo com ação que não existe no código da branch, e o workflow espera o deploy do builder e
+do viewer do mesmo commit antes de subir.
 
 ## O que acontece no merge
 
@@ -57,7 +58,9 @@ O workflow:
 
 1. confere os arquivos (`bun flows:sync --env <env> --check`: ids do ambiente, marcadores e ações
    do bloco);
-2. espera o builder do ambiente estar com a imagem do commit (ou uma mais nova);
+2. espera o builder e o viewer do ambiente estarem com a imagem do commit (ou uma mais nova). Os
+   workflows de deploy (`deploy-*-dev-aws.yml` na `dev`, `build-push-ecr-*.yml` na `homolog`) rodam
+   no mesmo push; se um deles falhar, este espera até 1h e falha (ver TP-6319);
 3. roda `bun flows:sync --env <env>`, que:
    - lê todos os fluxos antes de gravar e recusa se algum id aponta para um fluxo de outro nome ou de
      outro workspace;
@@ -69,8 +72,8 @@ Pontos de atenção:
 
 - **Edição direta no builder de dev ou homolog se perde.** Na próxima sincronização o fluxo volta a
   ser o do repo.
-- **Builder desligado fora do horário.** O KEDA deixa o builder com 0 réplicas fora de 8h–20h, seg a
-  sex. Fora desse horário o workflow falha com esse aviso; rode de novo (Re-run jobs) em horário
+- **Builder e viewer desligados fora do horário.** O KEDA deixa os dois com 0 réplicas fora de
+  8h–20h, seg a sex. Fora desse horário o workflow falha com esse aviso; rode de novo (Re-run jobs) em horário
   comercial.
 - O `workflow_dispatch` só aparece no GitHub quando o arquivo está na branch padrão (`main`, que é o
   espelho do Typebot). Para rodar à mão, use Re-run jobs ou o script local abaixo.
