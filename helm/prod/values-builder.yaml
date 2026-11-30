@@ -23,6 +23,8 @@ ingress:
 deployment:
   enabled: true
   terminationGracePeriodSeconds: 45
+  annotations:
+    karpenter.sh/do-not-disrupt: "true"
   containers:
     - name: botflow-builder
       image:
