@@ -1,0 +1,698 @@
+{
+  "name": "Encaminhar para atendente",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "hpuij5niqmfob4z9ymhv3j3b",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 810.85,
+        "y": 1467.9
+      },
+      "blocks": [
+        {
+          "id": "la4539i432t5xlcu3avurpi6",
+          "type": "tecpet-gateway",
+          "options": {
+            "credentialsId": "$credentials:tecpet-gateway",
+            "action": "Conversar com atendente",
+            "sessionId": "{{SessionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bpm6bceowvjq1mhso2tpv5k6",
+      "title": "Menu - Suporte humano",
+      "graphCoordinates": {
+        "x": 280.91,
+        "y": -6.01
+      },
+      "blocks": [
+        {
+          "id": "nhgezhdhbd288qmd9wpvzaje",
+          "type": "Code",
+          "options": {
+            "name": "Buscar menu de falar com atendente",
+            "content": "const HUMAN_SUPPORT = \"HUMAN_SUPPORT\";\n\nconst parse = (value) => {\n  if (typeof value !== \"string\") return value;\n  try {\n    return JSON.parse(value);\n  } catch (e) {\n    return value;\n  }\n};\n\nconst raw = parse({{Acoes.Menu.Valores}});\nconst menu = Array.isArray(raw) ? raw : raw ? [raw] : [];\n\nconst humanSupport = menu.map(parse).find((item) => {\n  if (!item) return false;\n  if (typeof item === \"string\") return item === HUMAN_SUPPORT;\n  return item.actionType === HUMAN_SUPPORT && item.enabled !== false;;\n});\n\nawait setVariable(\"Acao.Menu.Encaminhar.Atendente\", humanSupport ?? null);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "uyjype6zp7xyhncrb714rez6",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar Segmentos Ativos da Loja",
+            "shopSegments": "{{Funcionamento.Segmentos.Loja}}",
+            "chatbotActions": "{{Acoes.Menu.Valores}}",
+            "activeShopSegments": "vs3salal8msc9dt22n5sca9ak"
+          }
+        },
+        {
+          "id": "bkhr2yc9ja9mee8udczkzvq9",
+          "outgoingEdgeId": "ap2yd1m1g7xgl2qh55ggx9kf",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "u7imersij85euj02nn8om1il",
+              "outgoingEdgeId": "wbkmvo8ndghb8jegcal63y6j",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "c0s3oy72y2rj2b8decj2f9k6",
+                    "variableId": "vs3salal8msc9dt22n5sca9ak",
+                    "comparisonOperator": "Greater than",
+                    "value": "1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a73zxhw0iihah4xqmkofhpxy",
+      "title": "Ecolher segmento",
+      "graphCoordinates": {
+        "x": 800.69,
+        "y": 25.08
+      },
+      "blocks": [
+        {
+          "id": "ev8jo2mxe63mc0behshftcly",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "dd4n9hlz58tux8rbusiourin",
+              "outgoingEdgeId": "ar1iqzsmxfgzywcyjkmyl3dr",
+              "title": "Falar com atendente sobre Banho e Tosa",
+              "value": "PET_SHOP"
+            },
+            {
+              "id": "z4irh5spv4mo1p0w42lpolf8",
+              "outgoingEdgeId": "lshkojxikwo7xg7mtydtq6m2",
+              "title": "Falar com atendente sobre Clínica",
+              "value": "CLINIC"
+            }
+          ],
+          "options": {
+            "variableId": "eou0p9ygmbpsz1p8kmoph3x0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wcsayorkkwlaagvhy92pe2s1",
+      "title": "Verificar horário de funcionamento da loja",
+      "graphCoordinates": {
+        "x": 802,
+        "y": 488
+      },
+      "blocks": [
+        {
+          "id": "e36pmur2pc2y8dj7lkhiogtw",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar Tabela de Horário da Loja",
+            "shopSegments": "{{Funcionamento.Segmentos.Loja.Ativos}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "segment": "{{Segmento}}",
+            "isOpen": "hsromd6oll2g1el7i8v0tvvx"
+          }
+        },
+        {
+          "id": "at66nhg1w3f1tdpp1rgwmqpp",
+          "outgoingEdgeId": "t54dozf6e3a1opdovp6xe3um",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "acvmnv78qcq48rkca25j8vth",
+              "outgoingEdgeId": "exr15w9lejoof5ygmb15h7e0",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ojzqc58nn1hhdtvcyuw07ezq",
+                    "variableId": "hsromd6oll2g1el7i8v0tvvx",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camsivayxq21upsx81x3k0vw",
+      "title": "Mensagem fora do horário comercial",
+      "graphCoordinates": {
+        "x": 1497.52,
+        "y": 902.67
+      },
+      "blocks": [
+        {
+          "id": "mibs524wpzz8cc523q5qnd69",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ae81mokxd3u2cueevs7kyrvj",
+              "outgoingEdgeId": "q6dk5kfshphk9oddgkhmscto",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "r4csfhrqygmxz67gd4s056i8",
+                    "variableId": "l7y3d1zvrc6n8n77kcsl3stn",
+                    "comparisonOperator": "Equal to",
+                    "value": "null"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ppuk6mz52eczj2o0tb4c2c8y",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir configurações do fluxo - Info Collection",
+            "selectedMenuConfigurations": "{{Acao.Menu.Encaminhar.Atendente}}",
+            "onComercialTimeResponseMessage": "xhhe5wpjg2p3fexda5ptz0sh",
+            "outOfComercialTimeResponseMessage": "v10e590ttc4mj4pyvo2gzcfx"
+          }
+        },
+        {
+          "id": "n5ash3c58bl89cf4pyupnu0u",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{Mensagem.Fora.Horario.Comercial}}",
+            "clientId": "{{Cliente.Id}}",
+            "updatedMessage": "v10e590ttc4mj4pyvo2gzcfx"
+          }
+        },
+        {
+          "id": "qgql526an4j3mlrknzl0qsat",
+          "outgoingEdgeId": "rzdkyx83cy4xndzaxntyapru",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "yneqWIu23d",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Mensagem.Fora.Horario.Comercial}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbgfoidonw5f8i9cphuoyxjt",
+      "title": "Mensagem dentro do horário comercial",
+      "graphCoordinates": {
+        "x": 128.28,
+        "y": 910.19
+      },
+      "blocks": [
+        {
+          "id": "m8es1sgjuv0fz2pycuhnfyq0",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "kjqxcxo3ictyhtdyism9uma6",
+              "outgoingEdgeId": "tp2xkac4zh3t94usrzny5v53",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "r4csfhrqygmxz67gd4s056i8",
+                    "variableId": "l7y3d1zvrc6n8n77kcsl3stn",
+                    "comparisonOperator": "Equal to",
+                    "value": "null"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "jm69vvzt3beaakacrs3soi2b",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir configurações do fluxo - Info Collection",
+            "selectedMenuConfigurations": "{{Acao.Menu.Encaminhar.Atendente}}",
+            "onComercialTimeResponseMessage": "xhhe5wpjg2p3fexda5ptz0sh",
+            "outOfComercialTimeResponseMessage": "v10e590ttc4mj4pyvo2gzcfx"
+          }
+        },
+        {
+          "id": "qgds5kj78nnpetepsrjrqbag",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{Mensagem.Horario.Comercial}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "updatedMessage": "xhhe5wpjg2p3fexda5ptz0sh"
+          }
+        },
+        {
+          "id": "c5hbexvxi8hguy4zednj3fxa",
+          "outgoingEdgeId": "aefbra8ajjay8yunn6v2pmhg",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "alOsGalLel",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Mensagem.Horario.Comercial}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ywzrg42cvovrj0mf8d9tespo",
+      "title": "Menu - Agendamentos, Petshop, Clinica",
+      "graphCoordinates": {
+        "x": 1260.53,
+        "y": 489.92
+      },
+      "blocks": [
+        {
+          "id": "nc0t37ls3b380l4m3qhrl114",
+          "type": "Code",
+          "options": {
+            "name": "Buscar menu de falar com atendente",
+            "content": "const HUMAN_SUPPORT = \"HUMAN_SUPPORT\";\n\nconst parse = (value) => {\n  if (typeof value !== \"string\") return value;\n  try {\n    return JSON.parse(value);\n  } catch (e) {\n    return value;\n  }\n};\n\nconst raw = parse({{Acoes.Menu.Valores}});\nconst menu = Array.isArray(raw) ? raw : raw ? [raw] : [];\n\nconst humanSupport = menu.map(parse).find((item) => {\n  if (!item) return false;\n  if (typeof item === \"string\") return item === HUMAN_SUPPORT;\n  return item.actionType === HUMAN_SUPPORT && item.enabled !== false;;\n});\n\nawait setVariable(\"Acao.Menu.Encaminhar.Atendente\", humanSupport ?? null);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "t4gsr9kweiqpo5rl2uno1ptw",
+          "outgoingEdgeId": "dgkehsqvp4n8onhkdb8f0qpb",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar Tabela de Horário da Loja",
+            "shopSegments": "{{Funcionamento.Segmentos.Loja}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "segment": "{{Segmento}}",
+            "serviceSegment": "{{Segmento.Servico}}",
+            "isOpen": "hsromd6oll2g1el7i8v0tvvx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hpg5jkqvnl1ekuy31wwg9ri7",
+      "title": "Mensagem padrão fora do horário comercial",
+      "graphCoordinates": {
+        "x": 985.1,
+        "y": 1033.01
+      },
+      "blocks": [
+        {
+          "id": "jik9sra3t823usq343rfq4m2",
+          "outgoingEdgeId": "o3pdt3kbuisad217fmxcbiit",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "krW3kjInzm",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Olá! No momento estamos fora do nosso horário de atendimento. Mas não se preocupe: sua mensagem foi registrada e nossa equipe vai responder assim que possível"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mqmxjjnze047hjk6h5ce2ozw",
+      "title": "Mensagem padrão dentro do horário comercial",
+      "graphCoordinates": {
+        "x": 628.98,
+        "y": 1149.13
+      },
+      "blocks": [
+        {
+          "id": "chp2ut3276hcn33sl5345hkd",
+          "outgoingEdgeId": "qjv2ujizkfaadyp6ofdcgurc",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "krW3kjInzm",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Passando conversa para um atendente, aguarde..."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e0ry6a8g44gn9yd8ktwfht76",
+      "title": "Menu - Nova Ação",
+      "graphCoordinates": {
+        "x": 1266.59,
+        "y": 5.58
+      },
+      "blocks": [
+        {
+          "id": "aga3rsr5rct7rd0etfck8pdj",
+          "type": "Code",
+          "options": {
+            "name": "Buscar menu de falar com atendente",
+            "content": "const HUMAN_SUPPORT = \"HUMAN_SUPPORT\";\n\nconst parse = (value) => {\n  if (typeof value !== \"string\") return value;\n  try {\n    return JSON.parse(value);\n  } catch (e) {\n    return value;\n  }\n};\n\nconst raw = parse({{Acoes.Menu.Valores}});\nconst menu = Array.isArray(raw) ? raw : raw ? [raw] : [];\n\nconst humanSupport = menu.map(parse).find((item) => {\n  if (!item) return false;\n  if (typeof item === \"string\") return item === HUMAN_SUPPORT;\n  return item.actionType === HUMAN_SUPPORT && item.enabled !== false;;\n});\n\nawait setVariable(\"Acao.Menu.Encaminhar.Atendente\", humanSupport ?? null);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "bqsjmi2apimkdptxz6jxq8d5",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar Segmentos Ativos da Loja",
+            "shopSegments": "{{Funcionamento.Segmentos.Loja}}",
+            "chatbotActions": "{{Acoes.Menu.Valores}}",
+            "activeShopSegments": "vs3salal8msc9dt22n5sca9ak"
+          }
+        },
+        {
+          "id": "t9x1xhtgs1vl3y1gnfu4g8ef",
+          "outgoingEdgeId": "iw3ir5szwkg97tlzqfpxva8l",
+          "type": "Set variable",
+          "options": {
+            "variableId": "eou0p9ygmbpsz1p8kmoph3x0",
+            "isUnsafe": false,
+            "expressionToEvaluate": "null",
+            "isCode": true
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "ri37nn8zhlm8grs7cybbmutg",
+      "from": {
+        "blockId": "npjxtwsap5ab6ivmnkdi9opd",
+        "itemId": "ump64dqz1td92cnwk5dbrv4m"
+      },
+      "to": {
+        "groupId": "hpg5jkqvnl1ekuy31wwg9ri7",
+        "blockId": "jik9sra3t823usq343rfq4m2"
+      }
+    },
+    {
+      "id": "elnr4490x6n2fhw4rctrjxmz",
+      "from": {
+        "eventId": "wiji5jelx2qf6vtjzysk2x2z"
+      },
+      "to": {
+        "groupId": "bpm6bceowvjq1mhso2tpv5k6"
+      }
+    },
+    {
+      "id": "exr15w9lejoof5ygmb15h7e0",
+      "from": {
+        "blockId": "at66nhg1w3f1tdpp1rgwmqpp",
+        "itemId": "acvmnv78qcq48rkca25j8vth"
+      },
+      "to": {
+        "groupId": "tbgfoidonw5f8i9cphuoyxjt"
+      }
+    },
+    {
+      "id": "t54dozf6e3a1opdovp6xe3um",
+      "from": {
+        "blockId": "at66nhg1w3f1tdpp1rgwmqpp"
+      },
+      "to": {
+        "groupId": "camsivayxq21upsx81x3k0vw"
+      }
+    },
+    {
+      "id": "zw8ex7t0le87afvqwvdvuklp",
+      "from": {
+        "blockId": "zt8nfhg009u3wv3rn6lymahu"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1"
+      }
+    },
+    {
+      "id": "lshkojxikwo7xg7mtydtq6m2",
+      "from": {
+        "blockId": "ev8jo2mxe63mc0behshftcly",
+        "itemId": "z4irh5spv4mo1p0w42lpolf8"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1"
+      }
+    },
+    {
+      "id": "ar1iqzsmxfgzywcyjkmyl3dr",
+      "from": {
+        "blockId": "ev8jo2mxe63mc0behshftcly",
+        "itemId": "dd4n9hlz58tux8rbusiourin"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1"
+      }
+    },
+    {
+      "id": "qjv2ujizkfaadyp6ofdcgurc",
+      "from": {
+        "blockId": "chp2ut3276hcn33sl5345hkd"
+      },
+      "to": {
+        "groupId": "hpuij5niqmfob4z9ymhv3j3b"
+      }
+    },
+    {
+      "id": "o3pdt3kbuisad217fmxcbiit",
+      "from": {
+        "blockId": "jik9sra3t823usq343rfq4m2"
+      },
+      "to": {
+        "groupId": "hpuij5niqmfob4z9ymhv3j3b"
+      }
+    },
+    {
+      "id": "tp2xkac4zh3t94usrzny5v53",
+      "from": {
+        "blockId": "m8es1sgjuv0fz2pycuhnfyq0",
+        "itemId": "kjqxcxo3ictyhtdyism9uma6"
+      },
+      "to": {
+        "groupId": "mqmxjjnze047hjk6h5ce2ozw",
+        "blockId": "chp2ut3276hcn33sl5345hkd"
+      }
+    },
+    {
+      "id": "q6dk5kfshphk9oddgkhmscto",
+      "from": {
+        "blockId": "mibs524wpzz8cc523q5qnd69",
+        "itemId": "ae81mokxd3u2cueevs7kyrvj"
+      },
+      "to": {
+        "groupId": "hpg5jkqvnl1ekuy31wwg9ri7",
+        "blockId": "jik9sra3t823usq343rfq4m2"
+      }
+    },
+    {
+      "id": "rzdkyx83cy4xndzaxntyapru",
+      "from": {
+        "blockId": "qgql526an4j3mlrknzl0qsat"
+      },
+      "to": {
+        "groupId": "hpuij5niqmfob4z9ymhv3j3b"
+      }
+    },
+    {
+      "id": "aefbra8ajjay8yunn6v2pmhg",
+      "from": {
+        "blockId": "c5hbexvxi8hguy4zednj3fxa"
+      },
+      "to": {
+        "groupId": "hpuij5niqmfob4z9ymhv3j3b"
+      }
+    },
+    {
+      "id": "dgkehsqvp4n8onhkdb8f0qpb",
+      "from": {
+        "blockId": "t4gsr9kweiqpo5rl2uno1ptw"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1",
+        "blockId": "at66nhg1w3f1tdpp1rgwmqpp"
+      }
+    },
+    {
+      "id": "ap2yd1m1g7xgl2qh55ggx9kf",
+      "from": {
+        "blockId": "bkhr2yc9ja9mee8udczkzvq9"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1"
+      }
+    },
+    {
+      "id": "wbkmvo8ndghb8jegcal63y6j",
+      "from": {
+        "blockId": "bkhr2yc9ja9mee8udczkzvq9",
+        "itemId": "u7imersij85euj02nn8om1il"
+      },
+      "to": {
+        "groupId": "a73zxhw0iihah4xqmkofhpxy"
+      }
+    },
+    {
+      "id": "iw3ir5szwkg97tlzqfpxva8l",
+      "from": {
+        "blockId": "t9x1xhtgs1vl3y1gnfu4g8ef"
+      },
+      "to": {
+        "groupId": "wcsayorkkwlaagvhy92pe2s1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "vhwgbwiv7m6a1aznl5y4ubv1c",
+      "name": "Segmento.Servico",
+      "isSessionVariable": true
+    },
+    {
+      "id": "p4crmonwguesvq99akdpzsje",
+      "name": "Pet.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "jy7pq4drfhxz7mnc5l6lvrox",
+      "name": "Cliente.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "l7y3d1zvrc6n8n77kcsl3stn",
+      "name": "Acao.Menu.Encaminhar.Atendente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vs3salal8msc9dt22n5sca9ak",
+      "name": "Funcionamento.Segmentos.Loja.Ativos",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vyoprtls7ebkdidas215wncou",
+      "name": "Acoes.Menu.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "a5gl9ttkvchoxd88xf5c6krq",
+      "name": "Funcionamento.Segmentos.Loja",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ar409sjcct9s72ktm62g4e19",
+      "name": "Acoes.Menu.Selecionado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xhhe5wpjg2p3fexda5ptz0sh",
+      "name": "Mensagem.Horario.Comercial",
+      "isSessionVariable": true
+    },
+    {
+      "id": "v10e590ttc4mj4pyvo2gzcfx",
+      "name": "Mensagem.Fora.Horario.Comercial",
+      "isSessionVariable": true
+    },
+    {
+      "id": "hsromd6oll2g1el7i8v0tvvx",
+      "name": "Loja.Aberta",
+      "isSessionVariable": true
+    },
+    {
+      "id": "eou0p9ygmbpsz1p8kmoph3x0",
+      "name": "Segmento",
+      "isSessionVariable": false
+    },
+    {
+      "id": "nwqjwkgckvf2aotbr98szii0",
+      "name": "Mensagem.Passar.Atendente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ub1dqq4opmb8i5nxl1a74949",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "kpwg20lpk1e24aifc63g6gwe",
+      "name": "Loja.Timezone",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqj5kag4bkamngd6b0bndclmd",
+      "name": "SessionId",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vg22yfvc4357npkkq2tppcdwg",
+      "name": "Loja.Id",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "wiji5jelx2qf6vtjzysk2x2z",
+      "outgoingEdgeId": "elnr4490x6n2fhw4rctrjxmz",
+      "graphCoordinates": {
+        "x": -33.32,
+        "y": -3.88
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}

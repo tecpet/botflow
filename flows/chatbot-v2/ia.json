@@ -1,0 +1,1121 @@
+{
+  "name": "IA",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "tiy02nd3dd8bvib5113j3mpj",
+      "title": "Looping pergunta",
+      "graphCoordinates": {
+        "x": -164.8,
+        "y": 1645.97
+      },
+      "blocks": [
+        {
+          "id": "m76tuuckecv2gednwrox4uk4",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Digite ou grave um audio ..."
+            },
+            "variableId": "vvijid99ps3nyhjefj2pgy6gl",
+            "audioClip": {
+              "isEnabled": true,
+              "saveVariableId": "vga6okq6qlw8g2b7yq259jua3",
+              "visibility": "Public"
+            },
+            "attachments": {
+              "isEnabled": false,
+              "saveVariableId": "vcc76jnbqv1mg20wleaa3sph5"
+            }
+          }
+        },
+        {
+          "id": "f22m5g0wsjlhpo4qb8lxsl22",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "pfjkph3tmvet9jms0v31tx08",
+              "outgoingEdgeId": "edm3gojj4mcq7npbn21sjdr6",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "zg58zqzm4n5vjnis5zu3msaf",
+                    "variableId": "vga6okq6qlw8g2b7yq259jua3",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aymymalssffrnul3siubyi2p",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "pomrjs3a3e3k6b1i66s3ykzi",
+              "outgoingEdgeId": "krkg9m9x8xmjnh11rp6t0a0i",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "dp5u5jodxg4w7ip7ks23j4y5",
+                    "variableId": "vuscbhla800gi4icfiphvcdi6",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "h9wk5xwsdtlj1l3abt3gx9s9",
+          "outgoingEdgeId": "stfyjfeh28upx0145xhs8oli",
+          "type": "tecpet-ai",
+          "options": {
+            "credentialsId": "$credentials:tecpet-ai",
+            "action": "Continuar conversa",
+            "sessionId": "{{SessionId}}",
+            "text": "{{Pergunta}}",
+            "saveResponseInVariableId": "vjt3wwm6uwfuzjelprctx0ex9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frhyrybimxgbp9v6ghhl9lk2",
+      "title": "Audio",
+      "graphCoordinates": {
+        "x": 243.57,
+        "y": 1679.08
+      },
+      "blocks": [
+        {
+          "id": "pkfu5m6u8aaojmwquwu0ef2d",
+          "type": "tecpet-ai",
+          "options": {
+            "credentialsId": "$credentials:tecpet-ai",
+            "action": "Converter audio",
+            "sessionId": "{{SessionId}}",
+            "audioUrl": "{{Audio}}",
+            "saveTextInVariableId": "vvijid99ps3nyhjefj2pgy6gl"
+          }
+        },
+        {
+          "id": "aqskxvul190bgqc5c8n52j67",
+          "outgoingEdgeId": "rmsyrp0skbjpyvn1b5p7pthz",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vga6okq6qlw8g2b7yq259jua3",
+            "type": "Empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k2rj3e9arorlxwx272ssas8x",
+      "title": "Configurações Chatbot",
+      "graphCoordinates": {
+        "x": -1636.89,
+        "y": 1733.76
+      },
+      "blocks": [
+        {
+          "id": "kux0eljcu2rblpw2hy8xo7ak",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "wwdl1di3mj7qk7vipzy7imhi",
+              "outgoingEdgeId": "e644wo3m0ihv9w9wlu5ybvlr",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vaqkw0c6zfmas9tjbl0ctg53w",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "jzqdys7jbxmlwfxvbwsaqujg",
+          "outgoingEdgeId": "ito4h805pzv25k1lt7w72hne",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Configurações",
+            "shopId": "{{Loja.Id}}",
+            "configurations": "vaqkw0c6zfmas9tjbl0ctg53w",
+            "voiceResponseEnabled": "vl4wrfegreu5zufed3zhz158u",
+            "voiceGenre": "vh8ut9uxgb7vsht1vumjqkuf1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "homq9z2a17jcjdoaejx1dxsi",
+      "title": "Configurações Loja",
+      "graphCoordinates": {
+        "x": -2000.46,
+        "y": 1732.65
+      },
+      "blocks": [
+        {
+          "id": "s7ul8x5mr8lrzc8188ajg7hd",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "d9tfdngwynran0bsiwhh86c1",
+              "outgoingEdgeId": "bfezbbiic3h9n1zre4pw0g47",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vl4wrfegreu5zufed3zhz158u",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "je64v8avz6zmmzgip83666t0",
+          "outgoingEdgeId": "cwel4rtwsjzsoo0w0bppgvcq",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Configurações da Loja",
+            "shopId": "{{Loja.Id}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thl9d3wpfefg2isnmx3lvm8i",
+      "title": "Informações do Cliente",
+      "graphCoordinates": {
+        "x": -1259.95,
+        "y": 1726.76
+      },
+      "blocks": [
+        {
+          "id": "fpsdcdw7ai17buapvbgdjnkb",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "wwjhs7aa87e3sg3psll0ixoo",
+              "outgoingEdgeId": "pt5sw9ftldrkm7x3opoqgbmi",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vqa24qr5xo8kq4sjedf78k9zr",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "sicv1zu9pqv8lcchrfblffk9",
+          "outgoingEdgeId": "vgxbpghqqaastjg89h3y2z2z",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Informações do cliente",
+            "clientId": "{{Cliente.Id}}",
+            "shopId": "{{Loja.Id}}",
+            "clientSummary": "vgnqiapoqc84dmmc3wzt0577v"
+          }
+        }
+      ]
+    },
+    {
+      "id": "j9vhvemhne0qklg8c0vu4n4y",
+      "title": "SessionId",
+      "graphCoordinates": {
+        "x": -2361.91,
+        "y": 1729.24
+      },
+      "blocks": [
+        {
+          "id": "k4ltgpvi4sr6jzpmn2grhesk",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "cp8tdakn1hpjt9hhmrepb3zd",
+              "outgoingEdgeId": "ur5my4za4sydl6z5ru354zqj",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vt64jvn4rmh9wvny2ryategd5",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "om3emn0ummctn7yukk9bom8z",
+          "outgoingEdgeId": "ishrknkmsylkh3zy276z3loa",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vt64jvn4rmh9wvny2ryategd5",
+            "expressionToEvaluate": "'ses_' + {{Loja.Id}} + '_sim_' + {{Cliente.Id}} + '_' + new Date().getTime()",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "te1jy4hzs3gih1hhp0pe8fcm",
+      "title": "Resposta",
+      "graphCoordinates": {
+        "x": -615.67,
+        "y": 2212.08
+      },
+      "blocks": [
+        {
+          "id": "bpm8e8vomyh6fso5l76c502l",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vjt3wwm6uwfuzjelprctx0ex9",
+            "type": "Shift",
+            "saveItemInVariableId": "vzq3h4ddrbygwzkj2staf381i"
+          }
+        },
+        {
+          "id": "pwupmn1qd0ratf404o98hkon",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+            "expressionToEvaluate": "JSON.parse({{Resposta.Item}}).type",
+            "isCode": true
+          }
+        },
+        {
+          "id": "e7na7sgp3j53l429ef9cvzpq",
+          "outgoingEdgeId": "rj0j1d7s3i9xh56fzduh3k5a",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vohyfq8xt5n64sh9rf6frbrem",
+            "expressionToEvaluate": "JSON.parse({{Resposta.Item}}).response",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5orwp9ks5an2lm9ep7hpwbg",
+      "title": "Classifica mensagem",
+      "graphCoordinates": {
+        "x": -150.72,
+        "y": 2550.9
+      },
+      "blocks": [
+        {
+          "id": "ntti0q4m3tfr30q53g0uekf1",
+          "outgoingEdgeId": "shxtainajifbw2ci8ja9b192",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "hmfm6yuzpvv5bcoei1t4pnum",
+              "outgoingEdgeId": "xoajr9pf19nu49puhhlm5nfj",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "xwl2axz7tbjb1gvb50h3gemi",
+                    "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+                    "comparisonOperator": "Equal to",
+                    "value": "TEXT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "zemlsyej20coe6wx7sbmiil8",
+              "outgoingEdgeId": "a7t8tp12vjp06ghtan3y8uc3",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "iqraciljo0hb128ty2hrr4p4",
+                    "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+                    "comparisonOperator": "Equal to",
+                    "value": "VIDEO"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ns7fpjr0z53naulwafhzldq1",
+              "outgoingEdgeId": "mal7dnzp9qatcwj1sfc407cq",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ugnvu3g7gsue1mcw2kjo1xal",
+                    "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+                    "comparisonOperator": "Equal to",
+                    "value": "AUDIO"
+                  },
+                  {
+                    "id": "q9f8utnvhx87cmlpnj9d6bh6",
+                    "variableId": "vohyfq8xt5n64sh9rf6frbrem",
+                    "comparisonOperator": "Starts with",
+                    "value": "https"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "j33x80bvkkecznozzt6ig2jh",
+              "outgoingEdgeId": "grv8eo9knwwumnuwwf5fritp",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ugnvu3g7gsue1mcw2kjo1xal",
+                    "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+                    "comparisonOperator": "Equal to",
+                    "value": "AUDIO"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "dk1a23hut8ymee67huseeq35",
+              "outgoingEdgeId": "m1cfx796p3wja51xok2usxr7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ugnvu3g7gsue1mcw2kjo1xal",
+                    "variableId": "vxuytjcqcbflfd6ur1pa6zmdl",
+                    "comparisonOperator": "Equal to",
+                    "value": "IMAGE"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "uwkunnax2laiq1btvs7lkul9",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "qbnaz3d1cecbdp6h3duyfyx1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms8b5bymmsczdzrjft4p3pu",
+      "title": "Texto",
+      "graphCoordinates": {
+        "x": 265.78,
+        "y": 2502.49
+      },
+      "blocks": [
+        {
+          "id": "mnup8yf41o4nflxpsw19efy9",
+          "outgoingEdgeId": "wopijv0u64ymvxk1tfzbwfsg",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Resposta.Item.Conteudo}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i31szc5fnid1tt967fpbd3k9",
+      "title": "Vídeo",
+      "graphCoordinates": {
+        "x": 265.45,
+        "y": 2640.31
+      },
+      "blocks": [
+        {
+          "id": "ixxzcaqh1270nmu55vv8hmi8",
+          "outgoingEdgeId": "f0p8rr3qw077u130nrt0kuzf",
+          "type": "video",
+          "content": {
+            "url": "{{Resposta.Item.Conteudo}}",
+            "type": "url"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i13fehs6tjr1lyoxuylmkfbg",
+      "title": "Audio",
+      "graphCoordinates": {
+        "x": 257.85,
+        "y": 2805.11
+      },
+      "blocks": [
+        {
+          "id": "zlp56mxq13t2iopuyus6dfd8",
+          "outgoingEdgeId": "h42xqc1m92wke9f1s735x551",
+          "type": "audio",
+          "content": {
+            "url": "{{Resposta.Item.Conteudo}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yffbl216raqoericltzyc2x5",
+      "title": "Gerar audio",
+      "graphCoordinates": {
+        "x": 257.64,
+        "y": 2973.66
+      },
+      "blocks": [
+        {
+          "id": "lqvrmloss8677kqktehne3ba",
+          "outgoingEdgeId": "zk6nbf5n2h5s2fzy8l8z53ws",
+          "type": "tecpet-ai",
+          "options": {
+            "credentialsId": "$credentials:tecpet-ai",
+            "action": "Criar audio",
+            "sessionId": "{{SessionId}}",
+            "text": "{{Resposta.Item.Conteudo}}",
+            "voiceType": "{{Voz.Genero}}",
+            "saveTextInVariableId": "vohyfq8xt5n64sh9rf6frbrem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cxl2mo3d82apcl14ax6rjx74",
+      "title": "Testar se finalizou",
+      "graphCoordinates": {
+        "x": -167.57,
+        "y": 2198.63
+      },
+      "blocks": [
+        {
+          "id": "s7oagffa8mlzodgy9w324t4a",
+          "outgoingEdgeId": "sxp98z6it96nl9u95t0tuyhk",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jy1a4nyrlewmp29vujejdak7",
+              "outgoingEdgeId": "k25sjtbflfefjr3n77r00ilk",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "mtt4nd7spzb3dk8d65eub1rw",
+                    "variableId": "vjt3wwm6uwfuzjelprctx0ex9",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k80ibliz2i92mpfxh4rf5uve",
+      "title": "Cliente",
+      "graphCoordinates": {
+        "x": -2727.94,
+        "y": 1727.11
+      },
+      "blocks": [
+        {
+          "id": "lk09rmu25ro0pr1f3lhv7dnm",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "j78lz17a6tvt4sbdq9yxsbws",
+              "outgoingEdgeId": "dcqxk8k3q4amkpk85p7qhuau",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vly52p9whm3tlizb7st8rfuvy",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ovg0lyawrq6c31vmjdprghih",
+          "outgoingEdgeId": "oa54dt4040jrauy3znm5bpuo",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vly52p9whm3tlizb7st8rfuvy",
+            "expressionToEvaluate": "1792014",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "eg4uwalga1jdm6ztr434d1v8",
+      "title": "Loja",
+      "graphCoordinates": {
+        "x": -3138.29,
+        "y": 1737.02
+      },
+      "blocks": [
+        {
+          "id": "cteaiqgeirdzvjiwmkxd0fq2",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "vyydha2vsq48use10ik0qpqi",
+              "outgoingEdgeId": "pwdqcpl56nhivbxl7n4zcred",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "yn6z5zkdwnkqgqf2ph5zfor8",
+                    "variableId": "vh4z4hyw4vfqiuhahljupz3d8",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mm53omvqvl5rore2mpgaokdt",
+          "outgoingEdgeId": "th9s9ineurqigcq2wthpn4n0",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vh4z4hyw4vfqiuhahljupz3d8",
+            "expressionToEvaluate": "1811",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "xna3ly3f3m5t69yvo8no9u53",
+      "title": "Iniciar sessão",
+      "graphCoordinates": {
+        "x": 588.5,
+        "y": 1980.66
+      },
+      "blocks": [
+        {
+          "id": "e4ixig4akxxl18stxz13mwly",
+          "type": "tecpet-ai",
+          "options": {
+            "credentialsId": "$credentials:tecpet-ai",
+            "action": "Iniciar conversa",
+            "sessionId": "{{SessionId}}",
+            "text": "{{Pergunta}}",
+            "client": "{{ClientSummary}}",
+            "chatbotSettings": "{{Configuracoes}}",
+            "shop": "{{Loja.Configuracoes}}",
+            "saveResponseInVariableId": "vjt3wwm6uwfuzjelprctx0ex9"
+          }
+        },
+        {
+          "id": "x83hsfiqhd40rzjjk42qw6qi",
+          "outgoingEdgeId": "rcxqxj1zkdqa8zep7v9yhfn1",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vuscbhla800gi4icfiphvcdi6",
+            "expressionToEvaluate": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prypzq9ob6mofjydzjbjteav",
+      "title": "Image",
+      "graphCoordinates": {
+        "x": 252.56,
+        "y": 3146.45
+      },
+      "blocks": [
+        {
+          "id": "gm1osa3qn0zkk591puyx7rpy",
+          "outgoingEdgeId": "ky412up8a7pjz2b5vzaybtih",
+          "type": "image",
+          "content": {
+            "url": "{{Resposta.Item.Conteudo}}"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "fyqiv2r6o0n4gdov8rehpzyf",
+      "from": {
+        "blockId": "cg6xlhtr7d3d8ksus6lgpbun"
+      },
+      "to": {
+        "groupId": "tiy02nd3dd8bvib5113j3mpj"
+      }
+    },
+    {
+      "id": "edm3gojj4mcq7npbn21sjdr6",
+      "from": {
+        "blockId": "f22m5g0wsjlhpo4qb8lxsl22",
+        "itemId": "pfjkph3tmvet9jms0v31tx08"
+      },
+      "to": {
+        "groupId": "frhyrybimxgbp9v6ghhl9lk2"
+      }
+    },
+    {
+      "id": "bfezbbiic3h9n1zre4pw0g47",
+      "from": {
+        "blockId": "s7ul8x5mr8lrzc8188ajg7hd",
+        "itemId": "d9tfdngwynran0bsiwhh86c1"
+      },
+      "to": {
+        "groupId": "k2rj3e9arorlxwx272ssas8x"
+      }
+    },
+    {
+      "id": "cpyh11kxdoy8ct0vttf1fjjn",
+      "from": {
+        "blockId": "tmr7vesil0lf6vzgi86ji1dp",
+        "itemId": "cq4qk3swjib9jvvnr527ht6n"
+      },
+      "to": {
+        "groupId": "k2rj3e9arorlxwx272ssas8x"
+      }
+    },
+    {
+      "id": "e644wo3m0ihv9w9wlu5ybvlr",
+      "from": {
+        "blockId": "kux0eljcu2rblpw2hy8xo7ak",
+        "itemId": "wwdl1di3mj7qk7vipzy7imhi"
+      },
+      "to": {
+        "groupId": "thl9d3wpfefg2isnmx3lvm8i"
+      }
+    },
+    {
+      "id": "ur5my4za4sydl6z5ru354zqj",
+      "from": {
+        "blockId": "k4ltgpvi4sr6jzpmn2grhesk",
+        "itemId": "cp8tdakn1hpjt9hhmrepb3zd"
+      },
+      "to": {
+        "groupId": "homq9z2a17jcjdoaejx1dxsi"
+      }
+    },
+    {
+      "id": "cwel4rtwsjzsoo0w0bppgvcq",
+      "from": {
+        "blockId": "je64v8avz6zmmzgip83666t0"
+      },
+      "to": {
+        "groupId": "k2rj3e9arorlxwx272ssas8x"
+      }
+    },
+    {
+      "id": "xoajr9pf19nu49puhhlm5nfj",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1",
+        "itemId": "hmfm6yuzpvv5bcoei1t4pnum"
+      },
+      "to": {
+        "groupId": "sms8b5bymmsczdzrjft4p3pu"
+      }
+    },
+    {
+      "id": "a7t8tp12vjp06ghtan3y8uc3",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1",
+        "itemId": "zemlsyej20coe6wx7sbmiil8"
+      },
+      "to": {
+        "groupId": "i31szc5fnid1tt967fpbd3k9"
+      }
+    },
+    {
+      "id": "grv8eo9knwwumnuwwf5fritp",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1",
+        "itemId": "j33x80bvkkecznozzt6ig2jh"
+      },
+      "to": {
+        "groupId": "yffbl216raqoericltzyc2x5"
+      }
+    },
+    {
+      "id": "wopijv0u64ymvxk1tfzbwfsg",
+      "from": {
+        "blockId": "mnup8yf41o4nflxpsw19efy9"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "h42xqc1m92wke9f1s735x551",
+      "from": {
+        "blockId": "zlp56mxq13t2iopuyus6dfd8"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "f0p8rr3qw077u130nrt0kuzf",
+      "from": {
+        "blockId": "ixxzcaqh1270nmu55vv8hmi8"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "sxp98z6it96nl9u95t0tuyhk",
+      "from": {
+        "blockId": "s7oagffa8mlzodgy9w324t4a"
+      },
+      "to": {
+        "groupId": "te1jy4hzs3gih1hhp0pe8fcm"
+      }
+    },
+    {
+      "id": "k25sjtbflfefjr3n77r00ilk",
+      "from": {
+        "blockId": "s7oagffa8mlzodgy9w324t4a",
+        "itemId": "jy1a4nyrlewmp29vujejdak7"
+      },
+      "to": {
+        "groupId": "tiy02nd3dd8bvib5113j3mpj"
+      }
+    },
+    {
+      "id": "dcqxk8k3q4amkpk85p7qhuau",
+      "from": {
+        "blockId": "lk09rmu25ro0pr1f3lhv7dnm",
+        "itemId": "j78lz17a6tvt4sbdq9yxsbws"
+      },
+      "to": {
+        "groupId": "j9vhvemhne0qklg8c0vu4n4y"
+      }
+    },
+    {
+      "id": "ysnimk1e1w5zeqetao2909vh",
+      "from": {
+        "eventId": "m0kxr82nm0tdi6lwrcppyfzv"
+      },
+      "to": {
+        "groupId": "eg4uwalga1jdm6ztr434d1v8"
+      }
+    },
+    {
+      "id": "pwdqcpl56nhivbxl7n4zcred",
+      "from": {
+        "blockId": "cteaiqgeirdzvjiwmkxd0fq2",
+        "itemId": "vyydha2vsq48use10ik0qpqi"
+      },
+      "to": {
+        "groupId": "k80ibliz2i92mpfxh4rf5uve"
+      }
+    },
+    {
+      "id": "oa54dt4040jrauy3znm5bpuo",
+      "from": {
+        "blockId": "ovg0lyawrq6c31vmjdprghih"
+      },
+      "to": {
+        "groupId": "j9vhvemhne0qklg8c0vu4n4y"
+      }
+    },
+    {
+      "id": "mal7dnzp9qatcwj1sfc407cq",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1",
+        "itemId": "ns7fpjr0z53naulwafhzldq1"
+      },
+      "to": {
+        "groupId": "i13fehs6tjr1lyoxuylmkfbg"
+      }
+    },
+    {
+      "id": "shxtainajifbw2ci8ja9b192",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1"
+      },
+      "to": {
+        "groupId": "sms8b5bymmsczdzrjft4p3pu"
+      }
+    },
+    {
+      "id": "zk6nbf5n2h5s2fzy8l8z53ws",
+      "from": {
+        "blockId": "lqvrmloss8677kqktehne3ba"
+      },
+      "to": {
+        "groupId": "i13fehs6tjr1lyoxuylmkfbg"
+      }
+    },
+    {
+      "id": "rj0j1d7s3i9xh56fzduh3k5a",
+      "from": {
+        "blockId": "e7na7sgp3j53l429ef9cvzpq"
+      },
+      "to": {
+        "groupId": "s5orwp9ks5an2lm9ep7hpwbg"
+      }
+    },
+    {
+      "id": "stfyjfeh28upx0145xhs8oli",
+      "from": {
+        "blockId": "h9wk5xwsdtlj1l3abt3gx9s9"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "ito4h805pzv25k1lt7w72hne",
+      "from": {
+        "blockId": "jzqdys7jbxmlwfxvbwsaqujg"
+      },
+      "to": {
+        "groupId": "thl9d3wpfefg2isnmx3lvm8i"
+      }
+    },
+    {
+      "id": "pt5sw9ftldrkm7x3opoqgbmi",
+      "from": {
+        "blockId": "fpsdcdw7ai17buapvbgdjnkb",
+        "itemId": "wwjhs7aa87e3sg3psll0ixoo"
+      },
+      "to": {
+        "groupId": "tiy02nd3dd8bvib5113j3mpj"
+      }
+    },
+    {
+      "id": "vgxbpghqqaastjg89h3y2z2z",
+      "from": {
+        "blockId": "sicv1zu9pqv8lcchrfblffk9"
+      },
+      "to": {
+        "groupId": "tiy02nd3dd8bvib5113j3mpj"
+      }
+    },
+    {
+      "id": "rmsyrp0skbjpyvn1b5p7pthz",
+      "from": {
+        "blockId": "aqskxvul190bgqc5c8n52j67"
+      },
+      "to": {
+        "groupId": "tiy02nd3dd8bvib5113j3mpj",
+        "blockId": "aymymalssffrnul3siubyi2p"
+      }
+    },
+    {
+      "id": "m1cfx796p3wja51xok2usxr7",
+      "from": {
+        "blockId": "ntti0q4m3tfr30q53g0uekf1",
+        "itemId": "dk1a23hut8ymee67huseeq35"
+      },
+      "to": {
+        "groupId": "prypzq9ob6mofjydzjbjteav"
+      }
+    },
+    {
+      "id": "ky412up8a7pjz2b5vzaybtih",
+      "from": {
+        "blockId": "gm1osa3qn0zkk591puyx7rpy"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "th9s9ineurqigcq2wthpn4n0",
+      "from": {
+        "blockId": "mm53omvqvl5rore2mpgaokdt"
+      },
+      "to": {
+        "groupId": "k80ibliz2i92mpfxh4rf5uve"
+      }
+    },
+    {
+      "id": "krkg9m9x8xmjnh11rp6t0a0i",
+      "from": {
+        "blockId": "aymymalssffrnul3siubyi2p",
+        "itemId": "pomrjs3a3e3k6b1i66s3ykzi"
+      },
+      "to": {
+        "groupId": "xna3ly3f3m5t69yvo8no9u53"
+      }
+    },
+    {
+      "id": "rcxqxj1zkdqa8zep7v9yhfn1",
+      "from": {
+        "blockId": "x83hsfiqhd40rzjjk42qw6qi"
+      },
+      "to": {
+        "groupId": "cxl2mo3d82apcl14ax6rjx74"
+      }
+    },
+    {
+      "id": "ishrknkmsylkh3zy276z3loa",
+      "from": {
+        "blockId": "om3emn0ummctn7yukk9bom8z"
+      },
+      "to": {
+        "groupId": "homq9z2a17jcjdoaejx1dxsi"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "vgnqiapoqc84dmmc3wzt0577v",
+      "name": "ClientSummary",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vxds7vvw6j4qv1gc9uau1m8kg",
+      "name": "Teste2",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vhv8g6madi1fvpakxk5bievug",
+      "name": "Teste1",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vuscbhla800gi4icfiphvcdi6",
+      "name": "SessaoAtiva",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vm9bp8ezmw5c9zy3e62wfiquv",
+      "name": "Acao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh8ut9uxgb7vsht1vumjqkuf1",
+      "name": "Voz.Genero",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vohyfq8xt5n64sh9rf6frbrem",
+      "name": "Resposta.Item.Conteudo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vxuytjcqcbflfd6ur1pa6zmdl",
+      "name": "Resposta.Item.Tipo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vzq3h4ddrbygwzkj2staf381i",
+      "name": "Resposta.Item",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vejeiwu6a2g0pmze4slla8dmz",
+      "name": "Client.Novo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vcc76jnbqv1mg20wleaa3sph5",
+      "name": "Anexo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vga6okq6qlw8g2b7yq259jua3",
+      "name": "Audio",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqa24qr5xo8kq4sjedf78k9zr",
+      "name": "Cliente.Informacoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vly52p9whm3tlizb7st8rfuvy",
+      "name": "Cliente.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vaqkw0c6zfmas9tjbl0ctg53w",
+      "name": "Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vl4wrfegreu5zufed3zhz158u",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh4z4hyw4vfqiuhahljupz3d8",
+      "name": "Loja.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "voqqj7lt8e4fs5wzntv1mipk4",
+      "name": "Tokens",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vx6hh3pj67fv0ax0h1dht8h1l",
+      "name": "Cliente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vt64jvn4rmh9wvny2ryategd5",
+      "name": "SessionId",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vkds6n3arovfg509rm1jny321",
+      "name": "UserId",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vjt3wwm6uwfuzjelprctx0ex9",
+      "name": "Resposta",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vvijid99ps3nyhjefj2pgy6gl",
+      "name": "Pergunta",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vwnnbuor566dz9x01xnpe7o1w",
+      "name": "Nome",
+      "isSessionVariable": false
+    }
+  ],
+  "events": [
+    {
+      "id": "m0kxr82nm0tdi6lwrcppyfzv",
+      "outgoingEdgeId": "ysnimk1e1w5zeqetao2909vh",
+      "graphCoordinates": {
+        "x": -3483.58,
+        "y": 1739.67
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {}
+}
