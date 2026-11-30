@@ -53,32 +53,32 @@
     },
     "homolog": {
       "builderUrl": "https://botflow-builder-homolog.tecpet.dev",
-      "workspaceId": null,
+      "workspaceId": "cmfyad6bd0002s61ya3xxtvu0",
       "credentials": {
-        "tecpet": null,
-        "tecpet-ai": null,
-        "tecpet-gateway": null
+        "tecpet": "cmfzhn4s80001s61y4cq4z8c8",
+        "tecpet-ai": "cmfzhq0xs0003s61ylryhl3ey",
+        "tecpet-gateway": "cmfzhrbt80005s61ykfpc2tu8"
       },
       "typebots": {
-        "menu-inicial": null,
-        "direcionamento": null,
-        "banho-e-tosa": null,
-        "clinica": null,
-        "meus-agendamentos": null,
-        "ia": null,
-        "disparos-do-chatbot": null,
-        "selecao-de-pet": null,
-        "cadastro-de-pet": null,
-        "selecionar-servicos": null,
-        "selecionar-funcionario": null,
-        "selecao-de-horarios": null,
-        "leva-e-traz": null,
-        "coleta-de-informacoes-extra": null,
-        "criar-agendamento": null,
-        "mostrar-informacoes-para-cliente": null,
-        "mensagens-para-o-cliente": null,
-        "encaminhar-para-atendente": null,
-        "finalizar-chat": null
+        "menu-inicial": "g6woe21embx2fss4g0qblas0",
+        "direcionamento": "q51u15zbbm8pg5zh7vzjldwg",
+        "banho-e-tosa": "q0ozh3zffl39m2d33fhjjjfz",
+        "clinica": "hue3gk7iyv4sqfn0porklepa",
+        "meus-agendamentos": "vb30p6pakrdqefvotjnxbh8a",
+        "ia": "cjptn9h8tc3t6k8hb0xenri2",
+        "disparos-do-chatbot": "w4diehm9swyncd7mf9pi00gw",
+        "selecao-de-pet": "sctnjwqy47h0ln6n9ns1ffux",
+        "cadastro-de-pet": "mt9bqc5n2m5r6ov4w3u8mh2i",
+        "selecionar-servicos": "yb4noeq7u8shy0armrncttpk",
+        "selecionar-funcionario": "cmx3snl500005pv1q9n9464mj",
+        "selecao-de-horarios": "sssdbca6d5mo8nhnyx58r4db",
+        "leva-e-traz": "pn9n2a81qe92nxaawh3osjq3",
+        "coleta-de-informacoes-extra": "dnoirk4kp9ys8zvznyapcj8h",
+        "criar-agendamento": "cmij4hpa40001s61yp6xlfo1z",
+        "mostrar-informacoes-para-cliente": "x5mh9ym3smv4ettrhbvssgwh",
+        "mensagens-para-o-cliente": "v1zs6820ra4zw2zpxp0x3swq",
+        "encaminhar-para-atendente": "qe336xaixl8kfz17c0vhsneu",
+        "finalizar-chat": "cmh5duvg80001s61ycnt1k2y6"
       }
     }
   }
