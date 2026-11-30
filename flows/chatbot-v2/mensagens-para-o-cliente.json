@@ -1,0 +1,312 @@
+{
+  "name": "Mensagens para o cliente",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "orhrqw07v2nmco862o3kma7d",
+      "title": "Inicio",
+      "graphCoordinates": {
+        "x": 464.55,
+        "y": -2.27
+      },
+      "blocks": [
+        {
+          "id": "nn8vj2nigksvf01a5i6jw66b",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ym382badlb4ndkm28jfvsicc",
+              "outgoingEdgeId": "qe1dd82od4nlic2aihaaxhdy",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vajsri10ev4ml24grn50nnqt",
+                    "variableId": "xoq23cjcolsaz6e9jght2cdb",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "t64wnm2nk4c3xrvxtx2a9i85",
+          "outgoingEdgeId": "s66iqf9ivvxpilxyyaa9tl1o",
+          "type": "Set variable",
+          "options": {
+            "variableId": "i5x5v3tvjrglpta9sfiqizv1",
+            "expressionToEvaluate": "'MESSAGES'",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "qn9vp2c6u8rohkg6wb6sc1qn",
+      "title": "Configurações do Fluxo",
+      "graphCoordinates": {
+        "x": 927.22,
+        "y": 1.89
+      },
+      "blocks": [
+        {
+          "id": "s0ccfwbm34ejoydet8ynem4j",
+          "outgoingEdgeId": "r0ni43hu3gcbps7q5hdaj31n",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir configurações do fluxo - Info Collection",
+            "selectedMenuConfigurations": "{{Acoes.Menu.Selecionado}}",
+            "petInfoPetNameEnabled": "anoobyot81evd5vbnj0r42qa",
+            "petInfoPetNameMessage": "jvyb95vs42scvjfhzm6alwhp",
+            "petInfoPetSpecieEnabled": "x2xnlm0daq5rpfb0f8bohn0e",
+            "petInfoPetSpecieMessage": "j0p6nzxx0iotwvkw16dbxkoi",
+            "petInfoPetBreedEnabled": "v68ts0fk1hdzafx3gqyyvbxw",
+            "petInfoPetBreedMessage": "bnydvsmr9d1c0mmtyg5ra1j2",
+            "petInfoPetSizeEnabled": "xs4yoih2bwwjfifdwxx7o1wd",
+            "petInfoPetSizeMessage": "fcozzsd12wgx338yf2vhpakt",
+            "petInfoPetSizeMode": "vtvi9gxolia5dyebqybmjiezz",
+            "petInfoPetFurEnabled": "r6ab240nq0tikcm15amtwfzt",
+            "petInfoPetFurMessage": "s0k3ooirs96avwor93ytvfjb",
+            "serviceSelectionMessage": "voy7nji4pz27n4d6sgq9098h0",
+            "serviceSelectionValueMode": "vueonwlpfi5tsuz42cb47dgj1",
+            "additionalSelectionEnabled": "visjks37er8288lwvhd0jy908",
+            "additionalSelectionMessage": "vmjby7h7h44l4t4z6tdffz4it",
+            "professionalSelectionEnabled": "vpd50legequfjy4zhf2kwi2vl",
+            "professionalSelectionMessage": "vrg94h8cvsefwwcoikt2jk6c5",
+            "promotionSelectionEnabled": "vym89gfbk3onnq4hc74i92mhd",
+            "timeSelectionBehaviorMessage": "vc4hzxno3pzbgo9309pro2p07",
+            "timeSelectionBehaviorMinAdvanceHours": "vzolss9owa9jb38n91rhx3mzw",
+            "timeSelectionBehaviorBehavior": "vr4ber0nm81kryi5e2ykn3l1x",
+            "timeSelectionBehaviorTimeDisplayMode": "vqf0qq8ohnc2lim889woheho6",
+            "takeAndBringEnabled": "vcti6xfqwb8ymaviec8sc0rmj",
+            "takeAndBringMessage": "vsyreffwzjpiqwn7jzhbwrftu",
+            "takeAndBringMinAdvanceHours": "vkfrdmaobxzzorbrdj3rsxjlv",
+            "guidanceMessage": "v028m7kz6s2pa6v8le7z7ms8",
+            "confirmClientNameEnabled": "vjiad0ly17rhktd93568f1nol",
+            "confirmClientNameMessage": "vcyxd3ssipdf62i2exxvvmuyr",
+            "clientCpfEnabled": "vbcsl25c82eej4k1grh2bngh4",
+            "clientCpfMessage": "vkp7rmi0w55s2ubg8o6nxf1xt",
+            "petGenderEnabled": "vdngogk3ohlix8bt3po2mfhrb",
+            "petGenderMessage": "vy8hocx0budbegy6pmu0l9t99",
+            "petBirthEnabled": "vncp70fve0zt4gza6u1fbl7rr",
+            "petBirthMessage": "vu2hfz3995j4g6yohvexdnkz2",
+            "petWeightEnabled": "vu427ss4lstesijpsgxx2wbip",
+            "petWeightMessage": "vcmzspaeg3p19hpnkisi0z698",
+            "scheduleToAnotherPetEnabled": "vmdrsdmmlgl6b0zkxs3ebug5g",
+            "scheduleToAnotherPetMessage": "vysfea71nd5r24hiuusg1gv9b",
+            "sendingInfoItems": "vu0hag2symvnm1fsdjcitni8b",
+            "guidanceOptions": "vaa5lbwjqn9oe2nljl6uhhpy4",
+            "showSendingInfo": "m0cu7dzpjtm8htwhsj5amvjn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "xdt2mqej6b02yhn3ixomyoq1",
+      "title": "Pular para",
+      "graphCoordinates": {
+        "x": 460.29,
+        "y": 298.65
+      },
+      "blocks": [
+        {
+          "id": "x03g8mte6roc0l5rg4q024yu",
+          "type": "Jump",
+          "options": {
+            "groupId": "{{Grupo.CheckPoint}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v7lbypjonbjo3fgmxl1xf0u4",
+      "title": "Ir para - Mostrar informações",
+      "graphCoordinates": {
+        "x": 1370.14,
+        "y": 0.35
+      },
+      "blocks": [
+        {
+          "id": "tfcwuo28nevmghjwcoh483wo",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:mostrar-informacoes-para-cliente",
+            "groupId": "xf7brnicd4n81oxtox3lux2x",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "l5mya7whi9uyv5gslmtq1o9i",
+      "title": "Ir para - Direcionamentos",
+      "graphCoordinates": {
+        "x": 1782,
+        "y": 2.84
+      },
+      "blocks": [
+        {
+          "id": "ycspy1qt4j2fym2hopsrkiiq",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:direcionamento",
+            "groupId": "swynxgl6baw24ra04g75r0rx",
+            "mergeResults": true
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "qe1dd82od4nlic2aihaaxhdy",
+      "from": {
+        "blockId": "nn8vj2nigksvf01a5i6jw66b",
+        "itemId": "ym382badlb4ndkm28jfvsicc"
+      },
+      "to": {
+        "groupId": "xdt2mqej6b02yhn3ixomyoq1"
+      }
+    },
+    {
+      "id": "afzdqoeub700r9745017qq84",
+      "from": {
+        "blockId": "s6gf46ac0b05k7zyoxp32860"
+      },
+      "to": {
+        "groupId": "qn9vp2c6u8rohkg6wb6sc1qn"
+      }
+    },
+    {
+      "id": "rgxn0chzu4ds83lpjj2tdlai",
+      "from": {
+        "blockId": "i4lu39bribh7k1vzj1wd1zvy",
+        "itemId": "ucprt4wkaz19ujoeogza4u4s"
+      },
+      "to": {
+        "groupId": "v7lbypjonbjo3fgmxl1xf0u4"
+      }
+    },
+    {
+      "id": "wfwki3vf75deq3mr2t23o4ox",
+      "from": {
+        "blockId": "i4lu39bribh7k1vzj1wd1zvy",
+        "itemId": "gabwhifjbtuf8m91lntz9e7h"
+      },
+      "to": {
+        "groupId": "v7lbypjonbjo3fgmxl1xf0u4"
+      }
+    },
+    {
+      "id": "rcv4dmfyz4sjes5bwcn5cm09",
+      "from": {
+        "blockId": "i4lu39bribh7k1vzj1wd1zvy",
+        "itemId": "na5ecktfnmmzkznczvdv9c14"
+      },
+      "to": {
+        "groupId": "v7lbypjonbjo3fgmxl1xf0u4"
+      }
+    },
+    {
+      "id": "r2h8x18sg7bvctwyw0v5znyp",
+      "from": {
+        "eventId": "h1vczij7vrvgb79jjswkb7jj"
+      },
+      "to": {
+        "groupId": "orhrqw07v2nmco862o3kma7d"
+      }
+    },
+    {
+      "id": "s66iqf9ivvxpilxyyaa9tl1o",
+      "from": {
+        "blockId": "t64wnm2nk4c3xrvxtx2a9i85"
+      },
+      "to": {
+        "groupId": "qn9vp2c6u8rohkg6wb6sc1qn"
+      }
+    },
+    {
+      "id": "r0ni43hu3gcbps7q5hdaj31n",
+      "from": {
+        "blockId": "s0ccfwbm34ejoydet8ynem4j"
+      },
+      "to": {
+        "groupId": "v7lbypjonbjo3fgmxl1xf0u4"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "lhb5bsot0d8ftpg49mojo4t3",
+      "name": "Acoes.Menu.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "gg8gy4r5cih2yqk9zwerynyb",
+      "name": "Agendamento.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vu0hag2symvnm1fsdjcitni8b",
+      "name": "InformacoesParaCliente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vaa5lbwjqn9oe2nljl6uhhpy4",
+      "name": "Opcoes.Direcionamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xoq23cjcolsaz6e9jght2cdb",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "i5x5v3tvjrglpta9sfiqizv1",
+      "name": "Segmento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "yfi9k0s9rs06fiwldosgoahb",
+      "name": "AgendarParaOutroPet",
+      "isSessionVariable": false
+    },
+    {
+      "id": "m0cu7dzpjtm8htwhsj5amvjn",
+      "name": "InformacoesParaOCliente.Mostrar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "jy791jpa6hscm5jgufqxb5ez",
+      "name": "Cliente.Novo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "b7u0tdu5nawbaogblzu54aba",
+      "name": "Acoes.Menu.Selecionado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "v028m7kz6s2pa6v8le7z7ms8",
+      "name": "Direcionamento.Mensagem",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "h1vczij7vrvgb79jjswkb7jj",
+      "outgoingEdgeId": "r2h8x18sg7bvctwyw0v5znyp",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true
+    }
+  }
+}

@@ -1,0 +1,1801 @@
+{
+  "name": "Cadastro de pet",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "yu0rt4r46s3p0g9bdtm51xr0",
+      "title": "Perguntar Espécie?",
+      "graphCoordinates": {
+        "x": 810.56,
+        "y": -10.21
+      },
+      "blocks": [
+        {
+          "id": "j9bmiy4cn4rkkmg2k5937b6u",
+          "outgoingEdgeId": "gz7yer2iv1t0t7np6khub89p",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "azcwwctmikx23wvcy213y7di",
+              "outgoingEdgeId": "rcutejswb3tg0fcqh5fkwv6h",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "cyqvov3ahxi0giwfv37ojgjh",
+                    "variableId": "m76n6bz1129bmc3txxl36hia",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ff9z1ibf4a6diu4w6haavimr",
+      "title": "Pergunta Espécie",
+      "graphCoordinates": {
+        "x": 1187.8,
+        "y": -565.05
+      },
+      "blocks": [
+        {
+          "id": "omh4w0kmzwe4pl33hepodc5o",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Espécies da Loja",
+            "shopId": "{{Loja.Id}}",
+            "species": "vzpo8r1n7byikwwy3iek36tcr",
+            "speciesIds": "c46274t8z3q8co6ce9xduzh2",
+            "speciesNames": "h9udxlbjatmsug4nys1idmtz"
+          }
+        },
+        {
+          "id": "qtoo5o8qba600nts9vresguh",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PetInfo.Especie.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "invoiceId": "{{Fatura.Id}}",
+            "serviceId": "{{Servico.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "huuyinipnar8y2drj071ec5z"
+          }
+        },
+        {
+          "id": "w3wkhym1k3ctjwcdvmhhnha8",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PetInfo.Especie.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "n0rbewlrr9tdfpj06gbin6bj",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "uk4gfizz377ihky4p7lj9jln"
+            }
+          ],
+          "options": {
+            "variableId": "ctm1juyn2rwnw8yoz53nmlof",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "h9udxlbjatmsug4nys1idmtz",
+              "valuesVariableId": "c46274t8z3q8co6ce9xduzh2"
+            }
+          }
+        },
+        {
+          "id": "uy4hdtsmeu0qa1xkv0fabpgm",
+          "outgoingEdgeId": "bu210jpre6qhxp3stxwtw93z",
+          "type": "Jump",
+          "options": {
+            "groupId": "ygc55xt9dcw91cddqvcbxhtw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zjzfufe1xmlxj24cbjijfjki",
+      "title": "Perguntar porte habilitado?",
+      "graphCoordinates": {
+        "x": 2533.12,
+        "y": 957.15
+      },
+      "blocks": [
+        {
+          "id": "rgnjamdhk881ueoalg6f16a2",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jimx99pfswfdlsv7gkwjz90x",
+              "outgoingEdgeId": "xe4rd2e5t5nwjv4mn4bjuzal",
+              "content": {
+                "logicalOperator": "OR",
+                "comparisons": [
+                  {
+                    "id": "cyqvov3ahxi0giwfv37ojgjh",
+                    "variableId": "zexhp3k1pqche5iu9oaozvme",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "q3av0eyelpkm5lz2eky459wy",
+                    "variableId": "zmqnz3turo44wbtjelwe4p91",
+                    "comparisonOperator": "Equal to",
+                    "value": "{{ModoCobranca.PortePelo}}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hnl815tejosiuvbtucvhsjg0",
+          "type": "Set variable",
+          "options": {
+            "variableId": "mdgs9lyhwnmwwm99k80xw8yn",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let breed = {{Pet.Raca}};\n\nif(typeof breed === \"string\"){\n  breed = JSON.parse(breed);\n};\n\nreturn breed.size;",
+            "isCode": true,
+            "expressionDescription": "Preencher porte do pet"
+          }
+        },
+        {
+          "id": "oxu6ao3eqntvxbo5r9ouby89",
+          "type": "Jump",
+          "options": {
+            "groupId": "k848uwah8eaozeyd5kzr2x5y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tlao7c76rjag8raq28no2kyy",
+      "title": "Perguntar Porte",
+      "graphCoordinates": {
+        "x": 2937.03,
+        "y": 916.02
+      },
+      "blocks": [
+        {
+          "id": "nwbqae766wb5yvqhd43nd6nv",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Portes e Pelos da Loja",
+            "shopId": "{{Loja.Id}}",
+            "segmentType": "{{Segmento}}",
+            "displayMode": "{{PetInfo.Porte.Modo}}",
+            "sizes": "vtbrv0zf2h4twq878cpqo56jb",
+            "sizesNames": "cs407ap26pcpr6yb96yqy6v5",
+            "sizesTags": "n3dvifimxm39wybkzvn6vfv0",
+            "hairs": "veskk3tykl1pxr9cng5j2hiym",
+            "hairsNames": "llt4vyshks53k277dp5lo2f8",
+            "hairsTags": "jcr80m0kouru6nbde5kaw0rg"
+          }
+        },
+        {
+          "id": "r3wdypclq8qv9qfjkly8hk5m",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PetInfo.Porte.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "invoiceId": "{{Fatura.Id}}",
+            "serviceId": "{{Servico.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "aa3xo2zppyafbuyhwks6n857"
+          }
+        },
+        {
+          "id": "pd0ltxoebgzeohlxamsfqtcs",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PetInfo.Porte.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "blwdo23yrt5wvy1tmkrmpd4q",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "xgkmgwfwonvaiwlxe4fuufr3"
+            }
+          ],
+          "options": {
+            "variableId": "mdgs9lyhwnmwwm99k80xw8yn",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "cs407ap26pcpr6yb96yqy6v5",
+              "valuesVariableId": "n3dvifimxm39wybkzvn6vfv0"
+            }
+          }
+        },
+        {
+          "id": "adl19pv8wwxgbgzqx24oi4bo",
+          "outgoingEdgeId": "kr7473jehg8rze12f3i1x7nn",
+          "type": "Jump",
+          "options": {
+            "groupId": "k848uwah8eaozeyd5kzr2x5y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k848uwah8eaozeyd5kzr2x5y",
+      "title": "Perguntar pelo habilitado?",
+      "graphCoordinates": {
+        "x": 3319.78,
+        "y": 918.61
+      },
+      "blocks": [
+        {
+          "id": "ilkaex3e3jygzrzabcpxg972",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "wxvdcwe7ggahpfk6xea4h2ov",
+              "outgoingEdgeId": "n8fnl3vgcc4jsv5hevplxg3e",
+              "content": {
+                "logicalOperator": "OR",
+                "comparisons": [
+                  {
+                    "id": "cyqvov3ahxi0giwfv37ojgjh",
+                    "variableId": "x7mho84af7k7fl89mciw62jv",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "m33qoug5qnlxl1rmh0d7g2rg",
+                    "variableId": "zmqnz3turo44wbtjelwe4p91",
+                    "comparisonOperator": "Equal to",
+                    "value": "{{ModoCobranca.PortePelo}}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "jx3tnt7tykzp2dj3qp90rgpk",
+          "type": "Set variable",
+          "options": {
+            "variableId": "zkiby6pdiq4ev8aejviim4wq",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let breed = {{Pet.Raca}};\n\nif(typeof breed === \"string\"){\n  breed = JSON.parse(breed);\n};\n\nreturn breed.hair;",
+            "isCode": true,
+            "expressionDescription": "Preencher pelo do pet"
+          }
+        },
+        {
+          "id": "d1gxskaiwhcepifbx133wi91",
+          "type": "Jump",
+          "options": {
+            "groupId": "lqit5dcw8la9iingvp24maem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qvabmmul4qk1mb0wci5j5148",
+      "title": "Perguntar Pelo",
+      "graphCoordinates": {
+        "x": 3739.55,
+        "y": 916.03
+      },
+      "blocks": [
+        {
+          "id": "jg10b0q89tojhj240rh4dm82",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PetInfo.Pelo.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "invoiceId": "{{Fatura.Id}}",
+            "serviceId": "{{Servico.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "ntcldbf0d4y0r1j2iuybmuqx"
+          }
+        },
+        {
+          "id": "wvo1azrh2to3gmul5yd5hzvz",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PetInfo.Pelo.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "duvrcayzit14skvab39jca60",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "cc8hgrc8wzjwaojrtdwlqvru"
+            }
+          ],
+          "options": {
+            "variableId": "zkiby6pdiq4ev8aejviim4wq",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "llt4vyshks53k277dp5lo2f8",
+              "valuesVariableId": "jcr80m0kouru6nbde5kaw0rg"
+            }
+          }
+        },
+        {
+          "id": "s08fj6550yyysk053lf6faq2",
+          "type": "Jump",
+          "options": {
+            "groupId": "lqit5dcw8la9iingvp24maem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eylbv723elu462nl421mjo8t",
+      "title": "Perguntar Nome",
+      "graphCoordinates": {
+        "x": 420.23,
+        "y": -2.49
+      },
+      "blocks": [
+        {
+          "id": "bc4mo70ar1jgkp2tv04rp61c",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PetInfo.Nome.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "invoiceId": "{{Fatura.Id}}",
+            "serviceId": "{{Servico.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "s6l888zop0p45gbmrtsnodi1"
+          }
+        },
+        {
+          "id": "tpcpu6ay72x9mmzklaxij0eb",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "yXXQ54Kd3A",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PetInfo.Nome.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "un0akl637swwn3gqhvznpg1b",
+          "outgoingEdgeId": "qkrmddoipigpmmku88ockdm7",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Qual o nome do pet",
+              "button": "Enviar"
+            },
+            "variableId": "ljp5vgsu70x9kckg4py8pyri"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ygc55xt9dcw91cddqvcbxhtw",
+      "title": "Perguntar Raça?",
+      "graphCoordinates": {
+        "x": 1232.98,
+        "y": 17.96
+      },
+      "blocks": [
+        {
+          "id": "bp1beubl8jt006uzaut8iay3",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "tr89vpvzfozfeasdup8gf7lc",
+              "outgoingEdgeId": "s0q2mkf9ckduw7s6ejntg7m1",
+              "content": {
+                "logicalOperator": "OR",
+                "comparisons": [
+                  {
+                    "id": "cyqvov3ahxi0giwfv37ojgjh",
+                    "variableId": "j50s7szaldiiterfyyl93f79",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "rgk1uylzm5846bzav53z9971",
+                    "variableId": "zmqnz3turo44wbtjelwe4p91",
+                    "comparisonOperator": "Equal to",
+                    "value": "{{ModoCobranca.Raca}}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "u1ur9lema0ub7odjwab980pr",
+          "outgoingEdgeId": "pcoji2gvpbb6av7hh1u74p42",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vivxk82xb7r6tzq17nn9u0g8r",
+            "isUnsafe": false,
+            "expressionToEvaluate": "Perguntar porte habilitado?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ynz4s24cwznkapod9ng4fblr",
+      "title": "Perguntar Raça",
+      "graphCoordinates": {
+        "x": 2106.43,
+        "y": -653.6
+      },
+      "blocks": [
+        {
+          "id": "dra5evth46c38wywt5x0f06t",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PetInfo.Raca.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "invoiceId": "{{Fatura.Id}}",
+            "serviceId": "{{Servico.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "xnfpmlydslbgum3t3y7xvfb8"
+          }
+        },
+        {
+          "id": "hs24oi0z63n6et06o7d8win4",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "93Z8e277hv",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PetInfo.Raca.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "newaegcs2mvcmw98aj7465a0",
+          "outgoingEdgeId": "nqtvlex0q2ne5t0fr1vunxnq",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Qual a raça do  seu pet?",
+              "button": "Enviar"
+            },
+            "variableId": "hltg3kb5ndbbd5dhmpvg9ydy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mu512jb03g420ec0kqxjz9iu",
+      "title": "Exibir raças parecidas",
+      "graphCoordinates": {
+        "x": 2511.76,
+        "y": -655.71
+      },
+      "blocks": [
+        {
+          "id": "m3hsin7l2mleiuvxyfcb8f60",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Raças",
+            "shopId": "{{Loja.Id}}",
+            "specie": "{{Pet.Especie}}",
+            "name": "{{Raca.Nome}}",
+            "breeds": "vwn3r2pof3lm41dypmzcnciff",
+            "breedValues": "ms8map2k4bz0vw5yfrkkwzkt",
+            "breedsNames": "roe4qfwes8yavvag06hdbvga",
+            "petSRD": "vvm7bb0bmecq7635oyxb4q1oq"
+          }
+        },
+        {
+          "id": "hy94gttq7nhw13o7caxb1e28",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vivxk82xb7r6tzq17nn9u0g8r",
+            "isUnsafe": false,
+            "expressionToEvaluate": "Perguntar porte habilitado?"
+          }
+        },
+        {
+          "id": "bylcirswy31alk9iuqbd3eb1",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar raça similiar selecionada",
+            "similarBreeds": "{{Racas}}",
+            "petSRD": "{{Pet.SRD}}",
+            "petBreed": "zdil2xstofoc2b5xp4i6mdmi"
+          }
+        },
+        {
+          "id": "it6sdhnl5lbangs4ebsk876l",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jxxi2wm6uyepxd36gim10mw0",
+              "outgoingEdgeId": "mahwiqf32ooalyx86tgmewf7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "dgepdov9o247eeepit090rlj",
+                    "variableId": "zdil2xstofoc2b5xp4i6mdmi",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hysovq6p55rxtbbdllvy9do3",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vkmbpanq1nfzpoivmhpb5fwjd",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let racas = {{Racas.Valores}};\n\nif(typeof racas === \"string\"){\n  try {\n    racas = JSON.parse(racas);\n  } catch (e) {\n    racas = [];\n  }\n};\n\n// Nenhuma raça parecida: a lista vem vazia (loja sem SRD ou com vários SRD)\n// ou só com o SRD.\nreturn !Array.isArray(racas) || racas.length <= 1;\n",
+            "isCode": true
+          }
+        },
+        {
+          "id": "qn9alia4q40v2zz3x9o6yosl",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "u9xmlncm6x2ri9nwaeq1k14m",
+              "outgoingEdgeId": "vybz4g5f3tm337yamp7d3x6a",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "w0g4wp2lk2z5jjur5wgsinio",
+                    "variableId": "vkmbpanq1nfzpoivmhpb5fwjd",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wskaog51z7cq9606xn0vvkaz",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "C2VrvALDqB",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Ótimo! Encontramos algumas raças parecidas. Qual delas é a correta? "
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "o2yambver1ck073s4arz1nix",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "adl0bp02pb91alza2x83bncg"
+            }
+          ],
+          "options": {
+            "variableId": "zdil2xstofoc2b5xp4i6mdmi",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "roe4qfwes8yavvag06hdbvga",
+              "valuesVariableId": "ms8map2k4bz0vw5yfrkkwzkt"
+            }
+          }
+        },
+        {
+          "id": "x5jaz8tb66hp0wb1mkdk1gz0",
+          "outgoingEdgeId": "g38ql91xn67stgwsqagmac77",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "G5ag2wNFkO",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Obrigado..."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lqit5dcw8la9iingvp24maem",
+      "title": "Criar Pet",
+      "graphCoordinates": {
+        "x": 4127.67,
+        "y": 438.16
+      },
+      "blocks": [
+        {
+          "id": "uk75ddutv5k52e6iw0itaqv5",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vby69iq7xhbd8no8vh8m6bfzj",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let breed = {{Pet.Raca}};\n\nif(typeof breed === \"string\"){\n  breed = JSON.parse(breed);\n};\n\n\nreturn breed.id;",
+            "isCode": true,
+            "expressionDescription": "Preencher raca do pet"
+          }
+        },
+        {
+          "id": "1rd00celhjwu4t4sexst19wy",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar raça não aceita",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "breed": "{{Pet.Raca}}",
+            "notAcceptedMessage": "Raça não aceita no estabelecimento",
+            "isBreedNotAccepted": "vvkt9yt56c9hg9cnbcy730cwr",
+            "breedNotAcceptedMessage": "vh6c2faz05340bmfxnk2l5uhq"
+          }
+        },
+        {
+          "id": "d4mjwru7q9cvxfv1vb6rp31f",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "6ldhc11uao3pghfvulxe4d9f",
+              "outgoingEdgeId": "65gimbex3itkgvx76iye3mly",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "jdypybcaerc9lfhlqs9zvfk2",
+                    "variableId": "vvkt9yt56c9hg9cnbcy730cwr",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "sb2osk6s239c8xm3zsw5wm0i",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Criar novo Pet",
+            "clientId": "{{Cliente.Id}}",
+            "name": "{{Pet.Nome}}",
+            "specieId": "{{Pet.Especie}}",
+            "breedId": "{{Pet.Raca.Id}}",
+            "gender": "{{Pet.Genero}}",
+            "size": "{{Pet.Porte}}",
+            "hair": "{{Pet.Pelo}}",
+            "pet": "vra2l9kj7g57lgah9bteq9a8c",
+            "petId": "v0g068n7s6nrz6dskmqq7yg5",
+            "petName": "ljp5vgsu70x9kckg4py8pyri"
+          }
+        },
+        {
+          "id": "vao5728qgnbh8fd3q8nqrfpn",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "GEQdnfTKJk",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Perfeito. Para continuar, vamos seguir com o agendamento."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "rql8deb5te3q3u7llkug55my",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jt5tkxq1enh968teph26d9w2",
+              "outgoingEdgeId": "f93p7pl4dzwtdmf0ox57tu01",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "fw09pog1ywacb6gasoeqf8xc",
+                    "variableId": "vrb83grjcsoyt97br163xkan3",
+                    "comparisonOperator": "Equal to",
+                    "value": "CLIENTS"
+                  },
+                  {
+                    "id": "g9bju6srv4kv1wjk3w210k5v",
+                    "variableId": "vc9y70m8z8c4bokjuq4y1yft9",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mpfcl298m90qdb83uwadlo6q",
+          "outgoingEdgeId": "fr3pxv010iioy4u83y5k8tw2",
+          "type": "Set variable",
+          "options": {
+            "variableId": "nat0bxr57ljfmdhdkb4flax5",
+            "isUnsafe": false,
+            "expressionToEvaluate": "true",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dty6410lfpajmu6zn6oqghuz",
+      "title": "Voltar para o typebot",
+      "graphCoordinates": {
+        "x": 4136.23,
+        "y": 1451.21
+      },
+      "blocks": [
+        {
+          "id": "vdz445g9uve3vtzu80i0u1c9",
+          "type": "Set variable",
+          "options": {
+            "variableId": "zxwg5iobmysqk9pulfyjj4gc",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Agendamento para outro pet?\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "zc0aadf2xb9axubnaw6qnxrf",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "yf9hn91whdr35kgq56kknacl",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "g3xlw2yohveiocl1jsrwlg87",
+      "title": "Verificar segmento",
+      "graphCoordinates": {
+        "x": 3252,
+        "y": 456.27
+      },
+      "blocks": [
+        {
+          "id": "bykhel2bteewx2noz8oahyyc",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "j14q4m75bvw8cztmamm7y42q",
+              "outgoingEdgeId": "vzgra88kffkslxvv4b34eu8y",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "e28c6ohs1hsblzvnf6492ren",
+                    "variableId": "s7nepmntz4t1imbkejmiufv4",
+                    "comparisonOperator": "Equal to",
+                    "value": "CLINIC"
+                  },
+                  {
+                    "id": "jwqqr8nen06e884xmkcq6szs",
+                    "variableId": "zexhp3k1pqche5iu9oaozvme",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "z21372wlrm8iffg24wqyup1b",
+          "type": "Jump",
+          "options": {
+            "groupId": "{{Pular.Para}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hzl0h2noq465ewku37imd6jd",
+      "title": "Preencher porte e pelo",
+      "graphCoordinates": {
+        "x": 3666.58,
+        "y": 447.58
+      },
+      "blocks": [
+        {
+          "id": "ep978nxk9wxhc3zrqexrzdsj",
+          "type": "Set variable",
+          "options": {
+            "variableId": "zkiby6pdiq4ev8aejviim4wq",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let breed = {{Pet.Raca}};\n\nif(typeof breed === \"string\"){\n  breed = JSON.parse(breed);\n};\n\nreturn breed.hair;",
+            "isCode": true,
+            "expressionDescription": "Preencher pelo do pet"
+          }
+        },
+        {
+          "id": "ejnenys25j6vrlshd5fiunii",
+          "outgoingEdgeId": "ak3kvilyerctsp846gx6kyel",
+          "type": "Set variable",
+          "options": {
+            "variableId": "mdgs9lyhwnmwwm99k80xw8yn",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let breed = {{Pet.Raca}};\n\nif(typeof breed === \"string\"){\n  breed = JSON.parse(breed);\n};\n\nreturn breed.size;",
+            "isCode": true,
+            "expressionDescription": "Preencher porte do pet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "myh6c69cvvyjzh7jo759wbxm",
+      "title": "Caso não encontre raças parecidas",
+      "graphCoordinates": {
+        "x": 2103,
+        "y": -324.5
+      },
+      "blocks": [
+        {
+          "id": "zyruu5et70bj0i8pf91zc6b0",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vc72ootgxell5mpica8fb4cgk",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let maxAttempts = {{Tentativas.De.Busca}};\n\nif(!maxAttempts){\n  maxAttempts = 1;\n}else {\n  maxAttempts += 1;\n}\nreturn maxAttempts;\n\n",
+            "isCode": true
+          }
+        },
+        {
+          "id": "hj5ajpeor90c0l9nw7xmow9f",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vuhzme7bxgtm3cj4wd367o7v3",
+            "isUnsafe": false,
+            "expressionToEvaluate": "const maxAttempts = {{Tentativas.De.Busca}};\n\nswitch (maxAttempts){\n  case 1:\n    return \"Não consegui localizar essa raça 😕 Pode conferir a escrita e tentar novamente?\";\n  case 2:\n    return \"Ainda não encontrei essa raça no sistema. Tente digitar exatamente como aparece na lista oficial ou envie apenas o nome da raça.\"\n  case 3: \n    return \"Não consegui identificar a raça após 3 tentativas. Vou te mostrar as opções disponíveis para você selecionar, tudo bem?\"\n}\n\n\n",
+            "isCode": true
+          }
+        },
+        {
+          "id": "hf13h3s7z6vgaaiwzf7611mj",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vkmbpanq1nfzpoivmhpb5fwjd",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "lcs0s44ohf4pmorepsuuus21",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "g7lc9qn9vcds8k56kuuq9kki",
+              "outgoingEdgeId": "hume15lr2uf87p5y4bl2zvqq",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "pead2ud9lj61w35gsh37g62t",
+                    "variableId": "vc72ootgxell5mpica8fb4cgk",
+                    "comparisonOperator": "Equal to",
+                    "value": "3"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "lgcpnqj4czkeqixaujdx8z80",
+          "outgoingEdgeId": "ifhtht6gbdv8sjr18f3f70dn",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "MTn4cTgQQn",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Mensagem.De.Nova.Busca}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "j8ynq55k84fwgrato9vfu445",
+      "title": "Mostrar opções alternativas",
+      "graphCoordinates": {
+        "x": 2108.75,
+        "y": 551.5
+      },
+      "blocks": [
+        {
+          "id": "ya88lhjcsh0r2w2pys991dr0",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "6t89tjne5u",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Como você está com problemas pra encontrar uma raça, sugerimos as opções abaixo:"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "yh578mrc50y50pcbdmw5hifx",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "ekz113yy5scoha03a8gm9kiz",
+              "outgoingEdgeId": "itgwcoinirofmnx9dylisv74",
+              "content": "Encaminhar para atendente"
+            },
+            {
+              "id": "fni2rgrkmzf45cso84d6sc3f",
+              "outgoingEdgeId": "cxnn27itrtmvckdcw8mly3vw",
+              "content": "Selecionar SRD - Sem raça definida",
+              "displayCondition": {
+                "isEnabled": true,
+                "condition": {
+                  "logicalOperator": "AND",
+                  "comparisons": [
+                    {
+                      "id": "tp5273srdsetk9x2m4q7w8ze",
+                      "variableId": "vvm7bb0bmecq7635oyxb4q1oq",
+                      "comparisonOperator": "Is set"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vbqygcn69m3scihhizqwuzys",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 1728.59,
+        "y": 554.7
+      },
+      "blocks": [
+        {
+          "id": "xmki15hmaenuvmwa0w6v4k2w",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cd9a1027fm8d9ouoq79h4v8l",
+      "title": "Selecionar SRD",
+      "graphCoordinates": {
+        "x": 2512.25,
+        "y": 555
+      },
+      "blocks": [
+        {
+          "id": "mrgeh8y6y8uzholkzt4ewz8n",
+          "outgoingEdgeId": "vwj80bj4trq01tbefua10y42",
+          "type": "Set variable",
+          "options": {
+            "variableId": "zdil2xstofoc2b5xp4i6mdmi",
+            "isUnsafe": false,
+            "expressionToEvaluate": "{{Pet.SRD}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "josyywyquuawtg3xay7auldb",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 4529.5,
+        "y": 892.91
+      },
+      "blocks": [
+        {
+          "id": "t2gv4x0y6bh4nfjqfdr8vmp2",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "uok4vmzvouidvsqkqc1he4vw",
+      "title": "Raça não aceita",
+      "graphCoordinates": {
+        "x": 4517.3,
+        "y": 595.01
+      },
+      "blocks": [
+        {
+          "id": "7irowyigwak11pnsjk4kvc5y",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "qg3khq1nap",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Raca.Nao.Aceita.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "d9juv6z9jiro2s72s6ov5qm0",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "rqaj1g512ofp7i4g74sfsxci",
+      "title": "Raça selecionada",
+      "graphCoordinates": {
+        "x": 3248,
+        "y": 160.83
+      },
+      "blocks": [
+        {
+          "id": "pmbpgzmeb8mxygcym5j23eqb",
+          "type": "Code",
+          "options": {
+            "name": "Selecionar nome da raça",
+            "content": "const rawBreed = {{Pet.Raca}};\n\nlet breed = JSON.parse(rawBreed);\n\nsetVariable('Pet.Raca.Nome', breed.name);",
+            "isExecutedOnClient": false
+          }
+        },
+        {
+          "id": "taruc1fvq2lnizcjgc4z34ix",
+          "outgoingEdgeId": "n1rh62zk7w3ra90v4hwcpb9r",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "tZn_8j96f8",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Opção {{Pet.Raca.Nome}} encontrada"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "gz7yer2iv1t0t7np6khub89p",
+      "from": {
+        "blockId": "j9bmiy4cn4rkkmg2k5937b6u"
+      },
+      "to": {
+        "groupId": "ygc55xt9dcw91cddqvcbxhtw"
+      }
+    },
+    {
+      "id": "rcutejswb3tg0fcqh5fkwv6h",
+      "from": {
+        "blockId": "j9bmiy4cn4rkkmg2k5937b6u",
+        "itemId": "azcwwctmikx23wvcy213y7di"
+      },
+      "to": {
+        "groupId": "ff9z1ibf4a6diu4w6haavimr"
+      }
+    },
+    {
+      "id": "sosrzbym8t4g7imuuea645od",
+      "from": {
+        "blockId": "ohb6tqkl0wqgd3nqyll0cxnj"
+      },
+      "to": {
+        "groupId": "ygc55xt9dcw91cddqvcbxhtw"
+      }
+    },
+    {
+      "id": "xe4rd2e5t5nwjv4mn4bjuzal",
+      "from": {
+        "blockId": "rgnjamdhk881ueoalg6f16a2",
+        "itemId": "jimx99pfswfdlsv7gkwjz90x"
+      },
+      "to": {
+        "groupId": "tlao7c76rjag8raq28no2kyy",
+        "blockId": "nwbqae766wb5yvqhd43nd6nv"
+      }
+    },
+    {
+      "id": "dwurt7l5090ilb2mnt4a2otf",
+      "from": {
+        "blockId": "imyq6xl06f5xr0jpkgv4dovk"
+      },
+      "to": {
+        "groupId": "k848uwah8eaozeyd5kzr2x5y"
+      }
+    },
+    {
+      "id": "n8fnl3vgcc4jsv5hevplxg3e",
+      "from": {
+        "blockId": "ilkaex3e3jygzrzabcpxg972",
+        "itemId": "wxvdcwe7ggahpfk6xea4h2ov"
+      },
+      "to": {
+        "groupId": "qvabmmul4qk1mb0wci5j5148"
+      }
+    },
+    {
+      "id": "hthm0o3dvgcd6k6ziga7e1sm",
+      "from": {
+        "blockId": "ha999a776o1e9uieoz7fm7fw"
+      },
+      "to": {
+        "groupId": "lqit5dcw8la9iingvp24maem"
+      }
+    },
+    {
+      "id": "qkrmddoipigpmmku88ockdm7",
+      "from": {
+        "blockId": "un0akl637swwn3gqhvznpg1b"
+      },
+      "to": {
+        "groupId": "yu0rt4r46s3p0g9bdtm51xr0"
+      }
+    },
+    {
+      "id": "s0q2mkf9ckduw7s6ejntg7m1",
+      "from": {
+        "blockId": "bp1beubl8jt006uzaut8iay3",
+        "itemId": "tr89vpvzfozfeasdup8gf7lc"
+      },
+      "to": {
+        "groupId": "ynz4s24cwznkapod9ng4fblr"
+      }
+    },
+    {
+      "id": "qvls959ahjyxe5e86sa77kdn",
+      "from": {
+        "blockId": "v7axkzhwro3ztustgad0ite6",
+        "itemId": "vz3duirhhjz0vtsk0dddaosh"
+      },
+      "to": {
+        "groupId": "mu512jb03g420ec0kqxjz9iu"
+      }
+    },
+    {
+      "id": "cw52sggugu4674givvpkzpww",
+      "from": {
+        "eventId": "mm9fkxsnm76iakcj0bnefjyb"
+      },
+      "to": {
+        "groupId": "eylbv723elu462nl421mjo8t"
+      }
+    },
+    {
+      "id": "xge3zzobrhlrb20m1gqszpof",
+      "from": {
+        "blockId": "gwbnlv91mx3ayilg8023ad2v"
+      },
+      "to": {
+        "groupId": "dty6410lfpajmu6zn6oqghuz"
+      }
+    },
+    {
+      "id": "o1vkbaxw8vmotj29p8wn7qr3",
+      "from": {
+        "blockId": "shkjqanl06zjtabwd56ws8kl",
+        "itemId": "mr1yj3o6zkxd9sx8jff5mmst"
+      },
+      "to": {
+        "groupId": "g3xlw2yohveiocl1jsrwlg87"
+      }
+    },
+    {
+      "id": "pcoji2gvpbb6av7hh1u74p42",
+      "from": {
+        "blockId": "u1ur9lema0ub7odjwab980pr"
+      },
+      "to": {
+        "groupId": "g3xlw2yohveiocl1jsrwlg87"
+      }
+    },
+    {
+      "id": "fr3pxv010iioy4u83y5k8tw2",
+      "from": {
+        "blockId": "mpfcl298m90qdb83uwadlo6q"
+      },
+      "to": {
+        "groupId": "dty6410lfpajmu6zn6oqghuz"
+      }
+    },
+    {
+      "id": "oacurnqvfqho5kaayyurn4ha",
+      "from": {
+        "blockId": "eys2a7i02bj0hn8somcj8sq1"
+      },
+      "to": {
+        "groupId": "lqit5dcw8la9iingvp24maem"
+      }
+    },
+    {
+      "id": "wwhdsjpa5ncqtqm4su7z3oj2",
+      "from": {
+        "blockId": "haiaeu3o8t7obgqglsq79hg3"
+      },
+      "to": {
+        "groupId": "lqit5dcw8la9iingvp24maem"
+      }
+    },
+    {
+      "id": "kr7473jehg8rze12f3i1x7nn",
+      "from": {
+        "blockId": "adl19pv8wwxgbgzqx24oi4bo"
+      },
+      "to": {
+        "groupId": "k848uwah8eaozeyd5kzr2x5y"
+      }
+    },
+    {
+      "id": "bu210jpre6qhxp3stxwtw93z",
+      "from": {
+        "blockId": "uy4hdtsmeu0qa1xkv0fabpgm"
+      },
+      "to": {
+        "groupId": "ygc55xt9dcw91cddqvcbxhtw"
+      }
+    },
+    {
+      "id": "nqtvlex0q2ne5t0fr1vunxnq",
+      "from": {
+        "blockId": "newaegcs2mvcmw98aj7465a0"
+      },
+      "to": {
+        "groupId": "mu512jb03g420ec0kqxjz9iu"
+      }
+    },
+    {
+      "id": "g38ql91xn67stgwsqagmac77",
+      "from": {
+        "blockId": "x5jaz8tb66hp0wb1mkdk1gz0"
+      },
+      "to": {
+        "groupId": "g3xlw2yohveiocl1jsrwlg87"
+      }
+    },
+    {
+      "id": "vzgra88kffkslxvv4b34eu8y",
+      "from": {
+        "blockId": "bykhel2bteewx2noz8oahyyc",
+        "itemId": "j14q4m75bvw8cztmamm7y42q"
+      },
+      "to": {
+        "groupId": "hzl0h2noq465ewku37imd6jd"
+      }
+    },
+    {
+      "id": "ak3kvilyerctsp846gx6kyel",
+      "from": {
+        "blockId": "ejnenys25j6vrlshd5fiunii"
+      },
+      "to": {
+        "groupId": "lqit5dcw8la9iingvp24maem"
+      }
+    },
+    {
+      "id": "vybz4g5f3tm337yamp7d3x6a",
+      "from": {
+        "blockId": "qn9alia4q40v2zz3x9o6yosl",
+        "itemId": "u9xmlncm6x2ri9nwaeq1k14m"
+      },
+      "to": {
+        "groupId": "myh6c69cvvyjzh7jo759wbxm"
+      }
+    },
+    {
+      "id": "hume15lr2uf87p5y4bl2zvqq",
+      "from": {
+        "blockId": "lcs0s44ohf4pmorepsuuus21",
+        "itemId": "g7lc9qn9vcds8k56kuuq9kki"
+      },
+      "to": {
+        "groupId": "j8ynq55k84fwgrato9vfu445"
+      }
+    },
+    {
+      "id": "itgwcoinirofmnx9dylisv74",
+      "from": {
+        "blockId": "yh578mrc50y50pcbdmw5hifx",
+        "itemId": "ekz113yy5scoha03a8gm9kiz"
+      },
+      "to": {
+        "groupId": "vbqygcn69m3scihhizqwuzys"
+      }
+    },
+    {
+      "id": "cxnn27itrtmvckdcw8mly3vw",
+      "from": {
+        "blockId": "yh578mrc50y50pcbdmw5hifx",
+        "itemId": "fni2rgrkmzf45cso84d6sc3f"
+      },
+      "to": {
+        "groupId": "cd9a1027fm8d9ouoq79h4v8l"
+      }
+    },
+    {
+      "id": "vwj80bj4trq01tbefua10y42",
+      "from": {
+        "blockId": "mrgeh8y6y8uzholkzt4ewz8n"
+      },
+      "to": {
+        "groupId": "g3xlw2yohveiocl1jsrwlg87"
+      }
+    },
+    {
+      "id": "ifhtht6gbdv8sjr18f3f70dn",
+      "from": {
+        "blockId": "lgcpnqj4czkeqixaujdx8z80"
+      },
+      "to": {
+        "groupId": "ynz4s24cwznkapod9ng4fblr",
+        "blockId": "newaegcs2mvcmw98aj7465a0"
+      }
+    },
+    {
+      "id": "f93p7pl4dzwtdmf0ox57tu01",
+      "from": {
+        "blockId": "rql8deb5te3q3u7llkug55my",
+        "itemId": "jt5tkxq1enh968teph26d9w2"
+      },
+      "to": {
+        "groupId": "josyywyquuawtg3xay7auldb"
+      }
+    },
+    {
+      "id": "65gimbex3itkgvx76iye3mly",
+      "from": {
+        "blockId": "d4mjwru7q9cvxfv1vb6rp31f",
+        "itemId": "6ldhc11uao3pghfvulxe4d9f"
+      },
+      "to": {
+        "groupId": "uok4vmzvouidvsqkqc1he4vw"
+      }
+    },
+    {
+      "id": "mahwiqf32ooalyx86tgmewf7",
+      "from": {
+        "blockId": "it6sdhnl5lbangs4ebsk876l",
+        "itemId": "jxxi2wm6uyepxd36gim10mw0"
+      },
+      "to": {
+        "groupId": "rqaj1g512ofp7i4g74sfsxci"
+      }
+    },
+    {
+      "id": "n1rh62zk7w3ra90v4hwcpb9r",
+      "from": {
+        "blockId": "taruc1fvq2lnizcjgc4z34ix"
+      },
+      "to": {
+        "groupId": "g3xlw2yohveiocl1jsrwlg87"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "mr5gcxppimaopoekuve4azez",
+      "name": "Pet.Raca.Nome",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vc9y70m8z8c4bokjuq4y1yft9",
+      "name": "Agendamento.AlgumExistente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vrb83grjcsoyt97br163xkan3",
+      "name": "Fluxo.QuemPodeAgendar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vuhzme7bxgtm3cj4wd367o7v3",
+      "name": "Mensagem.De.Nova.Busca",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vc72ootgxell5mpica8fb4cgk",
+      "name": "Tentativas.De.Busca",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vkmbpanq1nfzpoivmhpb5fwjd",
+      "name": "Sem.Raca.Encontrada",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vby69iq7xhbd8no8vh8m6bfzj",
+      "name": "Pet.Raca.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vgi5zgn206kphywko2f5nsu8w",
+      "name": "Pet.Porte.Label",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvr7hicpdsfbzcuenli2ajkrh",
+      "name": "Pet.Pelo.Label",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vivxk82xb7r6tzq17nn9u0g8r",
+      "name": "Pular.Para",
+      "isSessionVariable": true
+    },
+    {
+      "id": "zxwg5iobmysqk9pulfyjj4gc",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "yf9hn91whdr35kgq56kknacl",
+      "name": "Fluxo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vta76wdvyzrm8ai24xpd6nzkb",
+      "name": "MostrarOutrasRacas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvm7bb0bmecq7635oyxb4q1oq",
+      "name": "Pet.SRD",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vwn3r2pof3lm41dypmzcnciff",
+      "name": "Racas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "veskk3tykl1pxr9cng5j2hiym",
+      "name": "Pelos",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vtbrv0zf2h4twq878cpqo56jb",
+      "name": "Portes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vzpo8r1n7byikwwy3iek36tcr",
+      "name": "Especies",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vb0kdi1fgrvzjc7beihlefcgj",
+      "name": "Servico.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh2pb6sd3un3o7z1spiw7m8nz",
+      "name": "Fatura.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vra2l9kj7g57lgah9bteq9a8c",
+      "name": "Pet",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vpmgjfk5l0vf7bp7fevv2y081",
+      "name": "Pet.Aniversario",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vkc32a9iqbvax74yqiy5b4ai9",
+      "name": "Pet.Genero",
+      "isSessionVariable": true
+    },
+    {
+      "id": "m76n6bz1129bmc3txxl36hia",
+      "name": "PetInfo.Especie.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ctm1juyn2rwnw8yoz53nmlof",
+      "name": "Pet.Especie",
+      "isSessionVariable": false
+    },
+    {
+      "id": "h9udxlbjatmsug4nys1idmtz",
+      "name": "Especies.Nomes",
+      "isSessionVariable": false
+    },
+    {
+      "id": "c46274t8z3q8co6ce9xduzh2",
+      "name": "Especies.Ids",
+      "isSessionVariable": false
+    },
+    {
+      "id": "zexhp3k1pqche5iu9oaozvme",
+      "name": "PetInfo.Porte.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "zmqnz3turo44wbtjelwe4p91",
+      "name": "ModoCobranca",
+      "isSessionVariable": true
+    },
+    {
+      "id": "mdgs9lyhwnmwwm99k80xw8yn",
+      "name": "Pet.Porte",
+      "isSessionVariable": false
+    },
+    {
+      "id": "cs407ap26pcpr6yb96yqy6v5",
+      "name": "Portes.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "n3dvifimxm39wybkzvn6vfv0",
+      "name": "Portes.Tags",
+      "isSessionVariable": false
+    },
+    {
+      "id": "x7mho84af7k7fl89mciw62jv",
+      "name": "PetInfo.Pelo.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "zkiby6pdiq4ev8aejviim4wq",
+      "name": "Pet.Pelo",
+      "isSessionVariable": false
+    },
+    {
+      "id": "llt4vyshks53k277dp5lo2f8",
+      "name": "Pelos.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "jcr80m0kouru6nbde5kaw0rg",
+      "name": "Pelos.Tags",
+      "isSessionVariable": false
+    },
+    {
+      "id": "ljp5vgsu70x9kckg4py8pyri",
+      "name": "Pet.Nome",
+      "isSessionVariable": false
+    },
+    {
+      "id": "j50s7szaldiiterfyyl93f79",
+      "name": "PetInfo.Raca.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "hltg3kb5ndbbd5dhmpvg9ydy",
+      "name": "Raca.Nome",
+      "isSessionVariable": false
+    },
+    {
+      "id": "zdil2xstofoc2b5xp4i6mdmi",
+      "name": "Pet.Raca",
+      "isSessionVariable": false
+    },
+    {
+      "id": "roe4qfwes8yavvag06hdbvga",
+      "name": "Racas.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ms8map2k4bz0vw5yfrkkwzkt",
+      "name": "Racas.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "nat0bxr57ljfmdhdkb4flax5",
+      "name": "NovoPet",
+      "isSessionVariable": true
+    },
+    {
+      "id": "svr8mmf43ai3bhsa38g820oc",
+      "name": "Loja.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "huuyinipnar8y2drj071ec5z",
+      "name": "PetInfo.Especie.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "wizir441qenkgouajfixldel",
+      "name": "Cliente.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "v0g068n7s6nrz6dskmqq7yg5",
+      "name": "Pet.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "i8kptiijw7jd7w3ht4b1qfhc",
+      "name": "Agendamento.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ug0ljvqs1ksv55j75ji6g8ni",
+      "name": "ModoCobranca.PortePelo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "s7nepmntz4t1imbkejmiufv4",
+      "name": "Segmento",
+      "isSessionVariable": false
+    },
+    {
+      "id": "mwp3ap3v1ziz1p82c7i5cwkd",
+      "name": "PetInfo.Porte.Modo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "aa3xo2zppyafbuyhwks6n857",
+      "name": "PetInfo.Porte.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ntcldbf0d4y0r1j2iuybmuqx",
+      "name": "PetInfo.Pelo.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "s6l888zop0p45gbmrtsnodi1",
+      "name": "PetInfo.Nome.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "w0fqse7h9vcmjs7h8hyf0z0e",
+      "name": "ModoCobranca.Raca",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xnfpmlydslbgum3t3y7xvfb8",
+      "name": "PetInfo.Raca.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vomt4p9oph6pa97jx1jwngnly",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvkt9yt56c9hg9cnbcy730cwr",
+      "name": "Raca.Nao.Aceita",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh6c2faz05340bmfxnk2l5uhq",
+      "name": "Raca.Nao.Aceita.Mensagem",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "mm9fkxsnm76iakcj0bnefjyb",
+      "outgoingEdgeId": "cw52sggugu4674givvpkzpww",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}
