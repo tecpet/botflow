@@ -1,0 +1,3046 @@
+{
+  "name": "Meus agendamentos",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "wk2m8737l6fa91no3p8ip0c1",
+      "title": "Seleção de Pet",
+      "graphCoordinates": {
+        "x": 1808.03,
+        "y": 384.15
+      },
+      "blocks": [
+        {
+          "id": "ho3a2jqd9ty3uet3t6r6mozg",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Montar lista de pets com agendamento",
+            "clientPetsSummary": "{{Resumo.Pets}}",
+            "petsValue": "vue7pk8nqwyie1z62ywf4lf61",
+            "petsName": "a4yr3ehxc5zezy0l1b439ci6",
+            "petsDescription": "v5a6sx8kfhxy1wlfmhx0vvl0"
+          }
+        },
+        {
+          "id": "lc8fdrmeknkf8d9veqyvvks8",
+          "type": "Code",
+          "options": {
+            "name": "Validar se existem 1 ou mais pets",
+            "content": "let pets = {{Pets.Valores}};\n\nif (typeof pets === \"string\") {\n pets = JSON.parse(pets)\n} \n\nif(pets.length == 1){\n  setVariable(\"Pet.Unico\", true);\n}else {\n  setVariable(\"Pet.Unico\", false);\n}",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "v49vl3w3cbfpx8ro15h59ol2",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ok59obr2q4f88ric47xsza3a",
+              "outgoingEdgeId": "envl8jw6trnedzht2ap2kpy6",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "nldowo6dyh2rwvzcltivpywn",
+                    "variableId": "vqdtummz5p9akuxva8041p7b5",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n6ih7fcnd5vexocixq69zotz",
+          "type": "Set variable",
+          "options": {
+            "variableId": "a4yr3ehxc5zezy0l1b439ci6",
+            "isUnsafe": false,
+            "type": "Append value(s)",
+            "item": "VOLTAR AO MENU"
+          }
+        },
+        {
+          "id": "jcx2kw6e4juyn04sotyed82y",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vue7pk8nqwyie1z62ywf4lf61",
+            "isUnsafe": false,
+            "type": "Append value(s)",
+            "item": "{ \"id\": null,  \"name\": \"\",\"backToMenu\": true}"
+          }
+        },
+        {
+          "id": "e0aibaisdujn218rcz5ht5oi",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "j6IVLbIPsq",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "De qual pet você gostaria de consultar os agendamentos?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg4tlw392dxw74zrfrg06co2",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "gscjuzparm5sbp643jbatpd6"
+            }
+          ],
+          "options": {
+            "variableId": "vv69jn4mt0tidhtv7ksqbib8",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "a4yr3ehxc5zezy0l1b439ci6",
+              "valuesVariableId": "vue7pk8nqwyie1z62ywf4lf61",
+              "descriptionsVariableId": "v5a6sx8kfhxy1wlfmhx0vvl0"
+            }
+          }
+        },
+        {
+          "id": "u7a977g0k7beo4mkbsnfl7gd",
+          "type": "Code",
+          "options": {
+            "name": "Seleção de Pet",
+            "content": "let pet = {{Pet}};\n\nif (typeof pet === \"string\") {\n pet = JSON.parse(pet);\n};\n\nif (pet.backToMenu) {\n  setVariable(\"Voltar.Ao.Menu\", true);\n}else {\n  setVariable(\"Pet.Id\", pet?.id || null);\n  setVariable(\"Pet.Nome\", pet?.name || \"\");\n}\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "beofs91lx97mzks25xlecyce",
+          "outgoingEdgeId": "d0az7u2tpc1p4uco9cr5izux",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "qes8qfj3j3z3itddr3htb42p",
+              "outgoingEdgeId": "itbqvonirtwduq38e6rz7yhb",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "v7phc9irjbvx19ruy0w9yi73",
+                    "variableId": "vwtak0sgf0sua7i75axqykgm3",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "y1a6sf9d7h61sf2k9a776t54",
+      "title": "Validar agendamentos existentes",
+      "graphCoordinates": {
+        "x": 955.64,
+        "y": -0.1
+      },
+      "blocks": [
+        {
+          "id": "m36zzq50ks2a76bd870lrfji",
+          "outgoingEdgeId": "a8s4vx6ew279yc8j7xy7rq6a",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "zvn179hmdon79d40v66e0isi",
+              "outgoingEdgeId": "bgqyh829ptebxon70kblqa3i",
+              "content": {
+                "logicalOperator": "OR",
+                "comparisons": [
+                  {
+                    "id": "ky30bbl9u4qo3kghqz2se2ys",
+                    "variableId": "vmyp1h05lqy56wgshqzc145ng",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  },
+                  {
+                    "id": "exvzt0srnw7g5it0fecomvk0",
+                    "variableId": "vtyl6xwyehczcied02os8ysa8",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpag6xjvc31n01amlcjt9lkk",
+      "title": "Ir para atendente sem agendamentos",
+      "graphCoordinates": {
+        "x": 1807.02,
+        "y": -26.57
+      },
+      "blocks": [
+        {
+          "id": "kevhgn30rv8u6tlz4386f1lp",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "qlfzMBtAHf",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não foram encontrados agendamentos para seus pets"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "gzgf8v35va4mf1d4h8y8uo29",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ix5nsmxnrbx2qyljvhqogssc",
+      "title": "Seleção de agendamento",
+      "graphCoordinates": {
+        "x": 2296.18,
+        "y": 391.87
+      },
+      "blocks": [
+        {
+          "id": "rhqtxfrp8vuonpzqzz1pfmb6",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Montar lista de agendamentos do cliente",
+            "pet": "{{Pet}}",
+            "clientBookings": "{{Resumo.Agendamentos}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "bookingsValue": "vz5yusq47xdukox9k4jvz7gs7",
+            "bookingsName": "vqh6gdc39mdzsjpiezc12u3vz",
+            "bookingsDescription": "vb0arrx3okl4hic22duqqf17q"
+          }
+        },
+        {
+          "id": "uv14df18dubyquloph61541f",
+          "type": "Code",
+          "options": {
+            "name": "Verificar se existem agendamentos para o pet",
+            "content": "let schedules = {{Agendamentos.Valores}};\n\nif(typeof schedules === \"string\"){\n  schedules = JSON.parse(schedules);\n};\n\nif(schedules.length == 1){\n  setVariable(\"Sem.Agendamentos\", true);\n}else {\n  setVariable(\"Sem.Agendamentos\", false);\n}\n\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "zzheq1crbiui7zjd4igva5bm",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "s6rys2okr0wdl6w74wfeawc1",
+              "outgoingEdgeId": "hiqv92kn1vdfdnjixiaxfee3",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "nqkd764kddqppmjxw8hk4p5i",
+                    "variableId": "vwlgj5o1i2xfp747exi3xyt56",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "ee3r34z42gy7c19kwssd5mgy",
+                    "variableId": "vqdtummz5p9akuxva8041p7b5",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "cpltpq9q8lciyj6bccam9twg",
+              "outgoingEdgeId": "z1d0j5isk2fh6d01b1z8pwjz",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "r8wvqu6nejzk655vzvl55283",
+                    "variableId": "vwlgj5o1i2xfp747exi3xyt56",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "nygkx4fzfkmg2op9b2ntpui8",
+                    "variableId": "vqdtummz5p9akuxva8041p7b5",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "u6pz49497zdwz9ydapsy5cvs",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "t-Y3PaHWqI",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Aqui estão os agendamentos do seu pet {{Pet.Nome}} para  reagendar ou cancelar"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "x97vyc98dxbdasjhhnh5d1it",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "xx35ywzpmcur0ffu8pgdndmj"
+            }
+          ],
+          "options": {
+            "variableId": "vposgmmzrxs7zkurwwus0gbs3",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "vqh6gdc39mdzsjpiezc12u3vz",
+              "valuesVariableId": "vz5yusq47xdukox9k4jvz7gs7",
+              "descriptionsVariableId": "vb0arrx3okl4hic22duqqf17q"
+            }
+          }
+        },
+        {
+          "id": "nkf6agti4nlrunzmxq61909e",
+          "type": "Code",
+          "options": {
+            "name": "Verificar opção selecionada",
+            "content": "let selectedBooking = {{Agendamento.Selecionado}};\n\nif (typeof selectedBooking === \"string\") {\n  selectedBooking = JSON.parse(selectedBooking);\n}\n\nif (selectedBooking.backToMenu) {\n  setVariable(\"Voltar.Ao.Menu\", true);\n} else {\n  setVariable(\"Agendamento.Id\", selectedBooking.id);\n}",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "hn21vv0nb59pyo7nz2s3q3re",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "a20vj7hwwbtcz7kmahjjjo9q",
+              "outgoingEdgeId": "q38t9dwu2178awvko0ctayf7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vxmaon39c3yims11sfi797dr",
+                    "variableId": "vwtak0sgf0sua7i75axqykgm3",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fv3tg95788nwx9oh7qll0686",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "O que você gostaria de fazer?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "l2fq7xaosu9oshncwm1tmc3o",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "ktezztp0olyo1b74wdsirtf7",
+              "outgoingEdgeId": "d491ukz7on8j98irmrpdvt16",
+              "content": "Reagendar",
+              "value": "REAGENDAR"
+            },
+            {
+              "id": "d0tfa6px75zvf7ac9gxqv74x",
+              "outgoingEdgeId": "faia1wlcqnf72kxzilsowpwm",
+              "content": "Cancelar",
+              "value": "CANCELAR"
+            }
+          ],
+          "options": {
+            "variableId": "vmtwe9p53h0etc2cgj58skkts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mjjt5v4gcrsqosyin6a023gq",
+      "title": "Cancelar",
+      "graphCoordinates": {
+        "x": 3897.28,
+        "y": 2088.43
+      },
+      "blocks": [
+        {
+          "id": "d3t4i0bl7fi4lojswhsik7yr",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ci6q3m0tqlgd74u2r5zli4gv",
+              "outgoingEdgeId": "oc62e1w6lirg0qv8j2zu7c1s",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ee8o2nvns3dj6d6zyj1m9c2a",
+                    "variableId": "vqmxld69nbau5zp0b1xvynxz3",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kre140uk4auvrz2r1bv2pwky",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar antecedência mínima para cancelamento",
+            "booking": "{{Agendamento.Selecionado}}",
+            "minCancelAdvanceHours": "{{Antecedencia.Minima.Cancelar}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "canCancel": "eiay7ffgo39t7e4hxutmu9np"
+          }
+        },
+        {
+          "id": "rixldryaqby3v4a6t6knjp6k",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "encm0ottyczr4bycrej7i178",
+              "outgoingEdgeId": "iwlqr92jpcvx7pa0r8hgqmoj",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "mc3ymmg7de9uz8zks7qmhs7l",
+                    "variableId": "eiay7ffgo39t7e4hxutmu9np",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "y5paw0v562ttdyv5imabtlfb",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vx6h42u48h9cpchps7408i2wm",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "ghfl5e7eeju3p4p4hc1jfwgh",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Cancelar um agendamento",
+            "booking": "{{Agendamento.Selecionado}}",
+            "shopId": "{{Loja.Id}}",
+            "paidCannotCancelMessage": "Esse atendimento já está pago, então o cancelamento não pode ser feito por aqui 💳",
+            "cancelSuccess": "uea2vok1w2kbber3nog6njn2",
+            "isCancelBlockedByPayment": "bbf659qjyupng3s665rx4eqc",
+            "cancelBlockedMessage": "iv410v0xm1157qgdry3hozsi"
+          }
+        },
+        {
+          "id": "b3vzjieq6j8auksf678feguo",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "p68mwpkjxh55ucdqr0edcebg",
+              "outgoingEdgeId": "odff9zej4ajlgefy0ufr50ks",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "qe2idkuokv28381kd8x2vaxt",
+                    "variableId": "bbf659qjyupng3s665rx4eqc",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "e8mqwxzjylsfzl6a35ndzxoq",
+              "outgoingEdgeId": "i4irmghj718z9qkfcocj5hta",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ui91wc0cm4wgbkz7wjp70fa7",
+                    "variableId": "uea2vok1w2kbber3nog6njn2",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "parrs0iqexxtn3q28z3ie6ck",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{CancelarAgendamento.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "vr3s5lfkciyr5il252q78akhi"
+          }
+        },
+        {
+          "id": "mx85z78x079qmsnxhncgr4qq",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "MoCbIUVID9",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{CancelarAgendamento.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "eaxnkh126csyat56p73x61kg",
+          "type": "Jump",
+          "options": {
+            "groupId": "mlfvacgxxlua3xf2g0wbzhuq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p6j4veywns15khpswflwbgnd",
+      "title": "Configurações do Fluxo",
+      "graphCoordinates": {
+        "x": 228.28,
+        "y": -2.66
+      },
+      "blocks": [
+        {
+          "id": "rvqroi2nj6av8xzrqy8mo6it",
+          "type": "Set variable",
+          "options": {
+            "variableId": "hlvyg8zavmzscffeshpnq08v",
+            "isUnsafe": false,
+            "expressionToEvaluate": "'BOOKING'",
+            "isCode": true
+          }
+        },
+        {
+          "id": "pvmq9igh395wu4b6ejf75f84",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Informações do cliente",
+            "clientId": "{{Cliente.Id}}",
+            "shopId": "{{Loja.Id}}",
+            "client": "vtiidm6dpso0h7so5a945wgyw",
+            "hasAnyBookings": "vmyp1h05lqy56wgshqzc145ng",
+            "clientPetsSummary": "vtyl6xwyehczcied02os8ysa8",
+            "clientBookingsSummary": "vx09372jufdif28s90ck321dj"
+          }
+        },
+        {
+          "id": "x37cv75nfla1u90do2dqr6gd",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir configurações do fluxo - Info Collection",
+            "selectedMenuConfigurations": "{{Acoes.Menu.Selecionado}}",
+            "petInfoPetNameEnabled": "anoobyot81evd5vbnj0r42qa",
+            "petInfoPetNameMessage": "jvyb95vs42scvjfhzm6alwhp",
+            "petInfoPetSpecieEnabled": "x2xnlm0daq5rpfb0f8bohn0e",
+            "petInfoPetSpecieMessage": "j0p6nzxx0iotwvkw16dbxkoi",
+            "petInfoPetBreedEnabled": "v68ts0fk1hdzafx3gqyyvbxw",
+            "petInfoPetBreedMessage": "bnydvsmr9d1c0mmtyg5ra1j2",
+            "petInfoPetSizeEnabled": "xs4yoih2bwwjfifdwxx7o1wd",
+            "petInfoPetSizeMessage": "fcozzsd12wgx338yf2vhpakt",
+            "petInfoPetSizeMode": "vtvi9gxolia5dyebqybmjiezz",
+            "petInfoPetFurEnabled": "r6ab240nq0tikcm15amtwfzt",
+            "petInfoPetFurMessage": "s0k3ooirs96avwor93ytvfjb",
+            "serviceSelectionValueMode": "vueonwlpfi5tsuz42cb47dgj1",
+            "additionalSelectionEnabled": "visjks37er8288lwvhd0jy908",
+            "additionalSelectionMessage": "vmjby7h7h44l4t4z6tdffz4it",
+            "professionalSelectionEnabled": "vq7xsrmjw8u0yoew5ludlfovo",
+            "professionalSelectionMessage": "vmj31nqu8ej22bh838107mbrl",
+            "promotionSelectionEnabled": "vym89gfbk3onnq4hc74i92mhd",
+            "timeSelectionBehaviorMessage": "oy0rbzzmne5kdkkqzzpwccb7",
+            "timeSelectionBehaviorMinAdvanceHours": "vzolss9owa9jb38n91rhx3mzw",
+            "timeSelectionBehaviorBehavior": "vr4ber0nm81kryi5e2ykn3l1x",
+            "timeSelectionBehaviorTimeDisplayMode": "vqf0qq8ohnc2lim889woheho6",
+            "takeAndBringEnabled": "vcti6xfqwb8ymaviec8sc0rmj",
+            "takeAndBringMessage": "vsyreffwzjpiqwn7jzhbwrftu",
+            "takeAndBringMinAdvanceHours": "vkfrdmaobxzzorbrdj3rsxjlv",
+            "confirmClientNameEnabled": "vjiad0ly17rhktd93568f1nol",
+            "confirmClientNameMessage": "vcyxd3ssipdf62i2exxvvmuyr",
+            "clientCpfEnabled": "vbcsl25c82eej4k1grh2bngh4",
+            "clientCpfMessage": "vkp7rmi0w55s2ubg8o6nxf1xt",
+            "petGenderEnabled": "vdngogk3ohlix8bt3po2mfhrb",
+            "petGenderMessage": "vy8hocx0budbegy6pmu0l9t99",
+            "petBirthEnabled": "vncp70fve0zt4gza6u1fbl7rr",
+            "petBirthMessage": "vu2hfz3995j4g6yohvexdnkz2",
+            "petWeightEnabled": "vu427ss4lstesijpsgxx2wbip",
+            "petWeightMessage": "vcmzspaeg3p19hpnkisi0z698",
+            "scheduleToAnotherPetEnabled": "vmdrsdmmlgl6b0zkxs3ebug5g",
+            "scheduleToAnotherPetMessage": "vysfea71nd5r24hiuusg1gv9b",
+            "sendingInfoItems": "vzfg0npy3w0epzhad0a764ekp",
+            "showSendingInfo": "vcdgy0zo1m7hc0lh0sbnomdvq",
+            "allowCancel": "vqmxld69nbau5zp0b1xvynxz3",
+            "allowCancelMessage": "vr3s5lfkciyr5il252q78akhi",
+            "allowChangeDateAndTime": "vao6y53l5hcxtzoyogjoffd6t",
+            "allowChangeDateAndTimeMessage": "vd16qsxajc4xijwszagt0t72d",
+            "allowCancelMinAdvanceHours": "tagwy4ytnd2qbt3fjbm6b2nr",
+            "allowChangeDateAndTimeMinAdvanceHours": "wrjpnbkw3m9jpc66jle2lmh1"
+          }
+        },
+        {
+          "id": "pinkdo10yzpc8umwrrzrvl7o",
+          "outgoingEdgeId": "jdiy1en1stlhchigjiw03nhy",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "gzsbxl8k6uf2owzqfc6od4g0",
+              "outgoingEdgeId": "jineumka46lnd7yfoyc7bduh",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "r5q8kfkkue1swr94hricq603",
+                    "variableId": "rxkmuv5jzse86iag3bgrgznn",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ath7oqibsatw63n6hmhvezzq",
+      "title": "Ir para seleção de horário",
+      "graphCoordinates": {
+        "x": 3897.84,
+        "y": 532.52
+      },
+      "blocks": [
+        {
+          "id": "yd0owwn74rjs5ubupcx0i3ae",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "kv5is22aksl9drv3rg5z24of",
+              "outgoingEdgeId": "ndy38orpysn450bmf95sdbko",
+              "content": {
+                "logicalOperator": "OR",
+                "comparisons": [
+                  {
+                    "id": "eyy3d73yzqhyj8ogdkzcdxun",
+                    "variableId": "vao6y53l5hcxtzoyogjoffd6t",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  },
+                  {
+                    "id": "n1kdfyf2mtaa09j28niil2p3",
+                    "variableId": "vx09372jufdif28s90ck321dj",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "rpc2ed6bgj8sqxptg575smwm",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar antecedência mínima para reagendamento",
+            "booking": "{{Agendamento.Selecionado}}",
+            "minRescheduleAdvanceHours": "{{Antecedencia.Minima.Reagendar}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "canReschedule": "rgm7l2vujjtxsysl29mv52uo"
+          }
+        },
+        {
+          "id": "xfgazps41ym8dfqslq1cd4au",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "g36v3oivtxkzw1nhtaq25lnv",
+              "outgoingEdgeId": "yfrm0ebpuyhpra5volp2kamx",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "mlbmd7x45vazfqy4pbfvmnyq",
+                    "variableId": "rgm7l2vujjtxsysl29mv52uo",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hbsy4kesa5hwbgegani7145h",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar leva e traz no reagendamento",
+            "bookings": "{{Agendamento.Selecionado}}",
+            "chatbotActions": "{{Acoes.Menu.Valores}}",
+            "sendToAttendant": "gputnvxizeeel03ddlysifni",
+            "attendantMessage": "lb3rxy71so2tuem29plkdjs0"
+          }
+        },
+        {
+          "id": "nxogfyo6v0imahhs2bc17x98",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "rclf4cw5v7e8hue9sw8ip26s",
+              "outgoingEdgeId": "qfp1bjurxu3bqx55rnrfvbhm",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ffv534cdydxqno6o4kevswrw",
+                    "variableId": "gputnvxizeeel03ddlysifni",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "eofovzhq35yn1f9vxlyanw4o",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vx6h42u48h9cpchps7408i2wm",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "zgynlgkbq7srvll3n0f3f3kp",
+          "type": "Code",
+          "options": {
+            "name": "Preencher parametros de horário",
+            "content": "let booking = {{Agendamento.Selecionado}};\n\nif(typeof booking === \"string\"){\n  booking = JSON.parse(booking);\n};\n\nconst services = booking.services.map((service) => service.id);\nconst combos = booking.combos.map((combo) => combo.id);\nconst petId = booking.petId;\nconst serviceSegment = booking.segmentType;\n\nsetVariable(\"Servicos.Ids\", services);\nsetVariable(\"Servico.Id\", services[0]);\nsetVariable(\"Combos.Ids\", combos);\nsetVariable(\"Combo.Id\", combos[0]);\nsetVariable(\"Pet.Id\", petId);\nsetVariable(\"Segmento.Servico\", serviceSegment);\n\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "rj9a4fxgpwu7use0rhn2uzjf",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:selecionar-funcionario",
+            "groupId": "i0rujlendxce2q1ujmvhnyzf",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "pux8o1jmcm5c2n7trdnvy45i",
+      "title": "Ir para atendente",
+      "graphCoordinates": {
+        "x": 4396.65,
+        "y": 1666.44
+      },
+      "blocks": [
+        {
+          "id": "nj3hlmqjmwnnteupbl4dymhp",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lqc4h0bqfwv5uzoc5xb0n93v",
+      "title": "Voltar para seleção de Pet",
+      "graphCoordinates": {
+        "x": 2721.01,
+        "y": 571.11
+      },
+      "blocks": [
+        {
+          "id": "r169wmmzclokgik5mp1iylug",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "zVmEpa7IiE",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Pet.Nome}} não tem nenhum agendamento registrado"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "kd8vrwexpc9n5cfvvqzgkb4h",
+          "type": "Jump",
+          "options": {
+            "groupId": "wk2m8737l6fa91no3p8ip0c1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jq1b0ect1rq9ghcpcnhfb7ho",
+      "title": "Ir para seleção de menus",
+      "graphCoordinates": {
+        "x": 5352.42,
+        "y": 1666.96
+      },
+      "blocks": [
+        {
+          "id": "vtd2atfemiockj77v9npxrp7",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vv3rxzixuekb65b20esot9ah8",
+            "isUnsafe": false,
+            "expressionToEvaluate": "true",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "x8e94ekay46irlsbhmp300c6",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:menu-inicial",
+            "groupId": "khxizo7av66x5bpjftt03b4n",
+            "mergeResults": true,
+            "fluxByVariable": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bftjpv3eswozllqn1trzs2hr",
+      "title": "Ir para",
+      "graphCoordinates": {
+        "x": 1790.6,
+        "y": 1445.28
+      },
+      "blocks": [
+        {
+          "id": "v9657ja9dkdfp7u87qlb6wfg",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vwtak0sgf0sua7i75axqykgm3",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "ji4e6fed6a16jw5hilgr63r9",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:menu-inicial",
+            "groupId": "khxizo7av66x5bpjftt03b4n",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mlfvacgxxlua3xf2g0wbzhuq",
+      "title": "Concluir",
+      "graphCoordinates": {
+        "x": 4881.34,
+        "y": 1527.97
+      },
+      "blocks": [
+        {
+          "id": "gn6pbjzs091wqxsmrt8le4lx",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "b2G1PCXFBy",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Posso te ajudar em algo mais?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hrlipbvc4tf7awmf2vooojim",
+          "type": "Set variable",
+          "options": {
+            "variableId": "rxkmuv5jzse86iag3bgrgznn",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "cx10ap7ukv5cpxsgdfxhivsb",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "a70em92bzjnbi3rbpa7d28qt",
+              "outgoingEdgeId": "mjf1j287v9aocprlr2bl8488",
+              "content": "Sim, por favor",
+              "value": "false"
+            },
+            {
+              "id": "hkc7949pdd670jass1whc9io",
+              "outgoingEdgeId": "vp8x7hs7vihynj7wrens3c0f",
+              "content": "Não, obrigado",
+              "value": "true"
+            }
+          ],
+          "options": {
+            "variableId": "b6kvshusxmh8d0d5xumfqg91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hvesdg30wjwsala7ov5ihaaw",
+      "title": "Ir para finalizar conversa",
+      "graphCoordinates": {
+        "x": 5350.28,
+        "y": 1991.01
+      },
+      "blocks": [
+        {
+          "id": "oh6yiysskpti4thpshfp7ur9",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vv3rxzixuekb65b20esot9ah8",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "hm741k06ph0yasob995ljh2g",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:finalizar-chat",
+            "groupId": "d66nlj5d6gkc0a9alqyotwky",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gqrz2st7glcfcecbzifpqriz",
+      "title": "Direcionamento do cliente",
+      "graphCoordinates": {
+        "x": 3360.48,
+        "y": 1039.24
+      },
+      "blocks": [
+        {
+          "id": "f38qxkw8pf78f8ecq9wleb30",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "mmagg3354gk26m891ob5o67q",
+              "outgoingEdgeId": "a8cyc0bzt6yufnwipvoqm1ya",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "unk78evomk72cjcp6i2ra23k",
+                    "variableId": "vx6h42u48h9cpchps7408i2wm",
+                    "comparisonOperator": "Equal to",
+                    "value": "BOOKING_RESCHEDULE"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ix4qcnrnm4jy8mikahbegbua",
+              "outgoingEdgeId": "rj6o8rkuernq4dud7i420rbb",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "xoioqfwuy89mnbajs8ay9pno",
+                    "variableId": "vx6h42u48h9cpchps7408i2wm",
+                    "comparisonOperator": "Equal to",
+                    "value": "BOOKING_CANCEL"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g33h30mjca52kisl8g05vqrn",
+      "title": "Ir para checkpoint",
+      "graphCoordinates": {
+        "x": 221.69,
+        "y": 941.86
+      },
+      "blocks": [
+        {
+          "id": "hiccw8yn4lr3hbsg443m0rom",
+          "type": "Jump",
+          "options": {
+            "groupId": "{{Grupo.CheckPoint}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grmitadhc7k0bds6f2i3jos2",
+      "title": "Reagendar",
+      "graphCoordinates": {
+        "x": 3895.94,
+        "y": 1588.55
+      },
+      "blocks": [
+        {
+          "id": "x7vj6ewxacq2bji8qh6yta8t",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Reagendar um agendamento",
+            "shopId": "{{Loja.Id}}",
+            "booking": "{{Agendamento.Selecionado}}",
+            "selectedTimeOption": "{{HorarioSelecionado.Valor}}",
+            "rescheduleSuccess": "vjav2x6gomkaj0ktpuysl44mu",
+            "isRescheduleBlockedByPetPlan": "vatwtcruaqqhbni31pomsawj0",
+            "rescheduleBlockedMessage": "vfb7s8yo5haaefxf6sgaqtssw"
+          }
+        },
+        {
+          "id": "q6caj274r3v1ia8q00km7wn7",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "eatxs1elbu6jmb1c075ui75n",
+              "outgoingEdgeId": "yb2auy4k5jxs8obxcva03sma",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "qkzm9aissxbg5tb3v84qbvua",
+                    "variableId": "vjav2x6gomkaj0ktpuysl44mu",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mho0l0qolz39wnx7fnvv5n5e",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "LcIYAQNqmV",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Reagendamento concluído!"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "zet2cczshwebn3qoko2rho36",
+          "type": "Jump",
+          "options": {
+            "groupId": "mlfvacgxxlua3xf2g0wbzhuq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kjlff4j9efadl1r7zqw9jky6",
+      "title": "Voltar para o menu inicial",
+      "graphCoordinates": {
+        "x": 2720.82,
+        "y": 845.55
+      },
+      "blocks": [
+        {
+          "id": "rtz5u0pll5um2fadub1f1l8w",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "zVmEpa7IiE",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Pet.Nome}} não tem nenhum agendamento registrado. Encaminhando para o menu inicial..."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "sqzvcn7ikysibxgvho4awp7u",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:menu-inicial",
+            "groupId": "khxizo7av66x5bpjftt03b4n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z2v0o1clfcsrwqte12embb9j",
+      "title": "Se houver apenas 1 pet",
+      "graphCoordinates": {
+        "x": 2297.5,
+        "y": -53.5
+      },
+      "blocks": [
+        {
+          "id": "syfj3p0mgjt9yilx080mnpil",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vv69jn4mt0tidhtv7ksqbib8",
+            "isUnsafe": false,
+            "expressionToEvaluate": "let pets = {{Pets.Valores}};\n\nif (typeof pets === \"string\") {\n pets = JSON.parse(pets)\n} \n\nreturn pets[0];",
+            "isCode": true
+          }
+        },
+        {
+          "id": "d6zy5pctybkukf1d8z7n1k0d",
+          "outgoingEdgeId": "anrwa6s4ftz0hf3y0q8ufqof",
+          "type": "Code",
+          "options": {
+            "name": "Seleção de pet",
+            "content": "let pet = {{Pet}};\n\nif (typeof pet === \"string\") {\n pet = JSON.parse(pet);\n} ;\n\nsetVariable('Pet.Id', pet?.id || null);\nsetVariable('Pet.Nome', pet?.name || '');\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lre906bfgjec4p3w0zz203d7",
+      "title": "Mensagem de antecedencia minima",
+      "graphCoordinates": {
+        "x": 4393.37,
+        "y": 2257.76
+      },
+      "blocks": [
+        {
+          "id": "e1sgynr5dbff7cjk86f2349e",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "ue3m_vSd8W",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Agendamentos só podem ser cancelados com pelo menos {{Antecedencia.Minima.Cancelar}}h(s) de antecedência"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "y0bsufnsy9jivkagdco2ba25",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "zrxc8dke1gmchbd59y0sdhas",
+              "outgoingEdgeId": "x5csnlwjruca66eqfgv24bpu",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "it5vpesm54bkxvrwcdpjrb93",
+                    "variableId": "vx6h42u48h9cpchps7408i2wm",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ue9lci0gpmuthn28n91zb7az",
+          "type": "Jump",
+          "options": {
+            "groupId": "ix5nsmxnrbx2qyljvhqogssc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guj4tsl12e5s0cfmzu0rn9rj",
+      "title": "Mensagem de antecedencia minima",
+      "graphCoordinates": {
+        "x": 4399.67,
+        "y": 1167.97
+      },
+      "blocks": [
+        {
+          "id": "qd5uf6drwsl0fma9l4l08g1e",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "ue3m_vSd8W",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Agendamentos só podem ser reagendados com pelo menos {{Antecedencia.Minima.Reagendar}}h(s) de antecedência"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "g250bhvhfp1j1j686feraptz",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "xjfdz3sx95zzqfocaphndtjc",
+              "outgoingEdgeId": "bv3dxpq5dct060aabp8kkgjd",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "c8gnm2l1fl4kmegex69ofod5",
+                    "variableId": "vx6h42u48h9cpchps7408i2wm",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "p6lxtmuo7vnbm71cd1zwrk8w",
+          "type": "Jump",
+          "options": {
+            "groupId": "ix5nsmxnrbx2qyljvhqogssc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poappb5f5jvv31t2mfsjq92q",
+      "title": "Agendamento pago",
+      "graphCoordinates": {
+        "x": 4396,
+        "y": 2716
+      },
+      "blocks": [
+        {
+          "id": "mqrkduktg5gq6flij91wqbfh",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "nj1xmkfnlp",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{CancelarAgendamento.Bloqueado.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "xc80hsmzj6c2rvera4v1xdk1",
+          "type": "Jump",
+          "options": {
+            "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kftlhy1x8kgdt1eq9c6s2yrf",
+      "title": "Não foi possível cancelar",
+      "graphCoordinates": {
+        "x": 4397,
+        "y": 2974
+      },
+      "blocks": [
+        {
+          "id": "dc5fzgmobwj2bflf6v3kk02l",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "kaa9gwuvir",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Opa, parece que o seu agendamento já tinha sido confirmado ou foi remarcado. Se estiver em dúvida entre em contato 😁"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "kfh49nei2pvgubgdxnhxfnoz",
+          "type": "Jump",
+          "options": {
+            "groupId": "mlfvacgxxlua3xf2g0wbzhuq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "btx6al2yb2ekiyet4pcs1ez4",
+      "title": "Reagendar em grupo - Carregar",
+      "graphCoordinates": {
+        "x": 3894.98,
+        "y": -51.72
+      },
+      "blocks": [
+        {
+          "id": "jufhfzc025zpvmojbc1ms57l",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Carregar agendamentos do grupo",
+            "shopId": "{{Loja.Id}}",
+            "bookingIds": "{{Agendamento.Ids}}",
+            "leadBookingId": "{{Agendamento.Id}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "groupBookings": "vy67qfk44o2w6svmefss0ako",
+            "groupBookingsCount": "vax10sbephyrwr88blt44lxe",
+            "isGroupReschedule": "vyrzt7j68qd544ud2gidb2vt",
+            "leadBooking": "ve1ka8jz9o39pctarwiqqtml",
+            "groupPetNames": "vzpyegpt3luun2rqkicrbjqo",
+            "groupBookingsSummary": "vy0y0dzk32v08pmwhf1gwmkv"
+          }
+        },
+        {
+          "id": "gf1pyu8jtww3yum1rob8d4fz",
+          "outgoingEdgeId": "b9qpknz9szcq4wyashx4vz6o",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jkuu90gms7imnbrx7h3dglyp",
+              "outgoingEdgeId": "vymsu0s2r93kez7gebuqp3t1",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "t7e74uzpia25wn91z0q6cx3r",
+                    "variableId": "vyrzt7j68qd544ud2gidb2vt",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ld201nrqboqgmls6ocun0tj4",
+      "title": "Reagendar em grupo - Buscar horários",
+      "graphCoordinates": {
+        "x": 5219.1,
+        "y": -52.44
+      },
+      "blocks": [
+        {
+          "id": "dj5z377gmpnj4ikifdl2jgdh",
+          "type": "Set variable",
+          "options": {
+            "variableId": "cnq9jnb0mfjs5bvfjkjnvu9b",
+            "isUnsafe": false,
+            "expressionToEvaluate": "0",
+            "isCode": true
+          }
+        },
+        {
+          "id": "wxign65dti0jwahgifzakt2i",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vmfgo4vk0z7okdrle6g5gt8p",
+            "isUnsafe": false,
+            "expressionToEvaluate": "0",
+            "isCode": true
+          }
+        },
+        {
+          "id": "kedgzq8ax0t9t8wxq6iyiq0r",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vz0fw7ew482lcl4p3af59pub",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "v3p5n00ybyb3df4z1ct587yw",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vc9pd8sj1ga5wmln8qfhk4ol",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "j0fpy9t0yndzhbb01mxzv4wt",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar antecedência mínima para reagendamento",
+            "booking": "{{Grupo.Agendamento.Lider}}",
+            "minRescheduleAdvanceHours": "{{Antecedencia.Minima.Reagendar}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "canReschedule": "rgm7l2vujjtxsysl29mv52uo"
+          }
+        },
+        {
+          "id": "e202op7ycz9xibdqphkkpxkx",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "xhgzyzmtwij3tk782o0130xu",
+              "outgoingEdgeId": "nqbxp4k304x6fh16arf3p6z7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "y26pumnjysvo3obhy8hpo98o",
+                    "variableId": "rgm7l2vujjtxsysl29mv52uo",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ht4bs92erhgj7scnouvttgfj",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar leva e traz no reagendamento",
+            "bookings": "{{Grupo.Agendamentos}}",
+            "chatbotActions": "{{Acoes.Menu.Valores}}",
+            "sendToAttendant": "gputnvxizeeel03ddlysifni",
+            "attendantMessage": "lb3rxy71so2tuem29plkdjs0"
+          }
+        },
+        {
+          "id": "bvzi9n25udjqr1jbjb2pyehl",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "qf6mn2loczs7yufa43716oyw",
+              "outgoingEdgeId": "f0v053lcx12hii14dapg0u0b",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "nwdap03zzgcmvr1sf9z2w1g4",
+                    "variableId": "gputnvxizeeel03ddlysifni",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kfr0giss3e6qofbme1blg5v4",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar opções de horário para o grupo",
+            "shopId": "{{Loja.Id}}",
+            "groupBookings": "{{Grupo.Agendamentos}}",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "timeSelectionBehaviorTimeDisplayMode": "{{SeletorHorario.ModoExibicao}}",
+            "selectedTimeMinAdvanceHours": "{{SeletorHorario.Antecedencia}}",
+            "showOtherDates": "{{Grupo.Mostrar.Outras.Datas}}",
+            "getAdditionalDays": "{{Grupo.DiasAdicionais}}",
+            "inputAdditionalDays": "vmfgo4vk0z7okdrle6g5gt8p",
+            "groupAvailableTimes": "vfj066fdm6gakqvxfohwikf6",
+            "noTimesAvailable": "vc9pd8sj1ga5wmln8qfhk4ol",
+            "noGroupCombinationAvailable": "vt71hg9hy5rzunjds9cewbub",
+            "groupUnavailablePetNames": "vqippkbp2echkw9gdi8gos7g",
+            "employeeFallback": "cjunc9raxzaaq43d65cmj0ou",
+            "employeeFallbackReason": "btw3yos739zftmn5mp2r9prk",
+            "employeeFallbackPetNames": "dt7micbsvbszpio8jnr7pjgg",
+            "replacedEmployeeNames": "vd0pz4ymtm7cbtzgcwtnqh2u"
+          }
+        },
+        {
+          "id": "yfqiye6bx3i5je7z9skuxfj0",
+          "outgoingEdgeId": "uuxarl60p66x6z52tte8xnqu",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "zj9zputdrtw5q5syua5smkjm",
+              "outgoingEdgeId": "axv660cmi75eflounqusluk5",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "fao2nilem4srfd4ckydggrin",
+                    "variableId": "vt71hg9hy5rzunjds9cewbub",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "et29wtgfrt7074tr1jfa00gu",
+              "outgoingEdgeId": "i11mc9f4l1lgyhd13mt3vtcm",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "u5pzhmxmgiafkqhwazzx8u3e",
+                    "variableId": "vfj066fdm6gakqvxfohwikf6",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmqt50j1ms9h7eqyppamuxki",
+      "title": "Reagendar em grupo - Exibir horários",
+      "graphCoordinates": {
+        "x": 5768.75,
+        "y": -37.5
+      },
+      "blocks": [
+        {
+          "id": "nzpfr2qed7nb7vlmej8xw70c",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir opções de horarios diposniveis",
+            "availableTimes": "{{Grupo.Horarios}}",
+            "timeSelectionBehaviorBehavior": "{{SeletorHorario.Comportamento}}",
+            "timeSelectionBehaviorTimeDisplayMode": "{{SeletorHorario.ModoExibicao}}",
+            "timesPage": "{{Grupo.Horarios.Pagina}}",
+            "availableTimesValues": "vul8hhklaxp5oxa7l0a13h0p",
+            "availableTimesStartAndStop": "vtvgazml6yci3bt2pusarenq",
+            "availableTimesDates": "viv1mvnblnvsavz08sdgy8pr"
+          }
+        },
+        {
+          "id": "cl4zn0xd1s0nj335g4tt1hv9",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vz0fw7ew482lcl4p3af59pub",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "yjlxtq0jme0mr839k53a3hdm",
+          "type": "Code",
+          "options": {
+            "name": "Montar mensagem de horários do grupo",
+            "content": "const petNames = {{Grupo.Pets.Nomes}};\nconst bookings = {{Grupo.Agendamentos.Resumo}} || [];\n\nconst linhas = Array.isArray(bookings) ? bookings.join(\"\\n\") : String(bookings);\n\n// TP-4863: algum pet ficou sem horário com o profissional do agendamento e\n// a busca trouxe horários de outro profissional para ele.\nconst trocouProfissional =\n  {{Grupo.Profissional.Trocado}} === true || {{Grupo.Profissional.Trocado}} === \"true\";\nconst motivoTroca = {{Grupo.Profissional.Trocado.Motivo}};\nconst petsTrocados = {{Grupo.Profissional.Trocado.Pets}};\nconst profissionaisTrocados =\n  {{Grupo.Profissional.Trocado.Nomes}} || \"o profissional do agendamento\";\n\nlet avisoTroca = \"\";\n\nif (trocouProfissional) {\n  avisoTroca =\n    motivoTroca === \"EMPLOYEE_UNAVAILABLE\"\n      ? \"\\n\\nNão consigo agendar com \" + profissionaisTrocados + \" no momento, então separei horários com outro profissional da nossa equipe para \" + petsTrocados + \".\"\n      : \"\\n\\nNão encontrei horário livre com \" + profissionaisTrocados + \" nesses dias, então separei horários com outro profissional da nossa equipe para \" + petsTrocados + \". \" +\n        \"Se preferir esperar uma data com \" + profissionaisTrocados + \", é só escolher \\\"PREFIRO OUTRA DATA\\\".\";\n}\n\nsetVariable(\n  \"Grupo.Mensagem\",\n  \"Vi que \" + petNames + \" estão agendados para o mesmo dia 🐾\\n\\n\" +\n    linhas +\n    avisoTroca +\n    \"\\n\\nPosso remarcar todos juntos. Escolha o novo dia e horário — cada pet fica em um horário do mesmo dia:\",\n);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "mli4g6wotn0499xuz0lmvc3w",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "yurxnfpkb3",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Grupo.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lud5fe5ty1ofjztw1amxmnsx",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "cglfhf61e79y80d1w1qpa2sk"
+            }
+          ],
+          "options": {
+            "variableId": "vfjkoxz0rt1b4hcutskpmife",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "vtvgazml6yci3bt2pusarenq",
+              "valuesVariableId": "vul8hhklaxp5oxa7l0a13h0p"
+            }
+          }
+        },
+        {
+          "id": "zt4983y54zfvt242y07y837f",
+          "type": "Code",
+          "options": {
+            "name": "Verificar horário do grupo selecionado",
+            "content": "let selectedTime = {{Grupo.Horario.Selecionado}};\n\nif (typeof selectedTime === \"string\") {\n  selectedTime = JSON.parse(selectedTime);\n}\n\n// TP-5338: \"VER MAIS HORÁRIOS\" (modo de exibição SMART) mostra a próxima\n// página dos mesmos dias. Qualquer outra escolha volta para a primeira.\nconst maisHorarios = selectedTime?.id === \"MORE_TIMES\";\n\nsetVariable(\"Grupo.Mostrar.Mais.Horarios\", maisHorarios);\nsetVariable(\"Grupo.Horarios.Pagina\", maisHorarios ? (Number({{Grupo.Horarios.Pagina}}) || 0) + 1 : 0);\n\nif (selectedTime?.id === \"OTHER\") {\n  setVariable(\"Grupo.Mostrar.Outras.Datas\", true);\n}",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "z7hl1eep0hdpldp1ns3fkay2",
+          "outgoingEdgeId": "gk15fjrcwkvmbqpz7n9oxzay",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "f2squxzostr82628h6czqd39",
+              "outgoingEdgeId": "b59nfbjjap7rw5xhrvjxv2er",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "gpkmpsuesy1wl0o64n2uk0jx",
+                    "variableId": "vz0fw7ew482lcl4p3af59pub",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "xpk8qc9172yg99uaabmb4ydz",
+              "outgoingEdgeId": "kow92ntc9xnkbkve7n9xfsez",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ey2g250fyv4opucnzrqxifhg",
+                    "variableId": "l2y9qqq2rdf1kzflbbpp8tk7",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wgbzemkp3keukv5jq8j91zvp",
+      "title": "Reagendar em grupo - Reagendar",
+      "graphCoordinates": {
+        "x": 6550,
+        "y": 700
+      },
+      "blocks": [
+        {
+          "id": "hr4yt7j6vb8s2o3lcn9v8qio",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Reagendar os agendamentos do grupo",
+            "shopId": "{{Loja.Id}}",
+            "selectedGroupTimeOption": "{{Grupo.Horario.Selecionado}}",
+            "rescheduleSuccess": "vbm2fa5nfnypopnd7qprjg0s",
+            "isPartialReschedule": "vpmcibu9p0kxorjawmqb2zr8",
+            "rescheduledCount": "vucaaay9ok3p1euukif17x2p",
+            "rescheduledSummary": "vibvydmhu2a7zy9bdyhzk1zc",
+            "failedPetNames": "voxgnrizb2qi3fxc0qzzobgp",
+            "isRescheduleBlockedByPetPlan": "vt73olticl5gcnh2fwh1bqvn",
+            "isRescheduleBlockedByPetSituation": "vgrpsituacaopet4460xyz01",
+            "rescheduleBlockedMessage": "vy64nx1eosvr5k2lwff75uuv"
+          }
+        },
+        {
+          "id": "a2xlm4sv8n8y01karx9wzev6",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ozrqmukt77t025rfvuzn4erw",
+              "outgoingEdgeId": "lvoutgq6hjdjo4cdxhd1hbs5",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "zwm5374e5n4piuh1qtna1eh4",
+                    "variableId": "vbm2fa5nfnypopnd7qprjg0s",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "adbp3c38w1f3kpkyl9ty5yic",
+          "type": "Code",
+          "options": {
+            "name": "Montar mensagem de conclusão do grupo",
+            "content": "const resumo = {{Grupo.Reagendamento.Resumo}} || [];\n\nconst linhas = Array.isArray(resumo) ? resumo.join(\"\\n\") : String(resumo);\n\nsetVariable(\n  \"Grupo.Mensagem\",\n  \"Reagendamento concluído! 🐾\\n\\n\" + linhas,\n);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "uuv2y01zr11262ms2mhy9dpe",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "nhjkk7fv0h",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Grupo.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "uye3qh3u5197y9x48h6u71wd",
+          "type": "Jump",
+          "options": {
+            "groupId": "mlfvacgxxlua3xf2g0wbzhuq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mc9jxwvsxr7ga474mevzk5nm",
+      "title": "Reagendar em grupo - Sem horários",
+      "graphCoordinates": {
+        "x": 5906.68,
+        "y": 1598.3
+      },
+      "blocks": [
+        {
+          "id": "ofeh7dl6j80sjbp3a9m1ougc",
+          "type": "Code",
+          "options": {
+            "name": "Montar mensagem sem horários do grupo",
+            "content": "const semCombinacao = {{Grupo.Horarios.Nenhuma.Combinacao}} === true || {{Grupo.Horarios.Nenhuma.Combinacao}} === \"true\";\nconst petsSemHorario = {{Grupo.Pets.SemHorario}};\nconst petNames = {{Grupo.Pets.Nomes}};\n\nlet mensagem;\n\nif (semCombinacao) {\n  mensagem =\n    \"Não encontrei um dia com horário para todos os pets (\" + petNames + \") 😥\\n\\n\" +\n    \"Vou te encaminhar para nossa equipe, que consegue remarcar cada pet no melhor horário.\";\n} else if (petsSemHorario) {\n  mensagem =\n    \"Não encontrei horário disponível para \" + petsSemHorario + \" 😥\\n\\n\" +\n    \"Vou te encaminhar para nossa equipe.\";\n} else {\n  mensagem =\n    \"Não encontrei horários disponíveis para remarcar os agendamentos 😥\\n\\n\" +\n    \"Vou te encaminhar para nossa equipe.\";\n}\n\nsetVariable(\"Grupo.Mensagem\", mensagem);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "ej2h6w5rbmtfkpm4aegolncr",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "cwqldp6y9j",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Grupo.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "xlfms4h40nc36ng0fizxbjb5",
+          "type": "Jump",
+          "options": {
+            "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k4chcvq9gzh7wnhhaf31udcf",
+      "title": "Reagendar em grupo - Não concluído",
+      "graphCoordinates": {
+        "x": 6550,
+        "y": 1500
+      },
+      "blocks": [
+        {
+          "id": "wcbeqfqq1tcdsj94qvfnwt60",
+          "type": "Code",
+          "options": {
+            "name": "Montar mensagem de falha do grupo",
+            "content": "const parcial = {{Grupo.Reagendamento.Parcial}} === true || {{Grupo.Reagendamento.Parcial}} === \"true\";\nconst bloqueadoPlano = {{Grupo.Reagendamento.PlanoBloqueado}} === true || {{Grupo.Reagendamento.PlanoBloqueado}} === \"true\";\nconst bloqueadoSituacao = {{Grupo.Reagendamento.Bloqueado.Pet.Situacao}} === true || {{Grupo.Reagendamento.Bloqueado.Pet.Situacao}} === \"true\";\nconst mensagemPlano = {{Grupo.Reagendamento.Bloqueado.Mensagem}};\nconst falhas = {{Grupo.Reagendamento.Falhas}};\nconst resumo = {{Grupo.Reagendamento.Resumo}} || [];\n\nconst linhas = Array.isArray(resumo) ? resumo.join(\"\\n\") : String(resumo);\n\nlet mensagem;\n\nif (parcial) {\n  mensagem =\n    \"Consegui remarcar:\\n\" + linhas + \"\\n\\n\" +\n    \"Mas o agendamento de \" + falhas + \" não pôde ser movido. \" +\n    \"Vou te encaminhar para nossa equipe finalizar, para nenhum pet ficar no dia antigo.\";\n} else if (bloqueadoPlano) {\n  mensagem = mensagemPlano;\n} else if (bloqueadoSituacao) {\n  mensagem =\n    \"O cadastro de \" + falhas + \" não está liberado para agendamento automático.\\n\\n\" +\n    \"Vou te encaminhar para nossa equipe concluir o reagendamento.\";\n} else {\n  mensagem =\n    \"Não consegui concluir o reagendamento agora 😥\\n\\n\" +\n    \"Vou te encaminhar para nossa equipe.\";\n}\n\nsetVariable(\"Grupo.Mensagem\", mensagem);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "ym4jhq96u2zobmms006h9z7n",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "odujh316f5",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Grupo.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hl4ujqw6vd6aonu8shfvv75g",
+          "type": "Jump",
+          "options": {
+            "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hu44h7dy4c1jgl7t9z4d8lxz",
+      "title": "Reagendar em grupo - Mais horários",
+      "graphCoordinates": {
+        "x": 6301.15,
+        "y": -450
+      },
+      "blocks": [
+        {
+          "id": "pyte42tqlzi7o0fswugakswo",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Construir opções de horarios diposniveis",
+            "availableTimes": "{{Grupo.Horarios}}",
+            "timeSelectionBehaviorBehavior": "{{SeletorHorario.Comportamento}}",
+            "timeSelectionBehaviorTimeDisplayMode": "{{SeletorHorario.ModoExibicao}}",
+            "timesPage": "{{Grupo.Horarios.Pagina}}",
+            "availableTimesValues": "vul8hhklaxp5oxa7l0a13h0p",
+            "availableTimesStartAndStop": "vtvgazml6yci3bt2pusarenq",
+            "availableTimesDates": "viv1mvnblnvsavz08sdgy8pr"
+          }
+        },
+        {
+          "id": "zxjylxz6qmpydxndsodorbbu",
+          "outgoingEdgeId": "v9yfaux6b7axsadw6gqb1bdd",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "dklu8kkgex6flaf06ekxit8g",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Separei mais alguns horários para vocês:"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "y4oq4skg10da4m410l7sqgu1",
+      "title": "Leva e traz no reagendamento",
+      "graphCoordinates": {
+        "x": 4400,
+        "y": 700
+      },
+      "blocks": [
+        {
+          "id": "d135ph92ibqecg5stqez5ryh",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Reagendar.LevaETraz.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "brt6ovrjj89c4twg981u6csm",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "ffuprisq8br2phlpcwy4lhs2",
+      "from": {
+        "blockId": "gfgvhs2yn9uu917ud0e82ov1",
+        "itemId": "qnyn85227tz6a6ylajobtv7n"
+      },
+      "to": {
+        "groupId": "y1a6sf9d7h61sf2k9a776t54"
+      }
+    },
+    {
+      "id": "ibh9phggx2b7zqofojbpoghc",
+      "from": {
+        "blockId": "rz1p0dubk1c4hz7amur8b06e"
+      },
+      "to": {
+        "groupId": "y1a6sf9d7h61sf2k9a776t54"
+      }
+    },
+    {
+      "id": "bgqyh829ptebxon70kblqa3i",
+      "from": {
+        "blockId": "m36zzq50ks2a76bd870lrfji",
+        "itemId": "zvn179hmdon79d40v66e0isi"
+      },
+      "to": {
+        "groupId": "kpag6xjvc31n01amlcjt9lkk"
+      }
+    },
+    {
+      "id": "a8s4vx6ew279yc8j7xy7rq6a",
+      "from": {
+        "blockId": "m36zzq50ks2a76bd870lrfji"
+      },
+      "to": {
+        "groupId": "wk2m8737l6fa91no3p8ip0c1"
+      }
+    },
+    {
+      "id": "x5hpz01hc1wucced6rgsjoz7",
+      "from": {
+        "blockId": "xx8uw4f63z12d1p4abgttvrl"
+      },
+      "to": {
+        "groupId": "ix5nsmxnrbx2qyljvhqogssc"
+      }
+    },
+    {
+      "id": "zbo5rsk6pdd68z019y5phydu",
+      "from": {
+        "blockId": "o4yf8hvut0raj21o7cn5qxcb",
+        "itemId": "y9u896awx4w9zozv1774vicm"
+      },
+      "to": {
+        "groupId": "mjjt5v4gcrsqosyin6a023gq"
+      }
+    },
+    {
+      "id": "qcjtw5do7s8gz7gir15jbfl1",
+      "from": {
+        "blockId": "kjms4z0wa1x5yja6k2dy2a1h"
+      },
+      "to": {
+        "groupId": "p6j4veywns15khpswflwbgnd"
+      }
+    },
+    {
+      "id": "idi1w7oku6oveojhorgsr8ue",
+      "from": {
+        "blockId": "o4yf8hvut0raj21o7cn5qxcb",
+        "itemId": "k7elc72o5nim7digbyn4vqmp"
+      },
+      "to": {
+        "groupId": "ath7oqibsatw63n6hmhvezzq"
+      }
+    },
+    {
+      "id": "oc62e1w6lirg0qv8j2zu7c1s",
+      "from": {
+        "blockId": "d3t4i0bl7fi4lojswhsik7yr",
+        "itemId": "ci6q3m0tqlgd74u2r5zli4gv"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "hiqv92kn1vdfdnjixiaxfee3",
+      "from": {
+        "blockId": "zzheq1crbiui7zjd4igva5bm",
+        "itemId": "s6rys2okr0wdl6w74wfeawc1"
+      },
+      "to": {
+        "groupId": "lqc4h0bqfwv5uzoc5xb0n93v"
+      }
+    },
+    {
+      "id": "ipbh0069asp56gbal4oqhz77",
+      "from": {
+        "blockId": "sy166wqkuijl3s215jvyy1r4",
+        "itemId": "tkkxlop9myk79fccm9j3ybxg"
+      },
+      "to": {
+        "groupId": "jq1b0ect1rq9ghcpcnhfb7ho"
+      }
+    },
+    {
+      "id": "q38t9dwu2178awvko0ctayf7",
+      "from": {
+        "blockId": "hn21vv0nb59pyo7nz2s3q3re",
+        "itemId": "a20vj7hwwbtcz7kmahjjjo9q"
+      },
+      "to": {
+        "groupId": "bftjpv3eswozllqn1trzs2hr"
+      }
+    },
+    {
+      "id": "ajd62hpxr6t7ge8n4gl32oax",
+      "from": {
+        "blockId": "jivfodhuvwfhb2lwm9fra9mb",
+        "itemId": "zz6kvejahs7xtwg0v9f3aamv"
+      },
+      "to": {
+        "groupId": "jq1b0ect1rq9ghcpcnhfb7ho"
+      }
+    },
+    {
+      "id": "mjf1j287v9aocprlr2bl8488",
+      "from": {
+        "blockId": "cx10ap7ukv5cpxsgdfxhivsb",
+        "itemId": "a70em92bzjnbi3rbpa7d28qt"
+      },
+      "to": {
+        "groupId": "jq1b0ect1rq9ghcpcnhfb7ho"
+      }
+    },
+    {
+      "id": "vp8x7hs7vihynj7wrens3c0f",
+      "from": {
+        "blockId": "cx10ap7ukv5cpxsgdfxhivsb",
+        "itemId": "hkc7949pdd670jass1whc9io"
+      },
+      "to": {
+        "groupId": "hvesdg30wjwsala7ov5ihaaw"
+      }
+    },
+    {
+      "id": "r3my8gp4b5ucqdv6s9g89gha",
+      "from": {
+        "blockId": "o4yf8hvut0raj21o7cn5qxcb"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "d491ukz7on8j98irmrpdvt16",
+      "from": {
+        "blockId": "l2fq7xaosu9oshncwm1tmc3o",
+        "itemId": "ktezztp0olyo1b74wdsirtf7"
+      },
+      "to": {
+        "groupId": "ath7oqibsatw63n6hmhvezzq"
+      }
+    },
+    {
+      "id": "faia1wlcqnf72kxzilsowpwm",
+      "from": {
+        "blockId": "l2fq7xaosu9oshncwm1tmc3o",
+        "itemId": "d0tfa6px75zvf7ac9gxqv74x"
+      },
+      "to": {
+        "groupId": "mjjt5v4gcrsqosyin6a023gq"
+      }
+    },
+    {
+      "id": "ndy38orpysn450bmf95sdbko",
+      "from": {
+        "blockId": "yd0owwn74rjs5ubupcx0i3ae",
+        "itemId": "kv5is22aksl9drv3rg5z24of"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "jineumka46lnd7yfoyc7bduh",
+      "from": {
+        "blockId": "pinkdo10yzpc8umwrrzrvl7o",
+        "itemId": "gzsbxl8k6uf2owzqfc6od4g0"
+      },
+      "to": {
+        "groupId": "g33h30mjca52kisl8g05vqrn"
+      }
+    },
+    {
+      "id": "rj6o8rkuernq4dud7i420rbb",
+      "from": {
+        "blockId": "f38qxkw8pf78f8ecq9wleb30",
+        "itemId": "ix4qcnrnm4jy8mikahbegbua"
+      },
+      "to": {
+        "groupId": "mjjt5v4gcrsqosyin6a023gq"
+      }
+    },
+    {
+      "id": "c3xw4gjemu03tx7p096rjyst",
+      "from": {
+        "blockId": "mmes18b1wzwt3ze6173ge9lp",
+        "itemId": "chsd3zfmexmtuls4ukfd7cq8"
+      },
+      "to": {
+        "groupId": "ath7oqibsatw63n6hmhvezzq"
+      }
+    },
+    {
+      "id": "a8cyc0bzt6yufnwipvoqm1ya",
+      "from": {
+        "blockId": "f38qxkw8pf78f8ecq9wleb30",
+        "itemId": "mmagg3354gk26m891ob5o67q"
+      },
+      "to": {
+        "groupId": "btx6al2yb2ekiyet4pcs1ez4"
+      }
+    },
+    {
+      "id": "vnfwko0wtubfyaan6sd7sc3j",
+      "from": {
+        "blockId": "wiloin9qap52dmfpwxgoux4y",
+        "itemId": "c3rpnzvbp73s5msd0z75n6cy"
+      },
+      "to": {
+        "groupId": "mlfvacgxxlua3xf2g0wbzhuq",
+        "blockId": "gn6pbjzs091wqxsmrt8le4lx"
+      }
+    },
+    {
+      "id": "o5vw3dmp6rjojx4ps72koi73",
+      "from": {
+        "blockId": "qp6bepetiqo3jc38e7y0tlf1"
+      },
+      "to": {
+        "groupId": "y1a6sf9d7h61sf2k9a776t54"
+      }
+    },
+    {
+      "id": "hsfu35qq94fkk7zkp4lbakv3",
+      "from": {
+        "eventId": "n7eaknjjhmmqtth59dt30bdu"
+      },
+      "to": {
+        "groupId": "p6j4veywns15khpswflwbgnd"
+      }
+    },
+    {
+      "id": "kq4faciurzqffyffxtwxao2u",
+      "from": {
+        "blockId": "zzheq1crbiui7zjd4igva5bm",
+        "itemId": "ij34fmf3j9ghvimtmdee3x5x"
+      },
+      "to": {
+        "groupId": "kjlff4j9efadl1r7zqw9jky6"
+      }
+    },
+    {
+      "id": "atlzplflrz689fpupv7z82hd",
+      "from": {
+        "blockId": "d86mv50m1ch8f5ysviulzbrx"
+      },
+      "to": {
+        "groupId": "y1a6sf9d7h61sf2k9a776t54"
+      }
+    },
+    {
+      "id": "envl8jw6trnedzht2ap2kpy6",
+      "from": {
+        "blockId": "v49vl3w3cbfpx8ro15h59ol2",
+        "itemId": "ok59obr2q4f88ric47xsza3a"
+      },
+      "to": {
+        "groupId": "z2v0o1clfcsrwqte12embb9j"
+      }
+    },
+    {
+      "id": "anrwa6s4ftz0hf3y0q8ufqof",
+      "from": {
+        "blockId": "d6zy5pctybkukf1d8z7n1k0d"
+      },
+      "to": {
+        "groupId": "ix5nsmxnrbx2qyljvhqogssc",
+        "blockId": "rhqtxfrp8vuonpzqzz1pfmb6"
+      }
+    },
+    {
+      "id": "itbqvonirtwduq38e6rz7yhb",
+      "from": {
+        "blockId": "beofs91lx97mzks25xlecyce",
+        "itemId": "qes8qfj3j3z3itddr3htb42p"
+      },
+      "to": {
+        "groupId": "bftjpv3eswozllqn1trzs2hr"
+      }
+    },
+    {
+      "id": "d0az7u2tpc1p4uco9cr5izux",
+      "from": {
+        "blockId": "beofs91lx97mzks25xlecyce"
+      },
+      "to": {
+        "groupId": "ix5nsmxnrbx2qyljvhqogssc"
+      }
+    },
+    {
+      "id": "z1d0j5isk2fh6d01b1z8pwjz",
+      "from": {
+        "blockId": "zzheq1crbiui7zjd4igva5bm",
+        "itemId": "cpltpq9q8lciyj6bccam9twg"
+      },
+      "to": {
+        "groupId": "kjlff4j9efadl1r7zqw9jky6"
+      }
+    },
+    {
+      "id": "jdiy1en1stlhchigjiw03nhy",
+      "from": {
+        "blockId": "pinkdo10yzpc8umwrrzrvl7o"
+      },
+      "to": {
+        "groupId": "y1a6sf9d7h61sf2k9a776t54"
+      }
+    },
+    {
+      "id": "yfrm0ebpuyhpra5volp2kamx",
+      "from": {
+        "blockId": "xfgazps41ym8dfqslq1cd4au",
+        "itemId": "g36v3oivtxkzw1nhtaq25lnv"
+      },
+      "to": {
+        "groupId": "guj4tsl12e5s0cfmzu0rn9rj"
+      }
+    },
+    {
+      "id": "iwlqr92jpcvx7pa0r8hgqmoj",
+      "from": {
+        "blockId": "rixldryaqby3v4a6t6knjp6k",
+        "itemId": "encm0ottyczr4bycrej7i178"
+      },
+      "to": {
+        "groupId": "lre906bfgjec4p3w0zz203d7"
+      }
+    },
+    {
+      "id": "x5csnlwjruca66eqfgv24bpu",
+      "from": {
+        "blockId": "y0bsufnsy9jivkagdco2ba25",
+        "itemId": "zrxc8dke1gmchbd59y0sdhas"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "bv3dxpq5dct060aabp8kkgjd",
+      "from": {
+        "blockId": "g250bhvhfp1j1j686feraptz",
+        "itemId": "xjfdz3sx95zzqfocaphndtjc"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "odff9zej4ajlgefy0ufr50ks",
+      "from": {
+        "blockId": "b3vzjieq6j8auksf678feguo",
+        "itemId": "p68mwpkjxh55ucdqr0edcebg"
+      },
+      "to": {
+        "groupId": "poappb5f5jvv31t2mfsjq92q"
+      }
+    },
+    {
+      "id": "i4irmghj718z9qkfcocj5hta",
+      "from": {
+        "blockId": "b3vzjieq6j8auksf678feguo",
+        "itemId": "e8mqwxzjylsfzl6a35ndzxoq"
+      },
+      "to": {
+        "groupId": "kftlhy1x8kgdt1eq9c6s2yrf"
+      }
+    },
+    {
+      "id": "yb2auy4k5jxs8obxcva03sma",
+      "from": {
+        "blockId": "q6caj274r3v1ia8q00km7wn7",
+        "itemId": "eatxs1elbu6jmb1c075ui75n"
+      },
+      "to": {
+        "groupId": "pux8o1jmcm5c2n7trdnvy45i"
+      }
+    },
+    {
+      "id": "vymsu0s2r93kez7gebuqp3t1",
+      "from": {
+        "blockId": "gf1pyu8jtww3yum1rob8d4fz",
+        "itemId": "jkuu90gms7imnbrx7h3dglyp"
+      },
+      "to": {
+        "groupId": "ld201nrqboqgmls6ocun0tj4"
+      }
+    },
+    {
+      "id": "b9qpknz9szcq4wyashx4vz6o",
+      "from": {
+        "blockId": "gf1pyu8jtww3yum1rob8d4fz"
+      },
+      "to": {
+        "groupId": "ath7oqibsatw63n6hmhvezzq"
+      }
+    },
+    {
+      "id": "nqbxp4k304x6fh16arf3p6z7",
+      "from": {
+        "blockId": "e202op7ycz9xibdqphkkpxkx",
+        "itemId": "xhgzyzmtwij3tk782o0130xu"
+      },
+      "to": {
+        "groupId": "guj4tsl12e5s0cfmzu0rn9rj"
+      }
+    },
+    {
+      "id": "axv660cmi75eflounqusluk5",
+      "from": {
+        "blockId": "yfqiye6bx3i5je7z9skuxfj0",
+        "itemId": "zj9zputdrtw5q5syua5smkjm"
+      },
+      "to": {
+        "groupId": "mc9jxwvsxr7ga474mevzk5nm"
+      }
+    },
+    {
+      "id": "i11mc9f4l1lgyhd13mt3vtcm",
+      "from": {
+        "blockId": "yfqiye6bx3i5je7z9skuxfj0",
+        "itemId": "et29wtgfrt7074tr1jfa00gu"
+      },
+      "to": {
+        "groupId": "mc9jxwvsxr7ga474mevzk5nm"
+      }
+    },
+    {
+      "id": "uuxarl60p66x6z52tte8xnqu",
+      "from": {
+        "blockId": "yfqiye6bx3i5je7z9skuxfj0"
+      },
+      "to": {
+        "groupId": "tmqt50j1ms9h7eqyppamuxki"
+      }
+    },
+    {
+      "id": "b59nfbjjap7rw5xhrvjxv2er",
+      "from": {
+        "blockId": "z7hl1eep0hdpldp1ns3fkay2",
+        "itemId": "f2squxzostr82628h6czqd39"
+      },
+      "to": {
+        "groupId": "ld201nrqboqgmls6ocun0tj4",
+        "blockId": "kfr0giss3e6qofbme1blg5v4"
+      }
+    },
+    {
+      "id": "gk15fjrcwkvmbqpz7n9oxzay",
+      "from": {
+        "blockId": "z7hl1eep0hdpldp1ns3fkay2"
+      },
+      "to": {
+        "groupId": "wgbzemkp3keukv5jq8j91zvp"
+      }
+    },
+    {
+      "id": "lvoutgq6hjdjo4cdxhd1hbs5",
+      "from": {
+        "blockId": "a2xlm4sv8n8y01karx9wzev6",
+        "itemId": "ozrqmukt77t025rfvuzn4erw"
+      },
+      "to": {
+        "groupId": "k4chcvq9gzh7wnhhaf31udcf"
+      }
+    },
+    {
+      "id": "v9yfaux6b7axsadw6gqb1bdd",
+      "from": {
+        "blockId": "zxjylxz6qmpydxndsodorbbu"
+      },
+      "to": {
+        "groupId": "tmqt50j1ms9h7eqyppamuxki",
+        "blockId": "lud5fe5ty1ofjztw1amxmnsx"
+      }
+    },
+    {
+      "id": "kow92ntc9xnkbkve7n9xfsez",
+      "from": {
+        "blockId": "z7hl1eep0hdpldp1ns3fkay2",
+        "itemId": "xpk8qc9172yg99uaabmb4ydz"
+      },
+      "to": {
+        "groupId": "hu44h7dy4c1jgl7t9z4d8lxz"
+      }
+    },
+    {
+      "id": "qfp1bjurxu3bqx55rnrfvbhm",
+      "from": {
+        "blockId": "nxogfyo6v0imahhs2bc17x98",
+        "itemId": "rclf4cw5v7e8hue9sw8ip26s"
+      },
+      "to": {
+        "groupId": "y4oq4skg10da4m410l7sqgu1"
+      }
+    },
+    {
+      "id": "f0v053lcx12hii14dapg0u0b",
+      "from": {
+        "blockId": "bvzi9n25udjqr1jbjb2pyehl",
+        "itemId": "qf6mn2loczs7yufa43716oyw"
+      },
+      "to": {
+        "groupId": "y4oq4skg10da4m410l7sqgu1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "vmym1o77rapk0663kfgvojd8s",
+      "name": "Reagendamento.Bloqueado.Pet.Situacao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vmj31nqu8ej22bh838107mbrl",
+      "name": "SelecaoProfissional.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vq7xsrmjw8u0yoew5ludlfovo",
+      "name": "SelecaoProfissional.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vfb7s8yo5haaefxf6sgaqtssw",
+      "name": "Reagendamento.Bloqueado.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vatwtcruaqqhbni31pomsawj0",
+      "name": "Reagendamento.Plano.Bloqueado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vjav2x6gomkaj0ktpuysl44mu",
+      "name": "Reagendamento.Realizado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "k18f5xvgar4dqsrj9no7dta9",
+      "name": "Combo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "aerf6jyr994d7vir5l6vmcoj",
+      "name": "Servico.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "eiay7ffgo39t7e4hxutmu9np",
+      "name": "Cancelar.Permitido",
+      "isSessionVariable": true
+    },
+    {
+      "id": "rgm7l2vujjtxsysl29mv52uo",
+      "name": "Reagendar.Permitido",
+      "isSessionVariable": true
+    },
+    {
+      "id": "tagwy4ytnd2qbt3fjbm6b2nr",
+      "name": "Antecedencia.Minima.Cancelar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "wrjpnbkw3m9jpc66jle2lmh1",
+      "name": "Antecedencia.Minima.Reagendar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vi55w36vkh0bzgaamgtftm4hy",
+      "name": "Agendamento.Dentro.Antecedencia",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqp8tnuyjakrw4mxq3ft76z94",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vv3rxzixuekb65b20esot9ah8",
+      "name": "Continuar.Atendimento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ybnjmdbozy7agya7dv0edt9y",
+      "name": "Agendamento.Mensagem.Conclusao.Origem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "d6c9h52uirg64990ppivv4lv",
+      "name": "Agendamento.Mensagem.Conclusao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqdtummz5p9akuxva8041p7b5",
+      "name": "Pet.Unico",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vk64p4kerfi13zhobstnuvh0n",
+      "name": "Cliente.Resumo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vwlgj5o1i2xfp747exi3xyt56",
+      "name": "Sem.Agendamentos",
+      "isSessionVariable": true
+    },
+    {
+      "id": "t13gvqpl4bvxzpuip6t7cjdq",
+      "name": "Segmento.Servico",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vx6h42u48h9cpchps7408i2wm",
+      "name": "Direcionamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vr3s5lfkciyr5il252q78akhi",
+      "name": "CancelarAgendamento.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vd16qsxajc4xijwszagt0t72d",
+      "name": "MudarAgendamento.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "b6kvshusxmh8d0d5xumfqg91",
+      "name": "FinalizarConversa",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vmgtrwl2vrohqjgvfzdpkmd0k",
+      "name": "SessionId",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vwtak0sgf0sua7i75axqykgm3",
+      "name": "Voltar.Ao.Menu",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vobl165u0d3ndhp6hrdb30plr",
+      "name": "Pet.Nome",
+      "isSessionVariable": true
+    },
+    {
+      "id": "pndl4w6ymxmztanidl3xhjw9",
+      "name": "PassarParaAtendente.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "chtv6phpvu4zccgd8b3f9z35",
+      "name": "Agendamento.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "wnha4mz9kjtt8458pkcdddbl",
+      "name": "BloqueioDeAgenda.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "r7m5nfate6i2l5paqtwcyj05",
+      "name": "HorarioSelecionado.Valor",
+      "isSessionVariable": false
+    },
+    {
+      "id": "wtf2vwflxj2me1bzw3tj9cqf",
+      "name": "HorariosDisponiveis.InicioFim",
+      "isSessionVariable": true
+    },
+    {
+      "id": "jyosab24z9e6uqbnr0minwmf",
+      "name": "HorariosDisponiveis.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "womlqj4wigkhq8wamywa5ee2",
+      "name": "HorariosDisponives.Datas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "oy0rbzzmne5kdkkqzzpwccb7",
+      "name": "SeletorHorario.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "n7de9r2pefg9b9m0o3wi59b9",
+      "name": "Combos.Ids",
+      "isSessionVariable": true
+    },
+    {
+      "id": "rqm32859bkwbud99snakoy27",
+      "name": "Servicos.Ids",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xh1s3fgjd1hlt2msk9wajqi6",
+      "name": "Pet.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "p4p8e9ot51cymyjalxjj8qaw",
+      "name": "Servico.Selecionado",
+      "isSessionVariable": false
+    },
+    {
+      "id": "iuciz269mkbuw96dnqr3y5z8",
+      "name": "Adicionais.Selecionados",
+      "isSessionVariable": true
+    },
+    {
+      "id": "rlxlm6l4p459vji0at8flng6",
+      "name": "MostrarOutrasDatas",
+      "isSessionVariable": false
+    },
+    {
+      "id": "ynsy0wf0ooqboi03mcvo7uy3",
+      "name": "DiasAdicionais",
+      "isSessionVariable": true
+    },
+    {
+      "id": "h51x3u78wc4ldl5uyvy2lv2d",
+      "name": "HorariosDisponiveis",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vao6y53l5hcxtzoyogjoffd6t",
+      "name": "MudarAgendamento.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqmxld69nbau5zp0b1xvynxz3",
+      "name": "CancelarAgendamento.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "zcsbcx6do953os0uc5xucdw6",
+      "name": "Acoes.Menu.Selecionado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vmtwe9p53h0etc2cgj58skkts",
+      "name": "Agendamento.Acao",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vposgmmzrxs7zkurwwus0gbs3",
+      "name": "Agendamento.Selecionado",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vb0arrx3okl4hic22duqqf17q",
+      "name": "Agendamentos.Descricoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqh6gdc39mdzsjpiezc12u3vz",
+      "name": "Agendamentos.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vue7pk8nqwyie1z62ywf4lf61",
+      "name": "Pets.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vz5yusq47xdukox9k4jvz7gs7",
+      "name": "Agendamentos.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "rxkmuv5jzse86iag3bgrgznn",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "hlvyg8zavmzscffeshpnq08v",
+      "name": "Segmento",
+      "isSessionVariable": false
+    },
+    {
+      "id": "l8t45b1attzozhhcu4m3r7zb",
+      "name": "AgendarParaOutroPet",
+      "isSessionVariable": false
+    },
+    {
+      "id": "btsiyguekufv9589pozxi8wu",
+      "name": "Cliente.Nome",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vx09372jufdif28s90ck321dj",
+      "name": "Resumo.Agendamentos",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vtyl6xwyehczcied02os8ysa8",
+      "name": "Resumo.Pets",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vmyp1h05lqy56wgshqzc145ng",
+      "name": "Agendamento.AlgumExistente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vtiidm6dpso0h7so5a945wgyw",
+      "name": "Cliente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh707oyrll1itaxy4wln8fhzd",
+      "name": "Loja.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vczhigmk5x0msrp5z7lcsnrc6",
+      "name": "Cliente.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vv69jn4mt0tidhtv7ksqbib8",
+      "name": "Pet",
+      "isSessionVariable": false
+    },
+    {
+      "id": "a4yr3ehxc5zezy0l1b439ci6",
+      "name": "Pets.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "v5a6sx8kfhxy1wlfmhx0vvl0",
+      "name": "Pets.Descricoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "uea2vok1w2kbber3nog6njn2",
+      "name": "CancelarAgendamento.Realizado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "bbf659qjyupng3s665rx4eqc",
+      "name": "CancelarAgendamento.BloqueadoPorPagamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "iv410v0xm1157qgdry3hozsi",
+      "name": "CancelarAgendamento.Bloqueado.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqf0qq8ohnc2lim889woheho6",
+      "name": "SeletorHorario.ModoExibicao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vzolss9owa9jb38n91rhx3mzw",
+      "name": "SeletorHorario.Antecedencia",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vr4ber0nm81kryi5e2ykn3l1x",
+      "name": "SeletorHorario.Comportamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vhimqpwlgcsejsak23n77yp7",
+      "name": "Agendamento.Ids",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vz5ohjzfk8in1l7gbiw4w35g",
+      "name": "Agendamento.Qtd",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vy67qfk44o2w6svmefss0ako",
+      "name": "Grupo.Agendamentos",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vax10sbephyrwr88blt44lxe",
+      "name": "Grupo.Agendamentos.Qtd",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vyrzt7j68qd544ud2gidb2vt",
+      "name": "Grupo.Reagendamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ve1ka8jz9o39pctarwiqqtml",
+      "name": "Grupo.Agendamento.Lider",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vzpyegpt3luun2rqkicrbjqo",
+      "name": "Grupo.Pets.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vy0y0dzk32v08pmwhf1gwmkv",
+      "name": "Grupo.Agendamentos.Resumo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vfj066fdm6gakqvxfohwikf6",
+      "name": "Grupo.Horarios",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vul8hhklaxp5oxa7l0a13h0p",
+      "name": "Grupo.Horarios.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vtvgazml6yci3bt2pusarenq",
+      "name": "Grupo.Horarios.InicioFim",
+      "isSessionVariable": true
+    },
+    {
+      "id": "viv1mvnblnvsavz08sdgy8pr",
+      "name": "Grupo.Horarios.Datas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vt71hg9hy5rzunjds9cewbub",
+      "name": "Grupo.Horarios.Nenhuma.Combinacao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vqippkbp2echkw9gdi8gos7g",
+      "name": "Grupo.Pets.SemHorario",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vc9pd8sj1ga5wmln8qfhk4ol",
+      "name": "Grupo.Sem.Horarios",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vmfgo4vk0z7okdrle6g5gt8p",
+      "name": "Grupo.DiasAdicionais",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vz0fw7ew482lcl4p3af59pub",
+      "name": "Grupo.Mostrar.Outras.Datas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vfjkoxz0rt1b4hcutskpmife",
+      "name": "Grupo.Horario.Selecionado",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vbm2fa5nfnypopnd7qprjg0s",
+      "name": "Grupo.Reagendamento.Realizado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vpmcibu9p0kxorjawmqb2zr8",
+      "name": "Grupo.Reagendamento.Parcial",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vucaaay9ok3p1euukif17x2p",
+      "name": "Grupo.Reagendamento.Qtd",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vibvydmhu2a7zy9bdyhzk1zc",
+      "name": "Grupo.Reagendamento.Resumo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "voxgnrizb2qi3fxc0qzzobgp",
+      "name": "Grupo.Reagendamento.Falhas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vt73olticl5gcnh2fwh1bqvn",
+      "name": "Grupo.Reagendamento.PlanoBloqueado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vy64nx1eosvr5k2lwff75uuv",
+      "name": "Grupo.Reagendamento.Bloqueado.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vncv7c43ioevbqqd22m0o2ab",
+      "name": "Grupo.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vgrpsituacaopet4460xyz01",
+      "name": "Grupo.Reagendamento.Bloqueado.Pet.Situacao"
+    },
+    {
+      "id": "cjunc9raxzaaq43d65cmj0ou",
+      "name": "Grupo.Profissional.Trocado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "btw3yos739zftmn5mp2r9prk",
+      "name": "Grupo.Profissional.Trocado.Motivo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "dt7micbsvbszpio8jnr7pjgg",
+      "name": "Grupo.Profissional.Trocado.Pets",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vd0pz4ymtm7cbtzgcwtnqh2u",
+      "name": "Grupo.Profissional.Trocado.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "cnq9jnb0mfjs5bvfjkjnvu9b",
+      "name": "Grupo.Horarios.Pagina",
+      "isSessionVariable": true
+    },
+    {
+      "id": "l2y9qqq2rdf1kzflbbpp8tk7",
+      "name": "Grupo.Mostrar.Mais.Horarios",
+      "isSessionVariable": true
+    },
+    {
+      "id": "pvicqab6zg56xd61w41c4ttj",
+      "name": "Acoes.Menu.Valores",
+      "isSessionVariable": true
+    },
+    {
+      "id": "gputnvxizeeel03ddlysifni",
+      "name": "Reagendar.LevaETraz.Atendente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "lb3rxy71so2tuem29plkdjs0",
+      "name": "Reagendar.LevaETraz.Mensagem",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "n7eaknjjhmmqtth59dt30bdu",
+      "outgoingEdgeId": "hsfu35qq94fkk7zkp4lbakv3",
+      "graphCoordinates": {
+        "x": -341.65,
+        "y": -0.27
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}
