@@ -1,0 +1,85 @@
+{
+  "flows": {
+    "menu-inicial": "Menu Inicial - Seletor de fluxo",
+    "direcionamento": "Direcionamento",
+    "banho-e-tosa": "Banho e Tosa",
+    "clinica": "Clínica",
+    "meus-agendamentos": "Meus agendamentos",
+    "ia": "IA",
+    "disparos-do-chatbot": "Disparos do Chatbot",
+    "selecao-de-pet": "Seleção de pet",
+    "cadastro-de-pet": "Cadastro de pet",
+    "selecionar-servicos": "Selecionar serviços",
+    "selecionar-funcionario": "Selecionar funcionário",
+    "selecao-de-horarios": "Seleção de horários",
+    "leva-e-traz": "Leva e traz",
+    "coleta-de-informacoes-extra": "Coleta de informações extra",
+    "criar-agendamento": "Criar agendamento",
+    "mostrar-informacoes-para-cliente": "Mostrar informações para cliente",
+    "mensagens-para-o-cliente": "Mensagens para o cliente",
+    "encaminhar-para-atendente": "Encaminhar para atendente",
+    "finalizar-chat": "Finalizar chat"
+  },
+  "environments": {
+    "dev": {
+      "builderUrl": "https://botflow-builder.tecpet.dev",
+      "workspaceId": null,
+      "credentials": {
+        "tecpet": null,
+        "tecpet-ai": null,
+        "tecpet-gateway": null
+      },
+      "typebots": {
+        "menu-inicial": null,
+        "direcionamento": null,
+        "banho-e-tosa": null,
+        "clinica": null,
+        "meus-agendamentos": null,
+        "ia": null,
+        "disparos-do-chatbot": null,
+        "selecao-de-pet": null,
+        "cadastro-de-pet": null,
+        "selecionar-servicos": null,
+        "selecionar-funcionario": null,
+        "selecao-de-horarios": null,
+        "leva-e-traz": null,
+        "coleta-de-informacoes-extra": null,
+        "criar-agendamento": null,
+        "mostrar-informacoes-para-cliente": null,
+        "mensagens-para-o-cliente": null,
+        "encaminhar-para-atendente": null,
+        "finalizar-chat": null
+      }
+    },
+    "homolog": {
+      "builderUrl": "https://botflow-builder-homolog.tecpet.dev",
+      "workspaceId": null,
+      "credentials": {
+        "tecpet": null,
+        "tecpet-ai": null,
+        "tecpet-gateway": null
+      },
+      "typebots": {
+        "menu-inicial": null,
+        "direcionamento": null,
+        "banho-e-tosa": null,
+        "clinica": null,
+        "meus-agendamentos": null,
+        "ia": null,
+        "disparos-do-chatbot": null,
+        "selecao-de-pet": null,
+        "cadastro-de-pet": null,
+        "selecionar-servicos": null,
+        "selecionar-funcionario": null,
+        "selecao-de-horarios": null,
+        "leva-e-traz": null,
+        "coleta-de-informacoes-extra": null,
+        "criar-agendamento": null,
+        "mostrar-informacoes-para-cliente": null,
+        "mensagens-para-o-cliente": null,
+        "encaminhar-para-atendente": null,
+        "finalizar-chat": null
+      }
+    }
+  }
+}

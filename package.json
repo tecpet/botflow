@@ -30,6 +30,8 @@
     "push-locales": "dotenv -e .env -- tolgee push",
     "create-new-block": "cd packages/forge/cli && bun start",
     "check-unused-dependencies": "bun packages/scripts/src/checkDependencies.ts",
+    "flows:export": "bun flows/scripts/export.ts",
+    "flows:sync": "bun flows/scripts/sync.ts",
     "restore": "echo 'Cleaning...' && bunx rimraf --glob '**/{node_modules,dist,.next,.turbo}'"
   },
   "devDependencies": {
@@ -64,6 +66,7 @@
     "next": "^15.5.29",
     "solid-js": "^1.9.18",
     "proxy-addr": "^2.0.8",
-    "protobufjs": "^7.6.6"
+    "protobufjs": "^7.6.6",
+    "axios": "^1.21.1"
   }
 }

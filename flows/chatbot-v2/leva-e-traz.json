@@ -1,0 +1,583 @@
+{
+  "name": "Leva e traz",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "vyh16z6c93z5rdxqw0a6dwu8",
+      "title": "Ir para",
+      "graphCoordinates": {
+        "x": 869.62,
+        "y": 413.06
+      },
+      "blocks": [
+        {
+          "id": "k8luk80xed3huy6q0f6024f5",
+          "type": "Set variable",
+          "options": {
+            "variableId": "w8v3d755viyzu0x4ui8ej9gj",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Ir para seleção de horários\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "st7grcgjwd4boirhj6934ob1",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "ocgbes7vszb8g9icwfmrvpcw",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cqs3iny6oixuzysbrhlcpo81",
+      "title": "Perguntar Leva e Traz",
+      "graphCoordinates": {
+        "x": 870.78,
+        "y": 9.38
+      },
+      "blocks": [
+        {
+          "id": "rh0m2ixf7lzvqitovi95eam2",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{LevaTraz.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "updatedMessage": "vgnbhxzy02s428mykhii659b"
+          }
+        },
+        {
+          "id": "en9ztodyu64naro6kq8gbgic",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "kvwK-P-w6j",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{LevaTraz.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "wylujzjzk40p6jnbizymqdk7",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "jky7javfcgbjio28ozkb2ssm",
+              "outgoingEdgeId": "cojnepyx87ke2iasq7k7ap14",
+              "content": "Sim",
+              "value": "true"
+            },
+            {
+              "id": "o17u9uv5rma8zp9qgso3nbqg",
+              "outgoingEdgeId": "wlyudrdczdevmqdsadq3aroy",
+              "content": "Não",
+              "value": "false"
+            }
+          ],
+          "options": {}
+        }
+      ]
+    },
+    {
+      "id": "rpxbpgg5d29zlckgje97x6pb",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 881.28,
+        "y": -233.28
+      },
+      "blocks": [
+        {
+          "id": "lgg6vey6g1vz13leuo8pcjig",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "secp5lrre6z12pt1447ht3kd",
+      "title": "Verificar comportamento",
+      "graphCoordinates": {
+        "x": 363.05,
+        "y": -2.6
+      },
+      "blocks": [
+        {
+          "id": "ofscohaxfpi3yvmuxa4xtujh",
+          "outgoingEdgeId": "pk6go3xx8zx9xzafsjke8k4o",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ov0k9hgy67aky392eof0c531",
+              "outgoingEdgeId": "nnlmiuxs6uoq45riia6ahygz",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "qj6utpqkienk0ddm9calprl6",
+                    "variableId": "qfgjk6cyq2heeqfkl0q8zbv8",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ht9hvqhlem3kmzvlyxmv2lcp",
+              "outgoingEdgeId": "vr14wwuk9e387zv8esndxy7c",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "bvpppscrcyv88kwu2bqkgjo1",
+                    "variableId": "jg4samfm8nq5xo9kpxyotzxg",
+                    "comparisonOperator": "Equal to",
+                    "value": "DONT_OFFER_AND_SCHEDULE"
+                  },
+                  {
+                    "id": "xd93qs8au5tu4pynv5ffxt7k",
+                    "variableId": "qfgjk6cyq2heeqfkl0q8zbv8",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alr4hgkazq3enzl27jvc76i4",
+      "title": "Selecionar serviço de Leva e Traz",
+      "graphCoordinates": {
+        "x": 1492.23,
+        "y": 94.34
+      },
+      "blocks": [
+        {
+          "id": "j9e63kcqxztj1kyqs02xvxot",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "q9lrzxhx3zn8fvv8ic0uxxh5",
+              "outgoingEdgeId": "bidi6e6eg5zsc17znwonj10g",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vhorrhf7xhb1pzdolr9yqrym",
+                    "variableId": "jg4samfm8nq5xo9kpxyotzxg",
+                    "comparisonOperator": "Equal to",
+                    "value": "DONT_OFFER_AND_SEND_TO_ATTENDANT"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "r07nch57a01v3y2imwlowqru",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "m74n1h711eth8gfyzfdrdu0h",
+              "outgoingEdgeId": "j1he9ftd2cm6jg9pluq50bpc",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "noxwtke5zm2m95ulylz17440",
+                    "variableId": "oxlws0th24rdgaov43xe38hm",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "yfcd0s4mxic9m6pvpzic7fpo",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "jBWjbOecTf",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Selecione o serviço de Leva e Traz"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "jv930v4y0mhdnqjnfmpq3fhv",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "e4s7m1s1uvuanf2kso8fx7rk"
+            }
+          ],
+          "options": {
+            "variableId": "vr1c1x3yxm6dzekji7p7ede6r",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "kf6r7y0z7dwm2ndch952uyrt",
+              "valuesVariableId": "oxlws0th24rdgaov43xe38hm",
+              "descriptionsVariableId": "lrwuqiqt57p6i9cc6p35bzjf"
+            }
+          }
+        },
+        {
+          "id": "ewips30axh9bn2wd6vykmv33",
+          "outgoingEdgeId": "c5y38uyvvy076xw5caj6khjk",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "cydjv1zjy6sxkmy3ykz3795b",
+              "outgoingEdgeId": "zegaljq4a7w7288lw3tcip40",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vjeid242ymkazac7fj5ko5gq",
+                    "variableId": "jg4samfm8nq5xo9kpxyotzxg",
+                    "comparisonOperator": "Equal to",
+                    "value": "OFFER_AND_SCHEDULE"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "xzdh5i6r8qr259jdze69lp3i",
+      "from": {
+        "blockId": "mvdte95wap7o6y6o2g2ili0g"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8",
+        "blockId": "st7grcgjwd4boirhj6934ob1"
+      }
+    },
+    {
+      "id": "ssrqpzwc6pnxhb4dnxztturk",
+      "from": {
+        "blockId": "rhmladrp7360y37wgwmpoc9l"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "wlyudrdczdevmqdsadq3aroy",
+      "from": {
+        "blockId": "wylujzjzk40p6jnbizymqdk7",
+        "itemId": "o17u9uv5rma8zp9qgso3nbqg"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "ggx36e2jmrl2t8069tw456sh",
+      "from": {
+        "blockId": "z9gntdngcjaeoi18r7mragwt"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "zegaljq4a7w7288lw3tcip40",
+      "from": {
+        "blockId": "ewips30axh9bn2wd6vykmv33",
+        "itemId": "cydjv1zjy6sxkmy3ykz3795b"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "t4gzutvdgk20uw7buffq86h5",
+      "from": {
+        "blockId": "ewips30axh9bn2wd6vykmv33",
+        "itemId": "fcyt7kpwa5yqbief44mb8m4u"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "bidi6e6eg5zsc17znwonj10g",
+      "from": {
+        "blockId": "j9e63kcqxztj1kyqs02xvxot",
+        "itemId": "q9lrzxhx3zn8fvv8ic0uxxh5"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "ut2kypx5zwsrnd4gykf9pwrm",
+      "from": {
+        "blockId": "rd9ajw1et6hpyy085nwxs04e"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "lp8v4rptzkxs1ge5e08gg8xt",
+      "from": {
+        "eventId": "m8w953352fvs05sftkxylqsq"
+      },
+      "to": {
+        "groupId": "secp5lrre6z12pt1447ht3kd"
+      }
+    },
+    {
+      "id": "c5y38uyvvy076xw5caj6khjk",
+      "from": {
+        "blockId": "ewips30axh9bn2wd6vykmv33"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "wksf24nw023l32rsp5r1bkbs",
+      "from": {
+        "blockId": "j9e63kcqxztj1kyqs02xvxot",
+        "itemId": "uawno22nykas8yxq1pi6snon"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "j1he9ftd2cm6jg9pluq50bpc",
+      "from": {
+        "blockId": "r07nch57a01v3y2imwlowqru",
+        "itemId": "m74n1h711eth8gfyzfdrdu0h"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "vr14wwuk9e387zv8esndxy7c",
+      "from": {
+        "blockId": "ofscohaxfpi3yvmuxa4xtujh",
+        "itemId": "ht9hvqhlem3kmzvlyxmv2lcp"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "xx8qkrq7ab3kbqpm5wnm1bz8",
+      "from": {
+        "blockId": "ofscohaxfpi3yvmuxa4xtujh",
+        "itemId": "w7hhiq0k1jexa2fjljh0ttjw"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "emjizk6yyue75ddri3uli52t",
+      "from": {
+        "blockId": "pt8nmyq9it46l1scszgcm3sn"
+      },
+      "to": {
+        "groupId": "rpxbpgg5d29zlckgje97x6pb"
+      }
+    },
+    {
+      "id": "yznpeb9mruv72jlvfm1kb296",
+      "from": {
+        "blockId": "rhmladrp7360y37wgwmpoc9l",
+        "itemId": "unqxqczcbro2fx3wvwwvkjz0"
+      },
+      "to": {
+        "groupId": "cqs3iny6oixuzysbrhlcpo81"
+      }
+    },
+    {
+      "id": "z0lm2qw475v7gothpj38c59z",
+      "from": {
+        "blockId": "rhmladrp7360y37wgwmpoc9l",
+        "itemId": "jxdvvavl3e0tlaxml5l3updg"
+      },
+      "to": {
+        "groupId": "cqs3iny6oixuzysbrhlcpo81"
+      }
+    },
+    {
+      "id": "od9delufs3ecu9ni2na1v73t",
+      "from": {
+        "blockId": "vuvcboki93olxjr3nmuzetao"
+      },
+      "to": {
+        "groupId": "alr4hgkazq3enzl27jvc76i4"
+      }
+    },
+    {
+      "id": "cojnepyx87ke2iasq7k7ap14",
+      "from": {
+        "blockId": "wylujzjzk40p6jnbizymqdk7",
+        "itemId": "jky7javfcgbjio28ozkb2ssm"
+      },
+      "to": {
+        "groupId": "alr4hgkazq3enzl27jvc76i4"
+      }
+    },
+    {
+      "id": "nnlmiuxs6uoq45riia6ahygz",
+      "from": {
+        "blockId": "ofscohaxfpi3yvmuxa4xtujh",
+        "itemId": "ov0k9hgy67aky392eof0c531"
+      },
+      "to": {
+        "groupId": "vyh16z6c93z5rdxqw0a6dwu8"
+      }
+    },
+    {
+      "id": "pk6go3xx8zx9xzafsjke8k4o",
+      "from": {
+        "blockId": "ofscohaxfpi3yvmuxa4xtujh"
+      },
+      "to": {
+        "groupId": "cqs3iny6oixuzysbrhlcpo81"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "vr1c1x3yxm6dzekji7p7ede6r",
+      "name": "LevaTraz.Selecionado",
+      "isSessionVariable": false
+    },
+    {
+      "id": "lrwuqiqt57p6i9cc6p35bzjf",
+      "name": "Opcoes.LevaTraz.Descricoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "kf6r7y0z7dwm2ndch952uyrt",
+      "name": "Opcoes.LevaTraz.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "oxlws0th24rdgaov43xe38hm",
+      "name": "Opcoes.LevaTraz",
+      "isSessionVariable": true
+    },
+    {
+      "id": "jg4samfm8nq5xo9kpxyotzxg",
+      "name": "LevaTraz.Comportamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "qmoq5xtzgckna5ba5kffnpzx",
+      "name": "Segmento",
+      "isSessionVariable": false
+    },
+    {
+      "id": "w8v3d755viyzu0x4ui8ej9gj",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ocgbes7vszb8g9icwfmrvpcw",
+      "name": "Fluxo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "qfgjk6cyq2heeqfkl0q8zbv8",
+      "name": "LevaTraz.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "byfxqmupn44zgs9taun8nmmu",
+      "name": "LevaTraz.Antecedencia.Valida",
+      "isSessionVariable": true
+    },
+    {
+      "id": "oaylv8a5mf0dhia7c7teq0qg",
+      "name": "HorarioSelecionado.Valor",
+      "isSessionVariable": false
+    },
+    {
+      "id": "wvljavlrz6m1c9dsdjhmh0it",
+      "name": "LevaTraz.Antecedencia",
+      "isSessionVariable": true
+    },
+    {
+      "id": "s0krmorbbyq63ms2z2lguzni",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "we811r7gtm4g4nvgeu8tvrq8",
+      "name": "Loja.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vgnbhxzy02s428mykhii659b",
+      "name": "LevaTraz.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "oz18azqt5vogc26ej0iwu9ux",
+      "name": "Cliente.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "mdy5lzlt2buj0jfgcg79eagz",
+      "name": "Pet.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "ole4usbi2orkc9nfjdumv9ys",
+      "name": "Agendamento.Id",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "m8w953352fvs05sftkxylqsq",
+      "outgoingEdgeId": "lp8v4rptzkxs1ge5e08gg8xt",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}
