@@ -925,7 +925,7 @@
       "name": "@typebot.io/tecpet-block",
       "version": "1.0.0",
       "dependencies": {
-        "@tec.pet/tecpet-sdk": "^0.0.224",
+        "@tec.pet/tecpet-sdk": "^0.0.241",
         "@typebot.io/forge": "workspace:*",
         "@typebot.io/lib": "workspace:*",
         "ky": "1.2.4",
@@ -6535,7 +6535,7 @@
 
     "@typebot.io/legacy/openai": ["openai@4.81.0", "", { "dependencies": { "@types/node": "^18.11.18", "@types/node-fetch": "^2.6.4", "abort-controller": "^3.0.0", "agentkeepalive": "^4.2.1", "form-data-encoder": "1.7.2", "formdata-node": "^4.3.2", "node-fetch": "^2.6.7" }, "peerDependencies": { "ws": "^8.18.0", "zod": "^3.23.8" }, "optionalPeers": ["ws", "zod"], "bin": { "openai": "bin/cli" } }, "sha512-lXkFkV+He3O6RGnldHncRGef4uWHssDsAVwN5I3bWcgIdDPy/w8vgtIAwvZxAj49m4WiwWVD0+eGTJ9xOv/ISA=="],
 
-    "@typebot.io/tecpet-block/@tec.pet/tecpet-sdk": ["@tec.pet/tecpet-sdk@0.0.224", "", { "dependencies": { "axios": "1.13.5", "chalk": "^4.1.2", "cpf-cnpj-validator": "^1.0.3", "date-fns": "^4.1.0" } }, "sha512-VlzlUZ4rJ35/BpjLuDj4InwWamRCg3mI5wCJywAhSz35IN5gANn0CAEqRcDT0NSd+6x+ICgzf5g9neejPXvc6Q=="],
+    "@typebot.io/tecpet-block/@tec.pet/tecpet-sdk": ["@tec.pet/tecpet-sdk@0.0.241", "", { "dependencies": { "axios": "1.21.1", "chalk": "^4.1.2", "cpf-cnpj-validator": "^1.0.3", "date-fns": "^4.1.0" } }, "sha512-Kg0mA82Y787e92ZZfuOv/LWW8o9/sS5nwrGy4NNjXCy7bzZzDBlCr3QJbXu4kKsoJs98MIFJsqtb4Tfdw37P+w=="],
 
     "@types/acorn/@types/estree": ["@types/estree@1.0.8", "", {}, "sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w=="],
 
