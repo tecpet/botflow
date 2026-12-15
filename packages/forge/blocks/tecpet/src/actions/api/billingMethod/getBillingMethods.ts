@@ -4,6 +4,10 @@ import { createAction, option } from "@typebot.io/forge";
 import { auth } from "../../../auth";
 import { baseOptions, tecpetDefaultBaseUrl } from "../../../constants";
 import { logHandler, summarizeArray } from "../../../helpers/logger";
+import {
+  buildSizeWeightAndNameLabel,
+  buildSizeWeightLabel,
+} from "../../../helpers/sizeRangeLabel";
 
 export const getBillingMethods = createAction({
   auth,
@@ -112,23 +116,17 @@ export const GetBillingMethodsHandler = async ({
               break;
             case "SIZE_WEIGHT":
               sizesNames.push(
-                ...sizeMethod.billingItems.map(
-                  (bi) => `De ${bi.min} a ${bi.max} kg`,
-                ),
+                ...sizeMethod.billingItems.map(buildSizeWeightLabel),
               );
               break;
             case "SIZE_WEIGHT_AND_NAME":
               sizesNames.push(
-                ...sizeMethod.billingItems.map(
-                  (bi) => `${bi.name} - de ${bi.min} a ${bi.max} kg`,
-                ),
+                ...sizeMethod.billingItems.map(buildSizeWeightAndNameLabel),
               );
               break;
             default:
               sizesNames.push(
-                ...sizeMethod.billingItems.map(
-                  (bi) => `${bi.name} - de ${bi.min} a ${bi.max} kg`,
-                ),
+                ...sizeMethod.billingItems.map(buildSizeWeightAndNameLabel),
               );
               break;
           }
