@@ -514,6 +514,25 @@
           ]
         },
         {
+          "id": "q68mvhaz6pshtwwy19das8az",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "gsgsu0hl6wwdqijqqtp8g6t2",
+              "outgoingEdgeId": "l9ri7izuttknyotqltlyzi2u",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "dxdwukcfzn29awsoudv6etou",
+                    "variableId": "vr3s5lfkciyr5il252q78akhi",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
           "id": "parrs0iqexxtn3q28z3ie6ck",
           "type": "tecpet",
           "options": {
@@ -2480,6 +2499,16 @@
       },
       "to": {
         "groupId": "y4oq4skg10da4m410l7sqgu1"
+      }
+    },
+    {
+      "id": "l9ri7izuttknyotqltlyzi2u",
+      "from": {
+        "blockId": "q68mvhaz6pshtwwy19das8az",
+        "itemId": "gsgsu0hl6wwdqijqqtp8g6t2"
+      },
+      "to": {
+        "groupId": "mlfvacgxxlua3xf2g0wbzhuq"
       }
     }
   ],
