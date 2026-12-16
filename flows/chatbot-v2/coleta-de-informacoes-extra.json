@@ -1,0 +1,2385 @@
+{
+  "name": "Coleta de informações extra",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "i9v16sgw3ocig36pfsyxws81",
+      "title": "Confirmar nome cliente?",
+      "graphCoordinates": {
+        "x": 524.58,
+        "y": 270.75
+      },
+      "blocks": [
+        {
+          "id": "rtzi1unlxfifjclzshzze7k1",
+          "outgoingEdgeId": "hhlmdkug8i36aese235kn071",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "xyw0bnptl0z1u89w97jr5haj",
+              "outgoingEdgeId": "yq7jgo57mtk717qvqttot1lm",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "efzq86kptzc83p553nhn5rtd",
+                    "variableId": "j1vemoyxvgll4dw0wbtupc0e",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xek36r39m2cflqjts1vz9a50",
+      "title": "Confirmar nome do cliente",
+      "graphCoordinates": {
+        "x": 1230.27,
+        "y": 82.06
+      },
+      "blocks": [
+        {
+          "id": "gdc6k9qac9d65v0vkjm9ocf7",
+          "type": "Set variable",
+          "options": {
+            "variableId": "volwr490ct6xd3zemr2a94oij",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\nconst clientName = {{Cliente.Nome}};\n\nif (!clientName) return false;\n\nconst trimmed = clientName.trim();\n\nif (trimmed.split(/\\s+/).length < 2) return false;\n\nconst regex = /^[\\p{L}\\s]+$/u;\n\nreturn regex.test(trimmed);",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "vrmd2vmbyu127m6sge6nug7s",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "druifggdxr7h331esftknibl",
+              "outgoingEdgeId": "jf003fz7k9rxlmlk3qeqq6s3",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "iig0vqnff4go702pcltkembp",
+                    "variableId": "volwr490ct6xd3zemr2a94oij",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ckaa7tal7pu3y8tibz7tq53h",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{ConfirmarNomeCliente.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "g6s4we2v638hr7l7vjxfssvw"
+          }
+        },
+        {
+          "id": "uxwo6mqtoj3ethhe6mmnut7x",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "tBDxVEyjLq",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{ConfirmarNomeCliente.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pe8totist68w1rj5qlq4n6h1",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "tj68dre43l8x4krtwpeb4xkp",
+              "outgoingEdgeId": "b328xyv2bhl9s85syl533cz4",
+              "content": "Não"
+            },
+            {
+              "id": "ace7pmegofkzqq0wb0l3bgma",
+              "outgoingEdgeId": "brw360u583ww3wh5fd70742j",
+              "content": "Sim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zvn7bowrn2k24i7uyiuse0bt",
+      "title": "Coletar cpf cliente?",
+      "graphCoordinates": {
+        "x": 1226.63,
+        "y": 923.95
+      },
+      "blocks": [
+        {
+          "id": "znqk7e0090b5gioahxjg2j2x",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "y9g6m5y6kmtxvyx3ht8kvafa",
+              "outgoingEdgeId": "jw0tfhdcwcnq1lplob2vnnyy",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ems7uaph9r7vs2p9ja748i9g",
+                    "variableId": "kh72nm4e2nhoimnn0xcief9e",
+                    "comparisonOperator": "Is set"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "jm3b063b2r7a8bdqh4wsf0e4",
+          "outgoingEdgeId": "ij0gwz1osxcsld1di4d1oird",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "moap8kwtose0x9feb847diwl",
+              "outgoingEdgeId": "za3dk94rni7x5dwllejnnto5",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "efzq86kptzc83p553nhn5rtd",
+                    "variableId": "c4yqj5lxuoj3w1n68zo3br2u",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdll92rwd5pquzd68vhpi8cz",
+      "title": "Atualizar Nome Cliente",
+      "graphCoordinates": {
+        "x": 1818.83,
+        "y": 655.3
+      },
+      "blocks": [
+        {
+          "id": "ps7qdcqkmlyqvcnmrcff3det",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Qual o nome correto?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "wd787ukxx4rsgg8svd6xx8n5",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Qual o seu nome?"
+            },
+            "variableId": "lbp1wz1zmz33uwtug3r4n6pr"
+          }
+        },
+        {
+          "id": "wcwntcqbp2q9qio5ojb0jpv2",
+          "type": "Set variable",
+          "options": {
+            "variableId": "chpbkxodnakblfq0q0vjj3vl",
+            "isUnsafe": false,
+            "expressionToEvaluate": "const raw = {{Cliente.Nome}};\nconst name = (raw === undefined || raw === null ? '' : String(raw)).replace(/\\s+/g, ' ').trim();\nconst key = name.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[.!?,;:]+/g, '').trim();\nconst buttons = ['sim', 'nao', 's', 'n', 'ok', 'mais tarde', 'pular', 'voltar'];\nreturn name.length >= 3 && !buttons.includes(key);",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "itmjm3adv6fpx4rjs4w28mde",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "surafiprh9stwnjskaw4imbv",
+              "outgoingEdgeId": "xhic2uf85buq63ogxpcs0mq7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "wuq12q7aoj1a473efuaimxyo",
+                    "variableId": "chpbkxodnakblfq0q0vjj3vl",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vfe9wbkb94dvbuovunr1rib9",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não entendi. Digite seu nome completo, por favor."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "zw8xmfgnzl4m6dhiquk9xs5u",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "llpbxuucxrg1b297cpiibbv1",
+              "outgoingEdgeId": "kbk1gbyo8bpsbd62i2s705tf",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vu7e4069w5zrxje0pdez67g4",
+                    "variableId": "chpbkxodnakblfq0q0vjj3vl",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b24t5pw737zha6z9cahx8mtx",
+          "outgoingEdgeId": "x4i339o1i1tuflhkftioma2f",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Editar um cliente",
+            "shopId": "{{Loja.Id}}",
+            "clientId": "{{Cliente.Id}}",
+            "clientName": "{{Cliente.Nome}}",
+            "clientCpf": "{{Cliente.Cpf}}",
+            "editedClientName": "lbp1wz1zmz33uwtug3r4n6pr",
+            "editedClientCpf": "kh72nm4e2nhoimnn0xcief9e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "on6f6w3zeborze3lhruvszmh",
+      "title": "Atualizar Cpf Cliente",
+      "graphCoordinates": {
+        "x": 1229.64,
+        "y": 1317.84
+      },
+      "blocks": [
+        {
+          "id": "n12jfyq3ivk7qnags020kio6",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{CpfCliente.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "ejb1h2vrr9nqvik6eu7celcm"
+          }
+        },
+        {
+          "id": "tu5m6xtllwf79t4s5bbbkzyc",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{CpfCliente.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "exxrolnoicvt47xk0blxsu4d",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Qual seu cpf",
+              "button": "Enviar"
+            },
+            "variableId": "kh72nm4e2nhoimnn0xcief9e"
+          }
+        },
+        {
+          "id": "c6cutcyny7sg29an5wxt0ewz",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar CPF digitado",
+            "cpfInputText": "{{Cliente.Cpf}}",
+            "isCpfValid": "p58uan6tuyaqsis4k5a44ba3"
+          }
+        },
+        {
+          "id": "q4pm34z3skftmba3312vg9cj",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "d9fhhfz2rdk5spmadwkdytb4",
+              "outgoingEdgeId": "ifafrpot987veixn4ymo7q73",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "u41uroam7wpah2hvhovvnh1b",
+                    "variableId": "p58uan6tuyaqsis4k5a44ba3",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0bengkwbcv1b66d4a3buyu3",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "eHNC9tDP90",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "CPF inválido, digite novamente."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "vvtl5jb49w6dyfem8nzov5hp",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "nee59zyok21hhpy7aw1ht44h",
+              "outgoingEdgeId": "bxhh2hj8y2p205nkw24s5cj2",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "k39fpx0mkk3ll1ao6fvjuvxb",
+                    "variableId": "p58uan6tuyaqsis4k5a44ba3",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "k8ezhl21qohcn2ywrd1mdfa0",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Editar um cliente",
+            "shopId": "{{Loja.Id}}",
+            "clientId": "{{Cliente.Id}}",
+            "clientName": "{{Cliente.Nome}}",
+            "clientCpf": "{{Cliente.Cpf}}",
+            "editedClientName": "lbp1wz1zmz33uwtug3r4n6pr",
+            "editedClientCpf": "kh72nm4e2nhoimnn0xcief9e",
+            "editedClientBirthDate": "vvfysdmx2p9k1001yz7inlfj"
+          }
+        },
+        {
+          "id": "im31us4cbjdppmodbghc2mic",
+          "outgoingEdgeId": "yofceg7tueoqojyu3rd5oyew",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "zMJcDjCcVw",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Obrigado. Para continuar, vamos para a próxima etapa."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ki4ued6j9gd5hwxu6u7ysx3n",
+      "title": "É um novo pet?",
+      "graphCoordinates": {
+        "x": 2564.53,
+        "y": 1535.23
+      },
+      "blocks": [
+        {
+          "id": "gj2eyquht3wxmdwmgrczfb8n",
+          "outgoingEdgeId": "nfiye4t9s970ufqs36t0yt8r",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "i9harirp0x68g3mh3cd86wap",
+              "outgoingEdgeId": "rn2lw3dpxdenp82rtphwyv5t",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ebj5m5dtdusorkqs0lhryyt0",
+                    "variableId": "mruv35uww1t14uufv8hh0rdh",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gq1dgm5yrs1sfoszg2mld0so",
+      "title": "Atualizar Genero do Pet?",
+      "graphCoordinates": {
+        "x": 3104.05,
+        "y": 1615.47
+      },
+      "blocks": [
+        {
+          "id": "nu666b3xqohwq8ypne3pnbur",
+          "outgoingEdgeId": "i2uao1ylv086us3koa2t1xo2",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "hkte1xbboec6eurxaw2mfj6m",
+              "outgoingEdgeId": "jg9f2j1ehxc419ap3gxxhbga",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "efzq86kptzc83p553nhn5rtd",
+                    "variableId": "abdrsfkqe2dhbq19ddc84vxb",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f36f1iennvzxsoqqtieuh1l5",
+      "title": "Atualizar Genero do Pet",
+      "graphCoordinates": {
+        "x": 3474.503333333333,
+        "y": 1368.94
+      },
+      "blocks": [
+        {
+          "id": "y9loaf6oczzi67kqoy4hy70k",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{GeneroPet.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "bswnjjxsuuy4oqvf5gcb4pjs"
+          }
+        },
+        {
+          "id": "phjxkvu1p1qoesz5o4cz3lot",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{GeneroPet.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "f03dbwimvgycrfjk62kj4p4o",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "l9r8227vgxyn9bhr6f6dic1j",
+              "content": "Macho",
+              "value": "MALE"
+            },
+            {
+              "id": "eedxugvkjxpan8y7jn1xxzzd",
+              "content": "Fêmea",
+              "value": "FEMALE"
+            }
+          ],
+          "options": {
+            "variableId": "phioerd6enok8tx8eaxg0ou4"
+          }
+        },
+        {
+          "id": "hwer76u426w1v67h481danmo",
+          "outgoingEdgeId": "zv8517ou9whyvnoyat2r1g0h",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Editar um pet",
+            "shopId": "{{Loja.Id}}",
+            "petId": "{{Pet.Id}}",
+            "petHair": "{{Pet.Pelo}}",
+            "petSize": "{{Pet.Porte}}",
+            "petWeight": "{{Pet.Peso}}",
+            "petGender": "{{Pet.Genero}}",
+            "petBirthDate": "{{Pet.Aniversario}}",
+            "editedPetWeight": "ixbaiogvcbpow8oap4uepj9s",
+            "editedPetGender": "phioerd6enok8tx8eaxg0ou4",
+            "editedPetBirthDate": "n7d4hzfd1j8pemol5y4eycvc",
+            "editedPetHair": "cocgbvivnlzexsnevz5ml5ql",
+            "editedPetSize": "vy77ekhtgo7cc3dep19lr5mp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d5pprldmid7luyirx5957hnf",
+      "title": "Atualizar Peso do Pet?",
+      "graphCoordinates": {
+        "x": 3476.673333333333,
+        "y": 2032.42
+      },
+      "blocks": [
+        {
+          "id": "x55qqlylnicr3g6lfwh18pl2",
+          "outgoingEdgeId": "qquovby7akvo5c0k5qitmeu7",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "a0vzns60acf7lbezcyp3q54d",
+              "outgoingEdgeId": "qnbqauoe7es71y156ve9n48n",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "efzq86kptzc83p553nhn5rtd",
+                    "variableId": "ae1wawwstjvq418n73wbegoj",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q095uv7x3olel9bo45kezhmd",
+      "title": "Atualizar peso do pet",
+      "graphCoordinates": {
+        "x": 4046.32,
+        "y": 1550.55
+      },
+      "blocks": [
+        {
+          "id": "gicczu7x4fo0to46gzzhbrre",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{PesoPet.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "pde0wktuza1h292mc0ou631b"
+          }
+        },
+        {
+          "id": "vlmhc4luagpps0h3rxvca1su",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{PesoPet.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "xj7t10foxglyc9z5ocucai30",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Peso do pet"
+            },
+            "variableId": "ixbaiogvcbpow8oap4uepj9s"
+          }
+        },
+        {
+          "id": "zkvlaap0zokiuz088gc067wt",
+          "outgoingEdgeId": "ztt92ttg9v4hrxgv4bbyggx5",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Editar um pet",
+            "shopId": "{{Loja.Id}}",
+            "petId": "{{Pet.Id}}",
+            "petHair": "{{Pet.Pelo}}",
+            "petSize": "{{Pet.Porte}}",
+            "petWeight": "{{Pet.Peso}}",
+            "petGender": "{{Pet.Genero}}",
+            "petBirthDate": "{{Pet.Aniversario}}",
+            "editedPetWeight": "ixbaiogvcbpow8oap4uepj9s",
+            "editedPetGender": "phioerd6enok8tx8eaxg0ou4",
+            "editedPetBirthDate": "n7d4hzfd1j8pemol5y4eycvc",
+            "editedPetHair": "cocgbvivnlzexsnevz5ml5ql",
+            "editedPetSize": "vy77ekhtgo7cc3dep19lr5mp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hm06pqf1n6b4jx6niky3ik6a",
+      "title": "Atualizar Aniversário do Pet?",
+      "graphCoordinates": {
+        "x": 4043.32,
+        "y": 2290.47
+      },
+      "blocks": [
+        {
+          "id": "kvzt0nfvodukyp84itulx5y2",
+          "outgoingEdgeId": "lh4bdkp1d7f5poc7lj1x1lli",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "fnzshemejfnbj8w586z03mcv",
+              "outgoingEdgeId": "ra1ciipmob5mqn9ms7t70qo8",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "efzq86kptzc83p553nhn5rtd",
+                    "variableId": "s2d8md8x4ay8elrewiozsrta",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w8fipb6s3xlckadbtbp8ql1g",
+      "title": "Atualizar aniversário do pet",
+      "graphCoordinates": {
+        "x": 4799.083333333333,
+        "y": 1582.75
+      },
+      "blocks": [
+        {
+          "id": "ov3zhwefu2dutuvcb6q33jue",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{NascimentoPet.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "ewzfq6gkz377pmsrzsp6kh7g"
+          }
+        },
+        {
+          "id": "fnxcr1r7uavirwwscvr4xw1b",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{NascimentoPet.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ojq4w9frs259oxn3dk4etfsa",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "DD/MM/AAAA",
+              "button": "Enviar"
+            },
+            "variableId": "n7d4hzfd1j8pemol5y4eycvc"
+          }
+        },
+        {
+          "id": "f95m1h8z3lz45yp2zdu3goqg",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar data digitada",
+            "dateInputText": "{{Pet.Aniversario}}",
+            "isDateValid": "im6d0z3a1dpwi5jxwtzi9zfx"
+          }
+        },
+        {
+          "id": "h2qwwps4c57zngljydhuohu9",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "goz4trogc639cxw8f2x59agp",
+              "outgoingEdgeId": "x0m2r3fq2fsil5nw4mw87l74",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "b3v6yjjg2zwi4p2bjlfy31nl",
+                    "variableId": "im6d0z3a1dpwi5jxwtzi9zfx",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vddfh5kjvwqu8rwk46aanbyl",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Data inválida, tente novamente."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s7h622s1tymcp2gek2jnxicu",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "pktg87qg4qdyq3tnrrl8gbud",
+              "outgoingEdgeId": "iu5oii68y43jzdhi03x4w8gs",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "arsx9kxx2wmvpweb1hw9qciy",
+                    "variableId": "im6d0z3a1dpwi5jxwtzi9zfx",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "n1g8q77fonxyyr8hcw1rtmhb",
+          "outgoingEdgeId": "k0ox8vtavi66rqn8dq92rtoo",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Editar um pet",
+            "shopId": "{{Loja.Id}}",
+            "petId": "{{Pet.Id}}",
+            "petHair": "{{Pet.Pelo}}",
+            "petSize": "{{Pet.Porte}}",
+            "petWeight": "{{Pet.Peso}}",
+            "petGender": "{{Pet.Genero}}",
+            "petBirthDate": "{{Pet.Aniversario}}",
+            "editedPetWeight": "ixbaiogvcbpow8oap4uepj9s",
+            "editedPetGender": "phioerd6enok8tx8eaxg0ou4",
+            "editedPetBirthDate": "n7d4hzfd1j8pemol5y4eycvc",
+            "editedPetHair": "cocgbvivnlzexsnevz5ml5ql",
+            "editedPetSize": "vy77ekhtgo7cc3dep19lr5mp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bx9ubheqqmvsdjr8ra47cv2k",
+      "title": "Ir para",
+      "graphCoordinates": {
+        "x": 2571.83,
+        "y": 1889.75
+      },
+      "blocks": [
+        {
+          "id": "fil986ch47eynthtajzztbco",
+          "type": "Set variable",
+          "options": {
+            "variableId": "lxpatenl2epuo4vehx59h3b8",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Agendar serviço para outro pet habilitado?\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "tb6s31ihl7325oktv1rqzesg",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "pfnzunq09metgorlku8l41yq",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9utlfu32e8cw3d3y795s4bi",
+      "title": "Ir para",
+      "graphCoordinates": {
+        "x": 4585.58,
+        "y": 2716
+      },
+      "blocks": [
+        {
+          "id": "ylquhxtliy9ebkmi67k916ff",
+          "type": "Set variable",
+          "options": {
+            "variableId": "lxpatenl2epuo4vehx59h3b8",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Agendar serviço para outro pet habilitado?\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "ori0s3rhlynqlpsy24sc3tcp",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "pfnzunq09metgorlku8l41yq",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "uemgq2kuwzxx0gixsyn27gr0",
+      "title": "Endereço salvo",
+      "graphCoordinates": {
+        "x": 3746.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "yirtn6a7tq1e8sro4fwlp865",
+          "outgoingEdgeId": "q1tiea5m89c0gxwruxznar3e",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Obrigado! Endereço salvo."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9g9bnhkffzvw4hmxaulzpzv",
+      "title": "Seguir sem endereço",
+      "graphCoordinates": {
+        "x": 2486.63,
+        "y": 3317.84
+      },
+      "blocks": [
+        {
+          "id": "dzit4hviggmm0drx572kv1s8",
+          "type": "Set variable",
+          "options": {
+            "variableId": "mq5kfzp7u76n61siz1mlgxvj",
+            "isUnsafe": false,
+            "expressionToEvaluate": "true",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "q1cq2ac02oyzaeve4sn7cqfz",
+          "outgoingEdgeId": "kzg2ru1ok0c9yqme1d5ouui1",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Tudo bem, vamos seguir sem o endereço."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jeaamp69icv69qsmnhldh32b",
+      "title": "CEP não encontrado",
+      "graphCoordinates": {
+        "x": 2066.63,
+        "y": 3317.84
+      },
+      "blocks": [
+        {
+          "id": "jinstvj631donp54d926vt5b",
+          "type": "Set variable",
+          "options": {
+            "variableId": "mq5kfzp7u76n61siz1mlgxvj",
+            "isUnsafe": false,
+            "expressionToEvaluate": "true",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "ru0o3bbuhbns7cgs39gougyi",
+          "outgoingEdgeId": "x7meacj7abqgkogcg2jf00sm",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não encontrei esse CEP. Vamos seguir sem o endereço por enquanto."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "iopvpkyyyfowh72ighn8o6qy",
+      "title": "Número e complemento",
+      "graphCoordinates": {
+        "x": 3326.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "bv7dguslbnxexye4e3u0sv4d",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Qual é o número? Se não tiver, responda S/N."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hafjnr9ge44waxmrmuq4iufu",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Número",
+              "button": "Enviar"
+            },
+            "variableId": "fjl8pxphp5n58x4y9v49dp6n"
+          }
+        },
+        {
+          "id": "c0w18xr1mnfvthh32jmmvzzd",
+          "type": "Set variable",
+          "options": {
+            "variableId": "olth3x2ux5reublkt5wi38z5",
+            "isUnsafe": false,
+            "expressionToEvaluate": "const raw = {{Endereco.Numero}};\nconst t = (raw === undefined || raw === null ? '' : String(raw)).trim();\nreturn /\\d/.test(t) || /^(s\\s*\\/?\\s*n|sem\\s+n[uú]mero)\\.?$/i.test(t);",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "zhr4diq9qbuc9z4s6hnrkugo",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "g5izlkkl9889kwq6brdkvmvl",
+              "outgoingEdgeId": "uz6ocsqbom1u4gjt4icj6thr",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "lcsnm6lcoy14ha8vehy590sm",
+                    "variableId": "olth3x2ux5reublkt5wi38z5",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mzkdoc2pbqsnbtr2j8xtuytn",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não entendi. Digite só o número da casa ou do prédio, ou S/N se não tiver."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "qhq8pytp7dmitiu7k0odn3id",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "i9hb1j91pjuqgfjgasub91b6",
+              "outgoingEdgeId": "ibzqtc0jc76wkor98jojbh8z",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "vbn0rb5g4adjgwdsd2zu76ch",
+                    "variableId": "olth3x2ux5reublkt5wi38z5",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "l6qp0xzc6zkpox5chxhqoy7x",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Tem complemento, como apartamento ou bloco? Se não tiver, responda não."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ki7rx99jecufb887tfzxo41k",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Complemento",
+              "button": "Enviar"
+            },
+            "variableId": "cn1uq3l447ahq1xg9nfbbqw2"
+          }
+        },
+        {
+          "id": "s4397yepo9at87s0stj2na22",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Atualizar endereço do cliente",
+            "shopId": "{{Loja.Id}}",
+            "clientId": "{{Cliente.Id}}",
+            "zipCode": "{{Endereco.CEP}}",
+            "street": "{{Endereco.Rua}}",
+            "number": "{{Endereco.Numero}}",
+            "complement": "{{Endereco.Complemento}}",
+            "neighborhood": "{{Endereco.Bairro}}",
+            "city": "{{Endereco.Cidade}}",
+            "uf": "{{Endereco.UF}}",
+            "saved": "ulljde39bdgwv01vchqrbt4j",
+            "editedClientAddress": "z6amrgf9ui85gnysnrpvfup7"
+          }
+        },
+        {
+          "id": "eyg1dsl2ua8bp2evtph4nu5r",
+          "type": "Set variable",
+          "options": {
+            "variableId": "mq5kfzp7u76n61siz1mlgxvj",
+            "isUnsafe": false,
+            "expressionToEvaluate": "true",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "a5zjcmzwczi7kx6bai75fy9j",
+          "outgoingEdgeId": "hqw7a3h69s1hythemmvn880a",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "k7eu16olvbugkxugy6gbdz68",
+              "outgoingEdgeId": "y2gxmbjq8ifjc4suid4lnwxf",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "mg9e1iykc4cya4pq6j6cszdc",
+                    "variableId": "ulljde39bdgwv01vchqrbt4j",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qaw85abm1ajn7xft9ogfeapu",
+      "title": "Perguntar bairro",
+      "graphCoordinates": {
+        "x": 2904.13,
+        "y": 3402.84
+      },
+      "blocks": [
+        {
+          "id": "fchtp4cxzyuil6gs5bn0509x",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "E qual é o bairro?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "olrwlma9qkra7gn0ed1zll1n",
+          "outgoingEdgeId": "r5vvfll4djm3hkj97vyga7w2",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Bairro",
+              "button": "Enviar"
+            },
+            "variableId": "hd7oe79e6vf6zfl9f4ijz5gi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jt37gfm1cxqgxjjkofefyfs0",
+      "title": "Perguntar rua",
+      "graphCoordinates": {
+        "x": 2906.63,
+        "y": 2967.84
+      },
+      "blocks": [
+        {
+          "id": "ugf6mftw84kyoseu555qn0o2",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Qual é o nome da sua rua?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "je7k8dngmfosqypcuzc5x0je",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "Rua",
+              "button": "Enviar"
+            },
+            "variableId": "n9hrsymhuamwkkmzx5au13ds"
+          }
+        },
+        {
+          "id": "lf9tu67ie45m1vxhlhz05r96",
+          "outgoingEdgeId": "a27acrtjwwq59lh0z8kuo9zh",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "izdoadcn1ai984c7bv14dn38",
+              "outgoingEdgeId": "bi6hv1jggsjzr7gce8dtrtaa",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "doowizyel0vtioowt55dh9hs",
+                    "variableId": "hd7oe79e6vf6zfl9f4ijz5gi",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uaq1mtj9rsmjyjwhgov7bpzt",
+      "title": "Conferir rua e bairro",
+      "graphCoordinates": {
+        "x": 2906.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "bhzj66fx4unmlzp9mm69or65",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "sscke2vos7w789j2xgxigbbl",
+              "outgoingEdgeId": "h6q8h1uekqec47t1wzfgucoe",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "u2covkd39dlag07wuvi4yp6e",
+                    "variableId": "n9hrsymhuamwkkmzx5au13ds",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "jggk5eg9olvnaii1c22e16lq",
+          "outgoingEdgeId": "aux0re3fr2mie0guumo42d3q",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "lmw3pt8kfkso4ououyknlucm",
+              "outgoingEdgeId": "hmyywrki1zn6ojlangx1x8bq",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "j62ea9snk9jqj99wni5qel0n",
+                    "variableId": "hd7oe79e6vf6zfl9f4ijz5gi",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ky7uc8dlrerbkzm8amfyc4v8",
+      "title": "Pedir CEP",
+      "graphCoordinates": {
+        "x": 2066.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "t4e7swpfwinqy7c5ohtsj3d8",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Qual é o seu CEP? Digite só os números."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r9rzqs7fkjwmjzo5i0acihpz",
+          "type": "text input",
+          "options": {
+            "labels": {
+              "placeholder": "00000-000",
+              "button": "Enviar"
+            },
+            "variableId": "foow8ygwkbrhf9ki50r56sx5"
+          }
+        },
+        {
+          "id": "fjzid7ku6o3khhmg641fp2uw",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar endereço pelo CEP",
+            "shopId": "{{Loja.Id}}",
+            "cepInputText": "{{Endereco.CepDigitado}}",
+            "found": "i69z9jnwzvflhwr4ngatqmyb",
+            "zipCode": "eylwqayvhits95t61xg38viv",
+            "street": "n9hrsymhuamwkkmzx5au13ds",
+            "neighborhood": "hd7oe79e6vf6zfl9f4ijz5gi",
+            "city": "wr5s6rtodf3iswf02mx2kf46",
+            "uf": "p4q2hdt2yr24x08xujdzcnpz",
+            "formattedAddress": "ufz9j55hyyctkns3aqpk3xxk"
+          }
+        },
+        {
+          "id": "i019g4rto9ro8qxruo3if574",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "a1rvqxhx76qsg24c8vbva7dh",
+              "outgoingEdgeId": "svoyiat0wgy7w0q8tld3sbhi",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "bqgpihs372z0gtzc85gg68o3",
+                    "variableId": "i69z9jnwzvflhwr4ngatqmyb",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "u8omzjfpi4bmmcxjn7agnqjm",
+          "type": "Set variable",
+          "options": {
+            "variableId": "kp6svyj1j9sbs24lihwyk8ra",
+            "isUnsafe": false,
+            "expressionToEvaluate": "String(Number({{EnderecoCliente.Tentativas}} || 0) + 1)",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "zk0o1qwefewmoay2ryxe5i2k",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "d5u0602bhfwyaa5mteubkoud",
+              "outgoingEdgeId": "c3xzsz9nvu1oy3u0m8o101v7",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "czwtybra24k4v1szttqk77nm",
+                    "variableId": "kp6svyj1j9sbs24lihwyk8ra",
+                    "comparisonOperator": "Equal to",
+                    "value": "2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "pjqx5njl4kv01eoi62kuk7p2",
+          "outgoingEdgeId": "o5a0st99omvn6tj0xwnm0v8w",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não encontrei esse CEP. Confira e digite de novo, só os números."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oz4kascrulotqei81tswf0xr",
+      "title": "Confirmar endereço",
+      "graphCoordinates": {
+        "x": 2486.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "ez904jfqiafzm4a450x7zmit",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Encontrei este endereço: {{Endereco.Formatado}}. Está certo?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "bpjwtjfkuw4czj0x5hthcvud",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "i3wvkrznhsgdw2h2bacfgsyx",
+              "outgoingEdgeId": "t6gtccqgvx9t6czgpok1yq9o",
+              "content": "Sim"
+            },
+            {
+              "id": "qp17tii57a4aj36xvmyi2x2h",
+              "outgoingEdgeId": "rn62je9k3fqj9mbnucm4qu29",
+              "content": "Digitar outro CEP"
+            },
+            {
+              "id": "rlp80s20yibp2ekc1vx5l2d8",
+              "outgoingEdgeId": "jhjp2inviuuvysj0hf92dduy",
+              "content": "Pular"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nz97gn0isrofxosjf67gpb59",
+      "title": "Atualizar endereço cliente",
+      "graphCoordinates": {
+        "x": 1646.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "qshzmwlb0omk4o7wyzzh989i",
+          "type": "Set variable",
+          "options": {
+            "variableId": "kp6svyj1j9sbs24lihwyk8ra",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"0\"",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "mgivlqt0pja9ab4s6z84k8kl",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{EnderecoCliente.Mensagem}}",
+            "clientId": "{{Cliente.Id}}",
+            "petId": "{{Pet.Id}}",
+            "bookingId": "{{Agendamento.Id}}",
+            "updatedMessage": "uj1a34x46d36i9kk429eivb9"
+          }
+        },
+        {
+          "id": "e5x9pbdcylq28xb4vwibi6qh",
+          "outgoingEdgeId": "ghd29l9karx9flowgd6wcvww",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{EnderecoCliente.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pu0vs0v3sk7dk3rm7j5ahogo",
+      "title": "Coletar endereço cliente?",
+      "graphCoordinates": {
+        "x": 1226.63,
+        "y": 2617.84
+      },
+      "blocks": [
+        {
+          "id": "em72mgsvk7ckb4uyvkvsx4pp",
+          "type": "Set variable",
+          "options": {
+            "variableId": "j36pv713b44h4zpjlwexvdcy",
+            "isUnsafe": false,
+            "expressionToEvaluate": "const isTrue = (v) => v === true || v === 'true';\nif (!isTrue({{EnderecoCliente.Habilitado}})) return false;\nif (isTrue({{EnderecoCliente.Coletado}})) return false;\nlet client = {{Cliente}};\nif (typeof client === 'string') { try { client = JSON.parse(client); } catch (e) { client = null; } }\nconst zip = String((client && client.address && client.address.zipCode) || '').replace(/\\D/g, '');\nreturn zip.length !== 8;",
+            "isCode": true,
+            "type": "Custom"
+          }
+        },
+        {
+          "id": "jmdf35sr5d8k81103el1mdnh",
+          "outgoingEdgeId": "yzqv2coemqb83w8f7lmajtd8",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "j79b83uq7a7gvf3y69arhubp",
+              "outgoingEdgeId": "rxnfzwba3cqmrmw0ey2ecahd",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "j0plm99atjpnxh0z7clyzytr",
+                    "variableId": "j36pv713b44h4zpjlwexvdcy",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "hhlmdkug8i36aese235kn071",
+      "from": {
+        "blockId": "rtzi1unlxfifjclzshzze7k1"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "yq7jgo57mtk717qvqttot1lm",
+      "from": {
+        "blockId": "rtzi1unlxfifjclzshzze7k1",
+        "itemId": "xyw0bnptl0z1u89w97jr5haj"
+      },
+      "to": {
+        "groupId": "xek36r39m2cflqjts1vz9a50"
+      }
+    },
+    {
+      "id": "brw360u583ww3wh5fd70742j",
+      "from": {
+        "blockId": "pe8totist68w1rj5qlq4n6h1",
+        "itemId": "ace7pmegofkzqq0wb0l3bgma"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "b328xyv2bhl9s85syl533cz4",
+      "from": {
+        "blockId": "pe8totist68w1rj5qlq4n6h1",
+        "itemId": "tj68dre43l8x4krtwpeb4xkp"
+      },
+      "to": {
+        "groupId": "sdll92rwd5pquzd68vhpi8cz"
+      }
+    },
+    {
+      "id": "ij0gwz1osxcsld1di4d1oird",
+      "from": {
+        "blockId": "jm3b063b2r7a8bdqh4wsf0e4"
+      },
+      "to": {
+        "groupId": "pu0vs0v3sk7dk3rm7j5ahogo"
+      }
+    },
+    {
+      "id": "za3dk94rni7x5dwllejnnto5",
+      "from": {
+        "blockId": "jm3b063b2r7a8bdqh4wsf0e4",
+        "itemId": "moap8kwtose0x9feb847diwl"
+      },
+      "to": {
+        "groupId": "on6f6w3zeborze3lhruvszmh"
+      }
+    },
+    {
+      "id": "nfdmbrmg402uocojzxdsigzd",
+      "from": {
+        "blockId": "j296xb699v75rs4c3tplcoya"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "rn2lw3dpxdenp82rtphwyv5t",
+      "from": {
+        "blockId": "gj2eyquht3wxmdwmgrczfb8n",
+        "itemId": "i9harirp0x68g3mh3cd86wap"
+      },
+      "to": {
+        "groupId": "gq1dgm5yrs1sfoszg2mld0so"
+      }
+    },
+    {
+      "id": "i2uao1ylv086us3koa2t1xo2",
+      "from": {
+        "blockId": "nu666b3xqohwq8ypne3pnbur"
+      },
+      "to": {
+        "groupId": "d5pprldmid7luyirx5957hnf"
+      }
+    },
+    {
+      "id": "jg9f2j1ehxc419ap3gxxhbga",
+      "from": {
+        "blockId": "nu666b3xqohwq8ypne3pnbur",
+        "itemId": "hkte1xbboec6eurxaw2mfj6m"
+      },
+      "to": {
+        "groupId": "f36f1iennvzxsoqqtieuh1l5"
+      }
+    },
+    {
+      "id": "zv8517ou9whyvnoyat2r1g0h",
+      "from": {
+        "blockId": "hwer76u426w1v67h481danmo"
+      },
+      "to": {
+        "groupId": "d5pprldmid7luyirx5957hnf"
+      }
+    },
+    {
+      "id": "qquovby7akvo5c0k5qitmeu7",
+      "from": {
+        "blockId": "x55qqlylnicr3g6lfwh18pl2"
+      },
+      "to": {
+        "groupId": "hm06pqf1n6b4jx6niky3ik6a"
+      }
+    },
+    {
+      "id": "qnbqauoe7es71y156ve9n48n",
+      "from": {
+        "blockId": "x55qqlylnicr3g6lfwh18pl2",
+        "itemId": "a0vzns60acf7lbezcyp3q54d"
+      },
+      "to": {
+        "groupId": "q095uv7x3olel9bo45kezhmd"
+      }
+    },
+    {
+      "id": "ztt92ttg9v4hrxgv4bbyggx5",
+      "from": {
+        "blockId": "zkvlaap0zokiuz088gc067wt"
+      },
+      "to": {
+        "groupId": "hm06pqf1n6b4jx6niky3ik6a"
+      }
+    },
+    {
+      "id": "ra1ciipmob5mqn9ms7t70qo8",
+      "from": {
+        "blockId": "kvzt0nfvodukyp84itulx5y2",
+        "itemId": "fnzshemejfnbj8w586z03mcv"
+      },
+      "to": {
+        "groupId": "w8fipb6s3xlckadbtbp8ql1g"
+      }
+    },
+    {
+      "id": "w45ehgtt5lk0tlc8suu7jv8o",
+      "from": {
+        "eventId": "wngszd03ke5r69y3ha5k9i9f"
+      },
+      "to": {
+        "groupId": "i9v16sgw3ocig36pfsyxws81"
+      }
+    },
+    {
+      "id": "nfiye4t9s970ufqs36t0yt8r",
+      "from": {
+        "blockId": "gj2eyquht3wxmdwmgrczfb8n"
+      },
+      "to": {
+        "groupId": "bx9ubheqqmvsdjr8ra47cv2k"
+      }
+    },
+    {
+      "id": "lh4bdkp1d7f5poc7lj1x1lli",
+      "from": {
+        "blockId": "kvzt0nfvodukyp84itulx5y2"
+      },
+      "to": {
+        "groupId": "s9utlfu32e8cw3d3y795s4bi"
+      }
+    },
+    {
+      "id": "k0ox8vtavi66rqn8dq92rtoo",
+      "from": {
+        "blockId": "n1g8q77fonxyyr8hcw1rtmhb"
+      },
+      "to": {
+        "groupId": "s9utlfu32e8cw3d3y795s4bi"
+      }
+    },
+    {
+      "id": "ifafrpot987veixn4ymo7q73",
+      "from": {
+        "blockId": "q4pm34z3skftmba3312vg9cj",
+        "itemId": "d9fhhfz2rdk5spmadwkdytb4"
+      },
+      "to": {
+        "groupId": "on6f6w3zeborze3lhruvszmh",
+        "blockId": "k8ezhl21qohcn2ywrd1mdfa0"
+      }
+    },
+    {
+      "id": "bxhh2hj8y2p205nkw24s5cj2",
+      "from": {
+        "blockId": "vvtl5jb49w6dyfem8nzov5hp",
+        "itemId": "nee59zyok21hhpy7aw1ht44h"
+      },
+      "to": {
+        "groupId": "on6f6w3zeborze3lhruvszmh",
+        "blockId": "exxrolnoicvt47xk0blxsu4d"
+      }
+    },
+    {
+      "id": "x0m2r3fq2fsil5nw4mw87l74",
+      "from": {
+        "blockId": "h2qwwps4c57zngljydhuohu9",
+        "itemId": "goz4trogc639cxw8f2x59agp"
+      },
+      "to": {
+        "groupId": "w8fipb6s3xlckadbtbp8ql1g",
+        "blockId": "n1g8q77fonxyyr8hcw1rtmhb"
+      }
+    },
+    {
+      "id": "eybgh0c46wk0wt5sjlvgpg8p",
+      "from": {
+        "blockId": "xxo79irbw5pml3cz8idpztpj"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "iu5oii68y43jzdhi03x4w8gs",
+      "from": {
+        "blockId": "s7h622s1tymcp2gek2jnxicu",
+        "itemId": "pktg87qg4qdyq3tnrrl8gbud"
+      },
+      "to": {
+        "groupId": "w8fipb6s3xlckadbtbp8ql1g",
+        "blockId": "ojq4w9frs259oxn3dk4etfsa"
+      }
+    },
+    {
+      "id": "yofceg7tueoqojyu3rd5oyew",
+      "from": {
+        "blockId": "im31us4cbjdppmodbghc2mic"
+      },
+      "to": {
+        "groupId": "pu0vs0v3sk7dk3rm7j5ahogo"
+      }
+    },
+    {
+      "id": "x4i339o1i1tuflhkftioma2f",
+      "from": {
+        "blockId": "b24t5pw737zha6z9cahx8mtx"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "vh4w92rd37ewdptdrqiqo2in",
+      "from": {
+        "blockId": "sczrgyp3xgqhw9d5d5anuypg",
+        "itemId": "mfzsd65g8cvyydnbovgaxhcg"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "jw0tfhdcwcnq1lplob2vnnyy",
+      "from": {
+        "blockId": "znqk7e0090b5gioahxjg2j2x",
+        "itemId": "y9g6m5y6kmtxvyx3ht8kvafa"
+      },
+      "to": {
+        "groupId": "pu0vs0v3sk7dk3rm7j5ahogo"
+      }
+    },
+    {
+      "id": "jf003fz7k9rxlmlk3qeqq6s3",
+      "from": {
+        "blockId": "vrmd2vmbyu127m6sge6nug7s",
+        "itemId": "druifggdxr7h331esftknibl"
+      },
+      "to": {
+        "groupId": "zvn7bowrn2k24i7uyiuse0bt"
+      }
+    },
+    {
+      "id": "xhic2uf85buq63ogxpcs0mq7",
+      "from": {
+        "blockId": "itmjm3adv6fpx4rjs4w28mde",
+        "itemId": "surafiprh9stwnjskaw4imbv"
+      },
+      "to": {
+        "groupId": "sdll92rwd5pquzd68vhpi8cz",
+        "blockId": "b24t5pw737zha6z9cahx8mtx"
+      }
+    },
+    {
+      "id": "kbk1gbyo8bpsbd62i2s705tf",
+      "from": {
+        "blockId": "zw8xmfgnzl4m6dhiquk9xs5u",
+        "itemId": "llpbxuucxrg1b297cpiibbv1"
+      },
+      "to": {
+        "groupId": "sdll92rwd5pquzd68vhpi8cz",
+        "blockId": "wd787ukxx4rsgg8svd6xx8n5"
+      }
+    },
+    {
+      "id": "q1tiea5m89c0gxwruxznar3e",
+      "from": {
+        "blockId": "yirtn6a7tq1e8sro4fwlp865"
+      },
+      "to": {
+        "groupId": "ki4ued6j9gd5hwxu6u7ysx3n"
+      }
+    },
+    {
+      "id": "kzg2ru1ok0c9yqme1d5ouui1",
+      "from": {
+        "blockId": "q1cq2ac02oyzaeve4sn7cqfz"
+      },
+      "to": {
+        "groupId": "ki4ued6j9gd5hwxu6u7ysx3n"
+      }
+    },
+    {
+      "id": "x7meacj7abqgkogcg2jf00sm",
+      "from": {
+        "blockId": "ru0o3bbuhbns7cgs39gougyi"
+      },
+      "to": {
+        "groupId": "ki4ued6j9gd5hwxu6u7ysx3n"
+      }
+    },
+    {
+      "id": "uz6ocsqbom1u4gjt4icj6thr",
+      "from": {
+        "blockId": "zhr4diq9qbuc9z4s6hnrkugo",
+        "itemId": "g5izlkkl9889kwq6brdkvmvl"
+      },
+      "to": {
+        "groupId": "iopvpkyyyfowh72ighn8o6qy",
+        "blockId": "l6qp0xzc6zkpox5chxhqoy7x"
+      }
+    },
+    {
+      "id": "ibzqtc0jc76wkor98jojbh8z",
+      "from": {
+        "blockId": "qhq8pytp7dmitiu7k0odn3id",
+        "itemId": "i9hb1j91pjuqgfjgasub91b6"
+      },
+      "to": {
+        "groupId": "iopvpkyyyfowh72ighn8o6qy",
+        "blockId": "hafjnr9ge44waxmrmuq4iufu"
+      }
+    },
+    {
+      "id": "y2gxmbjq8ifjc4suid4lnwxf",
+      "from": {
+        "blockId": "a5zjcmzwczi7kx6bai75fy9j",
+        "itemId": "k7eu16olvbugkxugy6gbdz68"
+      },
+      "to": {
+        "groupId": "uemgq2kuwzxx0gixsyn27gr0"
+      }
+    },
+    {
+      "id": "hqw7a3h69s1hythemmvn880a",
+      "from": {
+        "blockId": "a5zjcmzwczi7kx6bai75fy9j"
+      },
+      "to": {
+        "groupId": "ki4ued6j9gd5hwxu6u7ysx3n"
+      }
+    },
+    {
+      "id": "r5vvfll4djm3hkj97vyga7w2",
+      "from": {
+        "blockId": "olrwlma9qkra7gn0ed1zll1n"
+      },
+      "to": {
+        "groupId": "iopvpkyyyfowh72ighn8o6qy"
+      }
+    },
+    {
+      "id": "bi6hv1jggsjzr7gce8dtrtaa",
+      "from": {
+        "blockId": "lf9tu67ie45m1vxhlhz05r96",
+        "itemId": "izdoadcn1ai984c7bv14dn38"
+      },
+      "to": {
+        "groupId": "qaw85abm1ajn7xft9ogfeapu"
+      }
+    },
+    {
+      "id": "a27acrtjwwq59lh0z8kuo9zh",
+      "from": {
+        "blockId": "lf9tu67ie45m1vxhlhz05r96"
+      },
+      "to": {
+        "groupId": "iopvpkyyyfowh72ighn8o6qy"
+      }
+    },
+    {
+      "id": "h6q8h1uekqec47t1wzfgucoe",
+      "from": {
+        "blockId": "bhzj66fx4unmlzp9mm69or65",
+        "itemId": "sscke2vos7w789j2xgxigbbl"
+      },
+      "to": {
+        "groupId": "jt37gfm1cxqgxjjkofefyfs0"
+      }
+    },
+    {
+      "id": "hmyywrki1zn6ojlangx1x8bq",
+      "from": {
+        "blockId": "jggk5eg9olvnaii1c22e16lq",
+        "itemId": "lmw3pt8kfkso4ououyknlucm"
+      },
+      "to": {
+        "groupId": "qaw85abm1ajn7xft9ogfeapu"
+      }
+    },
+    {
+      "id": "aux0re3fr2mie0guumo42d3q",
+      "from": {
+        "blockId": "jggk5eg9olvnaii1c22e16lq"
+      },
+      "to": {
+        "groupId": "iopvpkyyyfowh72ighn8o6qy"
+      }
+    },
+    {
+      "id": "svoyiat0wgy7w0q8tld3sbhi",
+      "from": {
+        "blockId": "i019g4rto9ro8qxruo3if574",
+        "itemId": "a1rvqxhx76qsg24c8vbva7dh"
+      },
+      "to": {
+        "groupId": "oz4kascrulotqei81tswf0xr"
+      }
+    },
+    {
+      "id": "c3xzsz9nvu1oy3u0m8o101v7",
+      "from": {
+        "blockId": "zk0o1qwefewmoay2ryxe5i2k",
+        "itemId": "d5u0602bhfwyaa5mteubkoud"
+      },
+      "to": {
+        "groupId": "jeaamp69icv69qsmnhldh32b"
+      }
+    },
+    {
+      "id": "o5a0st99omvn6tj0xwnm0v8w",
+      "from": {
+        "blockId": "pjqx5njl4kv01eoi62kuk7p2"
+      },
+      "to": {
+        "groupId": "ky7uc8dlrerbkzm8amfyc4v8",
+        "blockId": "r9rzqs7fkjwmjzo5i0acihpz"
+      }
+    },
+    {
+      "id": "t6gtccqgvx9t6czgpok1yq9o",
+      "from": {
+        "blockId": "bpjwtjfkuw4czj0x5hthcvud",
+        "itemId": "i3wvkrznhsgdw2h2bacfgsyx"
+      },
+      "to": {
+        "groupId": "uaq1mtj9rsmjyjwhgov7bpzt"
+      }
+    },
+    {
+      "id": "rn62je9k3fqj9mbnucm4qu29",
+      "from": {
+        "blockId": "bpjwtjfkuw4czj0x5hthcvud",
+        "itemId": "qp17tii57a4aj36xvmyi2x2h"
+      },
+      "to": {
+        "groupId": "ky7uc8dlrerbkzm8amfyc4v8"
+      }
+    },
+    {
+      "id": "jhjp2inviuuvysj0hf92dduy",
+      "from": {
+        "blockId": "bpjwtjfkuw4czj0x5hthcvud",
+        "itemId": "rlp80s20yibp2ekc1vx5l2d8"
+      },
+      "to": {
+        "groupId": "q9g9bnhkffzvw4hmxaulzpzv"
+      }
+    },
+    {
+      "id": "ghd29l9karx9flowgd6wcvww",
+      "from": {
+        "blockId": "e5x9pbdcylq28xb4vwibi6qh"
+      },
+      "to": {
+        "groupId": "ky7uc8dlrerbkzm8amfyc4v8"
+      }
+    },
+    {
+      "id": "rxnfzwba3cqmrmw0ey2ecahd",
+      "from": {
+        "blockId": "jmdf35sr5d8k81103el1mdnh",
+        "itemId": "j79b83uq7a7gvf3y69arhubp"
+      },
+      "to": {
+        "groupId": "nz97gn0isrofxosjf67gpb59"
+      }
+    },
+    {
+      "id": "yzqv2coemqb83w8f7lmajtd8",
+      "from": {
+        "blockId": "jmdf35sr5d8k81103el1mdnh"
+      },
+      "to": {
+        "groupId": "ki4ued6j9gd5hwxu6u7ysx3n"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "volwr490ct6xd3zemr2a94oij",
+      "name": "Confirmar.Nome.Valido",
+      "isSessionVariable": true
+    },
+    {
+      "id": "advkbqf82l9nfi1a8u0m7j84",
+      "name": "Cliente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "lxpatenl2epuo4vehx59h3b8",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": false
+    },
+    {
+      "id": "pfnzunq09metgorlku8l41yq",
+      "name": "Fluxo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "j1vemoyxvgll4dw0wbtupc0e",
+      "name": "ConfirmarNomeCliente.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "c4yqj5lxuoj3w1n68zo3br2u",
+      "name": "CpfCliente.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "kh72nm4e2nhoimnn0xcief9e",
+      "name": "Cliente.Cpf",
+      "isSessionVariable": false
+    },
+    {
+      "id": "lbp1wz1zmz33uwtug3r4n6pr",
+      "name": "Cliente.Nome",
+      "isSessionVariable": false
+    },
+    {
+      "id": "p58uan6tuyaqsis4k5a44ba3",
+      "name": "CpfCliente.Valido",
+      "isSessionVariable": true
+    },
+    {
+      "id": "mruv35uww1t14uufv8hh0rdh",
+      "name": "NovoPet",
+      "isSessionVariable": true
+    },
+    {
+      "id": "abdrsfkqe2dhbq19ddc84vxb",
+      "name": "GeneroPet.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "phioerd6enok8tx8eaxg0ou4",
+      "name": "Pet.Genero",
+      "isSessionVariable": false
+    },
+    {
+      "id": "ae1wawwstjvq418n73wbegoj",
+      "name": "PesoPet.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ixbaiogvcbpow8oap4uepj9s",
+      "name": "Pet.Peso",
+      "isSessionVariable": false
+    },
+    {
+      "id": "s2d8md8x4ay8elrewiozsrta",
+      "name": "NascimentoPet.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "n7d4hzfd1j8pemol5y4eycvc",
+      "name": "Pet.Aniversario",
+      "isSessionVariable": false
+    },
+    {
+      "id": "im6d0z3a1dpwi5jxwtzi9zfx",
+      "name": "DataAniversarioPet.Valida",
+      "isSessionVariable": true
+    },
+    {
+      "id": "cr1eai9cmu2u8n1btv6008y4",
+      "name": "Loja.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "g6s4we2v638hr7l7vjxfssvw",
+      "name": "ConfirmarNomeCliente.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "y77vu0wjyn6pt381ohwwwv9d",
+      "name": "Cliente.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "zdwczoxfx3p898oljl19b70a",
+      "name": "Pet.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "hz06ty4lig4383zptadi8m1a",
+      "name": "Agendamento.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvfysdmx2p9k1001yz7inlfj",
+      "name": "Cliente.DataNascimento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ejb1h2vrr9nqvik6eu7celcm",
+      "name": "CpfCliente.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "bswnjjxsuuy4oqvf5gcb4pjs",
+      "name": "GeneroPet.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "cocgbvivnlzexsnevz5ml5ql",
+      "name": "Pet.Pelo",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vy77ekhtgo7cc3dep19lr5mp",
+      "name": "Pet.Porte",
+      "isSessionVariable": false
+    },
+    {
+      "id": "pde0wktuza1h292mc0ou631b",
+      "name": "PesoPet.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ewzfq6gkz377pmsrzsp6kh7g",
+      "name": "NascimentoPet.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xdqa75duityrm3q8zslf408w",
+      "name": "EnderecoCliente.Habilitado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "uj1a34x46d36i9kk429eivb9",
+      "name": "EnderecoCliente.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "j36pv713b44h4zpjlwexvdcy",
+      "name": "EnderecoCliente.Perguntar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "mq5kfzp7u76n61siz1mlgxvj",
+      "name": "EnderecoCliente.Coletado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "kp6svyj1j9sbs24lihwyk8ra",
+      "name": "EnderecoCliente.Tentativas",
+      "isSessionVariable": true
+    },
+    {
+      "id": "foow8ygwkbrhf9ki50r56sx5",
+      "name": "Endereco.CepDigitado",
+      "isSessionVariable": false
+    },
+    {
+      "id": "i69z9jnwzvflhwr4ngatqmyb",
+      "name": "Endereco.Encontrado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "eylwqayvhits95t61xg38viv",
+      "name": "Endereco.CEP",
+      "isSessionVariable": true
+    },
+    {
+      "id": "n9hrsymhuamwkkmzx5au13ds",
+      "name": "Endereco.Rua",
+      "isSessionVariable": false
+    },
+    {
+      "id": "hd7oe79e6vf6zfl9f4ijz5gi",
+      "name": "Endereco.Bairro",
+      "isSessionVariable": false
+    },
+    {
+      "id": "wr5s6rtodf3iswf02mx2kf46",
+      "name": "Endereco.Cidade",
+      "isSessionVariable": true
+    },
+    {
+      "id": "p4q2hdt2yr24x08xujdzcnpz",
+      "name": "Endereco.UF",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ufz9j55hyyctkns3aqpk3xxk",
+      "name": "Endereco.Formatado",
+      "isSessionVariable": true
+    },
+    {
+      "id": "fjl8pxphp5n58x4y9v49dp6n",
+      "name": "Endereco.Numero",
+      "isSessionVariable": false
+    },
+    {
+      "id": "olth3x2ux5reublkt5wi38z5",
+      "name": "Endereco.NumeroValido",
+      "isSessionVariable": true
+    },
+    {
+      "id": "cn1uq3l447ahq1xg9nfbbqw2",
+      "name": "Endereco.Complemento",
+      "isSessionVariable": false
+    },
+    {
+      "id": "ulljde39bdgwv01vchqrbt4j",
+      "name": "Endereco.Salvo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "z6amrgf9ui85gnysnrpvfup7",
+      "name": "Cliente.Endereco",
+      "isSessionVariable": true
+    },
+    {
+      "id": "chpbkxodnakblfq0q0vjj3vl",
+      "name": "NomeCliente.Valido",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "wngszd03ke5r69y3ha5k9i9f",
+      "outgoingEdgeId": "w45ehgtt5lk0tlc8suu7jv8o",
+      "graphCoordinates": {
+        "x": -15,
+        "y": 272.5
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "name": "Seleção de pet",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "kr7l3wk0z53czkt9vnif7jqu",
+      "title": "Consultar Pets do Cliente",
+      "graphCoordinates": {
+        "x": 331.9,
+        "y": -3.17
+      },
+      "blocks": [
+        {
+          "id": "f746goajk5uwlvjjju3ycht2",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Buscar Pets do Cliente",
+            "scheduleToAnotherPet": "{{AgendarParaOutroPet}}",
+            "petsWithBooking": "{{PetsComAgendamento}}",
+            "clientId": "{{Cliente.Id}}",
+            "pets": "j00q83yx8hivdqpat8yufu5l",
+            "petsNames": "tsvnldrckr25o5xuxwv6newm",
+            "petsDescriptions": "yql32wmf6xcj3q3w3bckltns"
+          }
+        },
+        {
+          "id": "blvhsmkxj1gegx750vnudbs3",
+          "type": "Set variable",
+          "options": {
+            "variableId": "zjnkcbdbg8km7juql1mkyn1c",
+            "isUnsafe": false,
+            "expressionToEvaluate": "false",
+            "isCode": true
+          }
+        },
+        {
+          "id": "tmu3stbo8p53l192minf6264",
+          "outgoingEdgeId": "udenvfx64yer7o2jd809lxmg",
+          "type": "Set variable",
+          "options": {
+            "variableId": "hsplwzcmmipxsd8xathy0jl2",
+            "isUnsafe": false,
+            "expressionToEvaluate": "'Informar novo pet'",
+            "isCode": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tkphvjzhmzp8o01rvtjdzkgs",
+      "title": "Cadastrar Novo Pet?",
+      "graphCoordinates": {
+        "x": 1531.3,
+        "y": 271.91
+      },
+      "blocks": [
+        {
+          "id": "yh7lwz2idcz0vy8w6mlf7r9r",
+          "outgoingEdgeId": "dfn50tdxzzpj8wbar31ssmo9",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "ra0snvvhswgy91xti1qieqwm",
+              "outgoingEdgeId": "amv5731qhptlkqgw1926lxn5",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "ge1d9inidiwm5ol0e7zld74z",
+                    "variableId": "xtgz9raep38xcyytr524grb3",
+                    "comparisonOperator": "Equal to",
+                    "value": "{{Pets.Novo}}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herrwqvgcdwo0egthxwrtjzv",
+      "title": "Cliente tem pets?",
+      "graphCoordinates": {
+        "x": 1169.95,
+        "y": -0.09
+      },
+      "blocks": [
+        {
+          "id": "gq5nr7130zk33chr5pi76urw",
+          "outgoingEdgeId": "eb0wae9m86z19t9p2sf0rdbq",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "wy2ybivne7touiij8sy089ub",
+              "outgoingEdgeId": "ncljfkx6w99xsqtcdv5opbds",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "gzsjemcm1vsnufmtyz3zoqdq",
+                    "variableId": "j00q83yx8hivdqpat8yufu5l",
+                    "comparisonOperator": "Is empty",
+                    "value": "[]"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f498ar2jpz9mj0xfiuiz242r",
+      "title": "Ir para cadastro de Pet",
+      "graphCoordinates": {
+        "x": 2645.72,
+        "y": 73.51
+      },
+      "blocks": [
+        {
+          "id": "nnzldbue6f5kavp3yndrdz4c",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:cadastro-de-pet",
+            "groupId": "eylbv723elu462nl421mjo8t",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ccv7rdczel6pkmtlo3acl02a",
+      "title": "Voltar para o typebot",
+      "graphCoordinates": {
+        "x": 1891.06,
+        "y": 432.69
+      },
+      "blocks": [
+        {
+          "id": "nqlzkt1t32o02tdla5p5n40a",
+          "type": "Set variable",
+          "options": {
+            "variableId": "qmtw6qfela7x3pm83ugwuvy8",
+            "isExecutedOnClient": false,
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Agendamento para outro pet?\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "iwm4me0d0nx86shfglyspna6",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "s03fv7076tw63dtt1ztbuhow",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "qgqtpr72b9kpndsn5yuvqk3l",
+      "title": "Selecionar pet",
+      "graphCoordinates": {
+        "x": 1172.46,
+        "y": 272.26
+      },
+      "blocks": [
+        {
+          "id": "rtt1arkqshz7aqg97jcw1elh",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "9MX28CwFlv",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Deseja agendar para qual pet?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "czyixbfkh5u80tanfpc2xjus",
+          "type": "picture choice input",
+          "items": [
+            {
+              "id": "py0ni15racj5zil4w8fflgmy"
+            }
+          ],
+          "options": {
+            "variableId": "fyhyjxv2batoflqm1o1qfz3p",
+            "dynamicItems": {
+              "isEnabled": true,
+              "titlesVariableId": "tsvnldrckr25o5xuxwv6newm",
+              "valuesVariableId": "j00q83yx8hivdqpat8yufu5l"
+            }
+          }
+        },
+        {
+          "id": "dr9xbdr5f9kjvyiehqt69z2l",
+          "type": "Code",
+          "options": {
+            "name": "Seleção de Pet",
+            "content": "let pet = {{Pet}};\n\nif(typeof pet === \"string\"){ \n  pet = JSON.parse(pet);\n};\n\nsetVariable('Pet.Id', pet?.id ?? null);\nsetVariable('Pet.Nome', pet?.name ?? '');\nsetVariable('Pet.Porte', pet?.size ?? '');\nsetVariable('Pet.Pelo', pet?.hair ?? '');\nsetVariable('Pet.Situacao', pet?.situation ?? 'ACTIVE');\nsetVariable('Pet.Raca', pet?.breedId ?? '');\nsetVariable('Pet.Especie', pet?.specieId ?? '');\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "m4wkodma42z5ovgb2ofui3ob",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "qpddtd01389hfh6uncjmsygn",
+              "outgoingEdgeId": "r1soptsbpke4q5wsu6g6c2w3",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "g4hqqt40qx5wf194pkq4gk68",
+                    "variableId": "g5v0ec78ak4r0osinb7vvnxw",
+                    "comparisonOperator": "Not equal",
+                    "value": "ACTIVE"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5l7r5875tbzcvb8a44bpdsbm",
+          "outgoingEdgeId": "klzfn53pq2b56qrjswfkctlf",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Verificar raça não aceita",
+            "shopSettings": "{{Loja.Configuracoes}}",
+            "pet": "{{Pet}}",
+            "notAcceptedMessage": "Raça não aceita no estabelecimento",
+            "isBreedNotAccepted": "vvkt9yt56c9hg9cnbcy730cwr",
+            "breedNotAcceptedMessage": "vh6c2faz05340bmfxnk2l5uhq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is9y1mkkc3vi0jmm0vw0whx4",
+      "title": "Cliente pode cadastrar pet?",
+      "graphCoordinates": {
+        "x": 1895.87,
+        "y": 68.67
+      },
+      "blocks": [
+        {
+          "id": "h7ypsy8qeqch06gj5qeb9onp",
+          "outgoingEdgeId": "msdfjh83910w7f2c0qaucfor",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "jdr9k5wv81y1klhvxt2woxtf",
+              "outgoingEdgeId": "vi8hjmbm8ei3rtwjqf8uotab",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "d4irs8mt5epfuj28m8vfuiuu",
+                    "variableId": "hi16u0o8fnn0ijiurfms83x3",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "het5qi5y8gb20hcn2z4fj4ps",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 1900.65,
+        "y": -184.41
+      },
+      "blocks": [
+        {
+          "id": "luzpltrnu5k93uf4y7pwecld",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lfpiq2oec65ocaiv4cia7l96",
+      "title": "Quem pode agendar?",
+      "graphCoordinates": {
+        "x": 702.03,
+        "y": 0.94
+      },
+      "blocks": [
+        {
+          "id": "jc5jbsilixgcmucps29hlodu",
+          "outgoingEdgeId": "xvyntt4oespohuuhcdnqhioz",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "eww8sxcr7rt49ua14kyttj6s",
+              "outgoingEdgeId": "yd427yq09562ai7jusafplpp",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "qjoxfo04abio0xijneq5hw72",
+                    "variableId": "vt3evboy2iwhx3zpg585rn1za",
+                    "comparisonOperator": "Equal to",
+                    "value": "CLIENTS"
+                  },
+                  {
+                    "id": "bslo2lonr89o5pcfv7hgsxbu",
+                    "variableId": "vurdljhbwsml3r3v1l1bqjo0y",
+                    "comparisonOperator": "Equal to",
+                    "value": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qhdomp81ws0afxtmkwwbio0l",
+      "title": "Encaminhar para atendente",
+      "graphCoordinates": {
+        "x": 699.83,
+        "y": 337.76
+      },
+      "blocks": [
+        {
+          "id": "bg4erppdvjcr68zxoug7yfti",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:encaminhar-para-atendente",
+            "groupId": "ywzrg42cvovrj0mf8d9tespo",
+            "mergeResults": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "hgqlgjor96gd0c9qrn1fwahk",
+      "title": "Situação do pet não ativo",
+      "graphCoordinates": {
+        "x": 690.64,
+        "y": 581.21
+      },
+      "blocks": [
+        {
+          "id": "l85k5v55spayuijzgu30g1oa",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "BDEWOxiJun",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Não conseguimos prosseguir com o agendamento para este pet. Escolha outro ou entre em contato com o atendente. "
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ocbczvie9gonn62im5sbpaix",
+          "type": "choice input",
+          "items": [
+            {
+              "id": "hlqfg25lc1v9knaj6pr6kwkc",
+              "outgoingEdgeId": "vyhxjsxxtfref31fu68sh14h",
+              "content": "Seleção de pet"
+            },
+            {
+              "id": "wxjf7jmg33niftg7ryexnu5k",
+              "outgoingEdgeId": "u445zhbfq3de9dbnt70nxchz",
+              "content": "Falar com atendente"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "bkw4p5x32md2rga9h5vbdb9c",
+      "from": {
+        "eventId": "aaedtiw9a07pg9ppyn9rspiz"
+      },
+      "to": {
+        "groupId": "kr7l3wk0z53czkt9vnif7jqu"
+      }
+    },
+    {
+      "id": "vyr3ukblvehtd0hf62sa3fji",
+      "from": {
+        "blockId": "qqj4aqw04brdpd23kpu76l6j"
+      },
+      "to": {
+        "groupId": "f498ar2jpz9mj0xfiuiz242r"
+      }
+    },
+    {
+      "id": "dfn50tdxzzpj8wbar31ssmo9",
+      "from": {
+        "blockId": "yh7lwz2idcz0vy8w6mlf7r9r"
+      },
+      "to": {
+        "groupId": "ccv7rdczel6pkmtlo3acl02a"
+      }
+    },
+    {
+      "id": "xhzj8osmkamx592qqx6kweub",
+      "from": {
+        "blockId": "cxvhf7v0he5sq2erhphmn7t0"
+      },
+      "to": {
+        "groupId": "tkphvjzhmzp8o01rvtjdzkgs",
+        "blockId": "yh7lwz2idcz0vy8w6mlf7r9r"
+      }
+    },
+    {
+      "id": "arlnvxjajp0rg26n415eki5l",
+      "from": {
+        "blockId": "dr9xbdr5f9kjvyiehqt69z2l"
+      },
+      "to": {
+        "groupId": "tkphvjzhmzp8o01rvtjdzkgs"
+      }
+    },
+    {
+      "id": "vi8hjmbm8ei3rtwjqf8uotab",
+      "from": {
+        "blockId": "h7ypsy8qeqch06gj5qeb9onp",
+        "itemId": "jdr9k5wv81y1klhvxt2woxtf"
+      },
+      "to": {
+        "groupId": "het5qi5y8gb20hcn2z4fj4ps"
+      }
+    },
+    {
+      "id": "ncljfkx6w99xsqtcdv5opbds",
+      "from": {
+        "blockId": "gq5nr7130zk33chr5pi76urw",
+        "itemId": "wy2ybivne7touiij8sy089ub"
+      },
+      "to": {
+        "groupId": "is9y1mkkc3vi0jmm0vw0whx4"
+      }
+    },
+    {
+      "id": "amv5731qhptlkqgw1926lxn5",
+      "from": {
+        "blockId": "yh7lwz2idcz0vy8w6mlf7r9r",
+        "itemId": "ra0snvvhswgy91xti1qieqwm"
+      },
+      "to": {
+        "groupId": "is9y1mkkc3vi0jmm0vw0whx4"
+      }
+    },
+    {
+      "id": "eb0wae9m86z19t9p2sf0rdbq",
+      "from": {
+        "blockId": "gq5nr7130zk33chr5pi76urw"
+      },
+      "to": {
+        "groupId": "qgqtpr72b9kpndsn5yuvqk3l"
+      }
+    },
+    {
+      "id": "yd427yq09562ai7jusafplpp",
+      "from": {
+        "blockId": "jc5jbsilixgcmucps29hlodu",
+        "itemId": "eww8sxcr7rt49ua14kyttj6s"
+      },
+      "to": {
+        "groupId": "qhdomp81ws0afxtmkwwbio0l"
+      }
+    },
+    {
+      "id": "xvyntt4oespohuuhcdnqhioz",
+      "from": {
+        "blockId": "jc5jbsilixgcmucps29hlodu"
+      },
+      "to": {
+        "groupId": "herrwqvgcdwo0egthxwrtjzv"
+      }
+    },
+    {
+      "id": "udenvfx64yer7o2jd809lxmg",
+      "from": {
+        "blockId": "tmu3stbo8p53l192minf6264"
+      },
+      "to": {
+        "groupId": "lfpiq2oec65ocaiv4cia7l96"
+      }
+    },
+    {
+      "id": "klzfn53pq2b56qrjswfkctlf",
+      "from": {
+        "blockId": "5l7r5875tbzcvb8a44bpdsbm"
+      },
+      "to": {
+        "groupId": "tkphvjzhmzp8o01rvtjdzkgs"
+      }
+    },
+    {
+      "id": "r1soptsbpke4q5wsu6g6c2w3",
+      "from": {
+        "blockId": "m4wkodma42z5ovgb2ofui3ob",
+        "itemId": "qpddtd01389hfh6uncjmsygn"
+      },
+      "to": {
+        "groupId": "hgqlgjor96gd0c9qrn1fwahk"
+      }
+    },
+    {
+      "id": "u445zhbfq3de9dbnt70nxchz",
+      "from": {
+        "blockId": "ocbczvie9gonn62im5sbpaix",
+        "itemId": "wxjf7jmg33niftg7ryexnu5k"
+      },
+      "to": {
+        "groupId": "qhdomp81ws0afxtmkwwbio0l"
+      }
+    },
+    {
+      "id": "vyhxjsxxtfref31fu68sh14h",
+      "from": {
+        "blockId": "ocbczvie9gonn62im5sbpaix",
+        "itemId": "hlqfg25lc1v9knaj6pr6kwkc"
+      },
+      "to": {
+        "groupId": "qgqtpr72b9kpndsn5yuvqk3l"
+      }
+    },
+    {
+      "id": "msdfjh83910w7f2c0qaucfor",
+      "from": {
+        "blockId": "h7ypsy8qeqch06gj5qeb9onp"
+      },
+      "to": {
+        "groupId": "f498ar2jpz9mj0xfiuiz242r"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "g5v0ec78ak4r0osinb7vvnxw",
+      "name": "Pet.Situacao",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vurdljhbwsml3r3v1l1bqjo0y",
+      "name": "Agendamento.AlgumExistente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vt3evboy2iwhx3zpg585rn1za",
+      "name": "Fluxo.QuemPodeAgendar",
+      "isSessionVariable": true
+    },
+    {
+      "id": "hi16u0o8fnn0ijiurfms83x3",
+      "name": "Permitir.Cadastro.Pet",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vyyw2e73fy9ew6895hzhjl881",
+      "name": "Pets.Response",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vpilpu2kmd3h5j2u63hlhhmra",
+      "name": "TESTE",
+      "isSessionVariable": false
+    },
+    {
+      "id": "qmtw6qfela7x3pm83ugwuvy8",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "s03fv7076tw63dtt1ztbuhow",
+      "name": "Fluxo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "hsplwzcmmipxsd8xathy0jl2",
+      "name": "Pets.Novo",
+      "isSessionVariable": false
+    },
+    {
+      "id": "fyhyjxv2batoflqm1o1qfz3p",
+      "name": "Pet",
+      "isSessionVariable": false
+    },
+    {
+      "id": "tsvnldrckr25o5xuxwv6newm",
+      "name": "Pets.Nomes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "j00q83yx8hivdqpat8yufu5l",
+      "name": "Pets",
+      "isSessionVariable": true
+    },
+    {
+      "id": "yql32wmf6xcj3q3w3bckltns",
+      "name": "Pets.Descricoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "xtgz9raep38xcyytr524grb3",
+      "name": "Pet.Nome",
+      "isSessionVariable": false
+    },
+    {
+      "id": "zjnkcbdbg8km7juql1mkyn1c",
+      "name": "NovoPet",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ersv4crt3ffq1m7svkl34zfw",
+      "name": "AgendarParaOutroPet",
+      "isSessionVariable": false
+    },
+    {
+      "id": "xg4jth8tb8rvoe58vpiinb2i",
+      "name": "PetsComAgendamento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "ty1gqohzh03q78kt417i6qs3",
+      "name": "Cliente.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "z7crnuysqm6liugzmwycc1m3",
+      "name": "Pet.Id",
+      "isSessionVariable": false
+    },
+    {
+      "id": "vomt4p9oph6pa97jx1jwngnly",
+      "name": "Loja.Configuracoes",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvkt9yt56c9hg9cnbcy730cwr",
+      "name": "Raca.Nao.Aceita",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vh6c2faz05340bmfxnk2l5uhq",
+      "name": "Raca.Nao.Aceita.Mensagem",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "aaedtiw9a07pg9ppyn9rspiz",
+      "outgoingEdgeId": "bkw4p5x32md2rga9h5vbdb9c",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}

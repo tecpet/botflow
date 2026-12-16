@@ -1,0 +1,72 @@
+{
+  "name": "Finalizar chat",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "d66nlj5d6gkc0a9alqyotwky",
+      "title": "Finalizar conversa",
+      "graphCoordinates": {
+        "x": 337.2,
+        "y": -2.45
+      },
+      "blocks": [
+        {
+          "id": "e0mphhnv4yc5ry1z5giwb64e",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "n14lQq9zLA",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "Tudo bem, caso precise de algo mais, fico a disposição 😄"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ob5ufswk41ihm7lrobvuokxy",
+          "type": "tecpet-gateway",
+          "options": {
+            "credentialsId": "$credentials:tecpet-gateway",
+            "action": "Finalizar conversa",
+            "sessionId": "{{SessionId}}"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "mdyedvgrk2ik4efn7vtb7k89",
+      "from": {
+        "eventId": "rmlbe60zw348ewy3p7pd45ta"
+      },
+      "to": {
+        "groupId": "d66nlj5d6gkc0a9alqyotwky"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "ts1u7eict47ln83wi43pruld",
+      "name": "SessionId",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "rmlbe60zw348ewy3p7pd45ta",
+      "outgoingEdgeId": "mdyedvgrk2ik4efn7vtb7k89",
+      "graphCoordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {}
+}

@@ -1,0 +1,597 @@
+{
+  "name": "Mostrar informações para cliente",
+  "version": "6.1",
+  "groups": [
+    {
+      "id": "uvft8kcmwesp89mqrlknuqct",
+      "title": "INFO_MENSAGEM",
+      "graphCoordinates": {
+        "x": 556.65,
+        "y": -901.48
+      },
+      "blocks": [
+        {
+          "id": "k7tqhel8f19b5s68i31ksym7",
+          "type": "Code",
+          "options": {
+            "content": "let clientItemInfo = {{Informacoes.Item}};\n\nif(typeof clientItemInfo === \"string\"){\n clientItemInfo = JSON.parse(clientItemInfo);\n}\n\nsetVariable(\"Informacoes.Mensagem\", clientItemInfo.content);\n",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "z2e5q3lcgv4u9f2pzrmj752s",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Formatar mensagem",
+            "shopId": "{{Loja.Id}}",
+            "message": "{{Informacoes.Mensagem}}",
+            "updatedMessage": "a4hu1o3zrh878przq13n5bog"
+          }
+        },
+        {
+          "id": "k8h58v9395e0a8kevstj2hzz",
+          "outgoingEdgeId": "eguhaw8fau85cz5wdb7c1p15",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "hnFEx5oxs4",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Informacoes.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ewd1qhcbnmyw8obg73dxq1sx",
+      "title": "Filtrar midias a serem carregadas",
+      "graphCoordinates": {
+        "x": 1213.63,
+        "y": -97.39
+      },
+      "blocks": [
+        {
+          "id": "x81u174q683latwkhmidhl9l",
+          "type": "Set variable",
+          "options": {
+            "variableId": "elh11bhbt20o67tduhkouado",
+            "isUnsafe": false,
+            "type": "Shift"
+          }
+        },
+        {
+          "id": "eq2ix9z9urrpkjhxxdfvp5s8",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "qhse63bm46ru2ej13kiz66y7",
+              "outgoingEdgeId": "phw8dj4cfnns413suk7gmc0l",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "lmnh69wxxrcg2xr18wsc6ih2",
+                    "variableId": "elh11bhbt20o67tduhkouado",
+                    "comparisonOperator": "Greater than",
+                    "value": " 0"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ko5bxnafja20tfp04g2udu3u",
+          "type": "Jump",
+          "options": {
+            "groupId": "xf7brnicd4n81oxtox3lux2x"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w6rs21plvdvjmhmi871999pk",
+      "title": "INFO_VIDEOS",
+      "graphCoordinates": {
+        "x": 555.38,
+        "y": -587.48
+      },
+      "blocks": [
+        {
+          "id": "fxx28yemzkanz1l5n04fhsfe",
+          "type": "Code",
+          "options": {
+            "name": "Pegar link da mídia",
+            "content": "const media = {{Informacoes.Medias}}[0];\n\nsetVariable(\"Informacoes.Media.Link\", JSON.parse(media).link);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "xljn2kxp36xh21qcm4k01oc3",
+          "outgoingEdgeId": "i5p8alhmok4sduklk4fuepz6",
+          "type": "video",
+          "content": {
+            "url": "{{Informacoes.Media.Link}}",
+            "type": "url"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kvt7akt2gg00ft735ef29s5q",
+      "title": "INFO_AUDIOS",
+      "graphCoordinates": {
+        "x": 563.41,
+        "y": -136.9
+      },
+      "blocks": [
+        {
+          "id": "ie119r6kdn3b8wtvco5wd2fp",
+          "type": "Code",
+          "options": {
+            "name": "Pegar link da mídia",
+            "content": "const media = {{Informacoes.Medias}}[0];\n\nsetVariable(\"Informacoes.Media.Link\", JSON.parse(media).link);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "hy7r7usiaoihbi5o2uddi31w",
+          "outgoingEdgeId": "jr6echg0b44f7hz2gm8dldhx",
+          "type": "audio",
+          "content": {
+            "url": "{{Informacoes.Media.Link}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "xf7brnicd4n81oxtox3lux2x",
+      "title": "Mostrar informações para cliente",
+      "graphCoordinates": {
+        "x": -614.04,
+        "y": -359.52
+      },
+      "blocks": [
+        {
+          "id": "c4yqhlvfm7zul84ww3juentv",
+          "type": "tecpet",
+          "options": {
+            "credentialsId": "$credentials:tecpet",
+            "action": "Mostrar item das informações para cliente",
+            "sendingInfoItems": "{{InformacoesParaCliente}}",
+            "infoItem": "kzbwz54nahxvzly07ogwwdgh",
+            "infoGroup": "actz2ky6vu5ir8n7k8t991bq",
+            "infoMedias": "elh11bhbt20o67tduhkouado"
+          }
+        },
+        {
+          "id": "xvln4rny79r7e5smt8u54ile",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "dc6n0wtc64r6isa8s5dof2k2",
+              "outgoingEdgeId": "b1xkqmcmah70g0kowqgiz9ul",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "cav9hinui3hqxrcngssc6k7c",
+                    "variableId": "igs78ddfiubj6z11zuy411xs",
+                    "comparisonOperator": "Is empty"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fdihu0043cqkm67by1m3qyfe",
+          "type": "Set variable",
+          "options": {
+            "variableId": "igs78ddfiubj6z11zuy411xs",
+            "isUnsafe": false,
+            "type": "Shift"
+          }
+        },
+        {
+          "id": "u3ywxtwoflnpqb72454eio7v",
+          "type": "Jump",
+          "options": {
+            "groupId": "{{Grupo.Informacao}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drbnw9d7db6ypn546nu6334p",
+      "title": "Pular para grupo de mídia",
+      "graphCoordinates": {
+        "x": 1653.04,
+        "y": 144.24
+      },
+      "blocks": [
+        {
+          "id": "nxn5e1fvxktk6uru74ptjejy",
+          "type": "Jump",
+          "options": {
+            "groupId": "{{Grupo.Informacao}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mvtx08n1qs1zgcmo7egrdx2w",
+      "title": "INFO_IMAGENS",
+      "graphCoordinates": {
+        "x": 559.04,
+        "y": -358.11
+      },
+      "blocks": [
+        {
+          "id": "g3jlw3o9bx432yckxne7xcoz",
+          "type": "Code",
+          "options": {
+            "name": "Pegar link da mídia",
+            "content": "const media = {{Informacoes.Medias}}[0];\n\nsetVariable(\"Informacoes.Media.Link\", JSON.parse(media).link);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "bze6sqj7kuna91icw5pw205w",
+          "outgoingEdgeId": "jpjlweknagqkxrjvm3lkfz4q",
+          "type": "image",
+          "content": {
+            "url": "{{Informacoes.Media.Link}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "xrvjrjxtz3g0njsr2leh0zba",
+      "title": "INFO_DOCUMENTOS",
+      "graphCoordinates": {
+        "x": 563.58,
+        "y": 92.76
+      },
+      "blocks": [
+        {
+          "id": "c509a19ot97zq5trf7zwiafo",
+          "type": "Code",
+          "options": {
+            "name": "Pegar link da mídia",
+            "content": "const media = {{Informacoes.Medias}}[0];\n\nsetVariable(\"Informacoes.Media.Link\", JSON.parse(media).link);",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "higwbmfo9zxglopish7ail5v",
+          "outgoingEdgeId": "e8t3eb5it492sgswpilrb5mk",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "Try2IGYH7R",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "[Arquivo]({{Informacoes.Media.Link}})"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bhiepokgibr26s7tjemvdqro",
+      "title": "",
+      "graphCoordinates": {
+        "x": -222.24,
+        "y": -143.56
+      },
+      "blocks": [
+        {
+          "id": "b5l5q3sa7bfed348vsd0zont",
+          "outgoingEdgeId": "euq4zl9mvoo7526wgeoba3rz",
+          "type": "Condition",
+          "items": [
+            {
+              "id": "wa9q6a1ztx0xffuwy7jpx25x",
+              "outgoingEdgeId": "s0pabm3dj9dm593xi9l5sfsm",
+              "content": {
+                "comparisons": [
+                  {
+                    "id": "jz3fkt2ea0uwz6yvnx4w52p4",
+                    "variableId": "vf8wrg6izaqt3c7y5sqyvrwlv",
+                    "comparisonOperator": "Equal to",
+                    "value": "MESSAGES"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jcq90jvoc7dypvtpgowplou6",
+      "title": "Ir para direcionamento",
+      "graphCoordinates": {
+        "x": -222.91,
+        "y": 58.21
+      },
+      "blocks": [
+        {
+          "id": "n2km1ajfzu20ecsouktqt71i",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vrfsw4gdhowx84ptsuggl6acg",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Ir para - Direcionamentos\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "nm1usohpp39sceuw7yl7hvm4",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:mensagens-para-o-cliente",
+            "groupId": "orhrqw07v2nmco862o3kma7d",
+            "mergeResults": true,
+            "fluxByVariable": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "n6srsrj3zei2x0rgqlyqc29p",
+      "title": "Ir para fluxo",
+      "graphCoordinates": {
+        "x": 123.09,
+        "y": -142.79
+      },
+      "blocks": [
+        {
+          "id": "vclax3wj30yjakk78oydlzkb",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vrfsw4gdhowx84ptsuggl6acg",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"Quem pode agendar?\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "njg7ai25fyi30gl2l662zg9m",
+          "type": "Typebot link",
+          "options": {
+            "mergeResults": true,
+            "variableId": "vzge52k9oi4nqc1m430a5ik3d",
+            "fluxByVariable": true
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "phw8dj4cfnns413suk7gmc0l",
+      "from": {
+        "blockId": "eq2ix9z9urrpkjhxxdfvp5s8",
+        "itemId": "qhse63bm46ru2ej13kiz66y7"
+      },
+      "to": {
+        "groupId": "drbnw9d7db6ypn546nu6334p"
+      }
+    },
+    {
+      "id": "i5p8alhmok4sduklk4fuepz6",
+      "from": {
+        "blockId": "xljn2kxp36xh21qcm4k01oc3"
+      },
+      "to": {
+        "groupId": "ewd1qhcbnmyw8obg73dxq1sx"
+      }
+    },
+    {
+      "id": "jr6echg0b44f7hz2gm8dldhx",
+      "from": {
+        "blockId": "hy7r7usiaoihbi5o2uddi31w"
+      },
+      "to": {
+        "groupId": "ewd1qhcbnmyw8obg73dxq1sx"
+      }
+    },
+    {
+      "id": "jpjlweknagqkxrjvm3lkfz4q",
+      "from": {
+        "blockId": "bze6sqj7kuna91icw5pw205w"
+      },
+      "to": {
+        "groupId": "ewd1qhcbnmyw8obg73dxq1sx"
+      }
+    },
+    {
+      "id": "ck82uo0wqfx9ysp5iysescxq",
+      "from": {
+        "blockId": "v4bc0a20e54do7fgoglpippi",
+        "itemId": "yqsga1rv2j77269yiepeq3c7"
+      },
+      "to": {
+        "groupId": "xf7brnicd4n81oxtox3lux2x"
+      }
+    },
+    {
+      "id": "hcssyhekly74ifrfe63oxg65",
+      "from": {
+        "blockId": "v4bc0a20e54do7fgoglpippi",
+        "itemId": "nh34tia5pf6qj2vm7j6zynts"
+      },
+      "to": {
+        "groupId": "xf7brnicd4n81oxtox3lux2x"
+      }
+    },
+    {
+      "id": "qkwgudxyyox7v2nzd40ryjsd",
+      "from": {
+        "blockId": "v4bc0a20e54do7fgoglpippi",
+        "itemId": "r956syaeukfwtsk99jb32z1p"
+      },
+      "to": {
+        "groupId": "xf7brnicd4n81oxtox3lux2x"
+      }
+    },
+    {
+      "id": "e8t3eb5it492sgswpilrb5mk",
+      "from": {
+        "blockId": "higwbmfo9zxglopish7ail5v"
+      },
+      "to": {
+        "groupId": "ewd1qhcbnmyw8obg73dxq1sx"
+      }
+    },
+    {
+      "id": "b1xkqmcmah70g0kowqgiz9ul",
+      "from": {
+        "blockId": "xvln4rny79r7e5smt8u54ile",
+        "itemId": "dc6n0wtc64r6isa8s5dof2k2"
+      },
+      "to": {
+        "groupId": "bhiepokgibr26s7tjemvdqro"
+      }
+    },
+    {
+      "id": "eetu0k2av5ax73kxxoaxdstn",
+      "from": {
+        "blockId": "v4bc0a20e54do7fgoglpippi"
+      },
+      "to": {
+        "groupId": "bhiepokgibr26s7tjemvdqro"
+      }
+    },
+    {
+      "id": "m0lmjf1d2vdi4c2pdl5up3j4",
+      "from": {
+        "eventId": "qbp3i2y9ajf1zg262ufxv6fz"
+      },
+      "to": {
+        "groupId": "xf7brnicd4n81oxtox3lux2x"
+      }
+    },
+    {
+      "id": "s0pabm3dj9dm593xi9l5sfsm",
+      "from": {
+        "blockId": "b5l5q3sa7bfed348vsd0zont",
+        "itemId": "wa9q6a1ztx0xffuwy7jpx25x"
+      },
+      "to": {
+        "groupId": "jcq90jvoc7dypvtpgowplou6"
+      }
+    },
+    {
+      "id": "euq4zl9mvoo7526wgeoba3rz",
+      "from": {
+        "blockId": "b5l5q3sa7bfed348vsd0zont"
+      },
+      "to": {
+        "groupId": "n6srsrj3zei2x0rgqlyqc29p"
+      }
+    },
+    {
+      "id": "eguhaw8fau85cz5wdb7c1p15",
+      "from": {
+        "blockId": "k8h58v9395e0a8kevstj2hzz"
+      },
+      "to": {
+        "groupId": "xf7brnicd4n81oxtox3lux2x"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "id": "vc58h8u8pf6dp5tjn6fdasg0v",
+      "name": "Loja.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "a4hu1o3zrh878przq13n5bog",
+      "name": "Informacoes.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vf8wrg6izaqt3c7y5sqyvrwlv",
+      "name": "Segmento",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vrfsw4gdhowx84ptsuggl6acg",
+      "name": "Grupo.CheckPoint",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vzge52k9oi4nqc1m430a5ik3d",
+      "name": "Fluxo.Id",
+      "isSessionVariable": true
+    },
+    {
+      "id": "elh11bhbt20o67tduhkouado",
+      "name": "Informacoes.Medias",
+      "isSessionVariable": false
+    },
+    {
+      "id": "igs78ddfiubj6z11zuy411xs",
+      "name": "InformacoesParaCliente",
+      "isSessionVariable": true
+    },
+    {
+      "id": "mgbacjgbbvhljot56q6kkggz",
+      "name": "Cliente.Novo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "kzbwz54nahxvzly07ogwwdgh",
+      "name": "Informacoes.Item",
+      "isSessionVariable": true
+    },
+    {
+      "id": "apsqpst7qrvbe0e3myakhbqb",
+      "name": "Informacoes.Media.Link",
+      "isSessionVariable": true
+    },
+    {
+      "id": "actz2ky6vu5ir8n7k8t991bq",
+      "name": "Grupo.Informacao",
+      "isSessionVariable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "qbp3i2y9ajf1zg262ufxv6fz",
+      "outgoingEdgeId": "m0lmjf1d2vdi4c2pdl5up3j4",
+      "graphCoordinates": {
+        "x": -970.91,
+        "y": -357.79
+      },
+      "type": "start"
+    }
+  ],
+  "settings": {
+    "general": {
+      "isBrandingEnabled": true,
+      "systemMessages": {
+        "invalidMessage": "Por favor selecione uma opção."
+      }
+    }
+  }
+}
