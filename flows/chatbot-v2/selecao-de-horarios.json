@@ -82,7 +82,9 @@
             "replacedEmployeeNames": "d15g6zwck870ozypjpdm2gm5",
             "restrictedToEmployees": "vwb0pqu4ckd8tnbircgqocuql",
             "restrictedEmployeeNames": "vxrlygisxpwrmh0t3vgsr2njh",
-            "otherEmployeesAvailable": "vgtum6ztudchnhb7yi0a2p649"
+            "otherEmployeesAvailable": "vgtum6ztudchnhb7yi0a2p649",
+            "rescheduleUnavailable": "v41edm07sypm7l5feadtsu5o",
+            "rescheduleUnavailableReason": "vvu0tv8bxmv1lk3xar8fg2os"
           }
         },
         {
@@ -101,6 +103,27 @@
           "outgoingEdgeId": "mj28wkzgo0unfdkxi7w0r4y6",
           "type": "Condition",
           "items": [
+            {
+              "id": "qo968idvv80tbvgziynfo5v2",
+              "outgoingEdgeId": "aus7zg2188ut0s3gk4d9gmiy",
+              "content": {
+                "logicalOperator": "AND",
+                "comparisons": [
+                  {
+                    "id": "kv3ijhv0j9i3grlvrct16wr6",
+                    "variableId": "v41edm07sypm7l5feadtsu5o",
+                    "comparisonOperator": "Equal to",
+                    "value": "true"
+                  },
+                  {
+                    "id": "mia89q6wk0t9ku7c1gh33x3b",
+                    "variableId": "fatldyu41asfkw9i9ghb7f4v",
+                    "comparisonOperator": "Equal to",
+                    "value": "BOOKING"
+                  }
+                ]
+              }
+            },
             {
               "id": "pscghptmh8m0qdpk1ug1bg9y",
               "outgoingEdgeId": "omsm8whu1ctuvooseg9i56tv",
@@ -789,6 +812,62 @@
           }
         }
       ]
+    },
+    {
+      "id": "ffz2ytw25xmkbdsa28ma9fc4",
+      "title": "Remarcação indisponível",
+      "graphCoordinates": {
+        "x": -40,
+        "y": 760
+      },
+      "blocks": [
+        {
+          "id": "lmfzjem4xfzvxaxmrbnkgkrl",
+          "type": "Code",
+          "options": {
+            "name": "Mensagem de remarcação indisponível",
+            "content": "const motivo = {{Remarcacao.Indisponivel.Motivo}};\n\n// TP-6552: a lista de \"Meus agendamentos\" é montada na entrada do fluxo. Até o\n// cliente tocar em \"Reagendar\", o agendamento pode ter sido cancelado, atendido\n// ou ter passado. Explicamos o motivo e voltamos para a lista recarregada.\nlet mensagem;\n\nif (motivo === \"CANCELED\") {\n  mensagem = \"Esse agendamento foi cancelado, por isso não consigo remarcá-lo.\";\n} else if (motivo === \"FINISHED\") {\n  mensagem = \"Esse agendamento já está em atendimento ou foi concluído, por isso não consigo remarcá-lo.\";\n} else {\n  mensagem = \"A data desse agendamento já passou, por isso não consigo remarcá-lo.\";\n}\n\nsetVariable(\"Remarcacao.Indisponivel.Mensagem\", mensagem + \"\\n\\nVou te mostrar seus agendamentos atualizados.\");",
+            "isExecutedOnClient": false,
+            "isUnsafe": false
+          }
+        },
+        {
+          "id": "vrytpbx5lvbc5q78vdo2xjj9",
+          "type": "text",
+          "content": {
+            "richText": [
+              {
+                "id": "j2n8r0yxwkibraohx9vjseru",
+                "type": "p",
+                "children": [
+                  {
+                    "text": "{{Remarcacao.Indisponivel.Mensagem}}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "n3ch1p9fcxqcpm51nh2pd39h",
+          "type": "Set variable",
+          "options": {
+            "variableId": "ej61nscphuuj7q56mvd6lefq",
+            "isUnsafe": false,
+            "expressionToEvaluate": "\"\"",
+            "isCode": true
+          }
+        },
+        {
+          "id": "fyay8faxm1btxfftmfn5drwv",
+          "type": "Typebot link",
+          "options": {
+            "typebotId": "$flow:meus-agendamentos",
+            "groupId": "p6j4veywns15khpswflwbgnd",
+            "mergeResults": true
+          }
+        }
+      ]
     }
   ],
   "edges": [
@@ -1067,6 +1146,16 @@
       "to": {
         "groupId": "ezborzhapdq3625ulnt6vpdm",
         "blockId": "wbsiwxcjr77dzlokwud65hhz"
+      }
+    },
+    {
+      "id": "aus7zg2188ut0s3gk4d9gmiy",
+      "from": {
+        "blockId": "kug8ei3s580oxly3pn8dghbv",
+        "itemId": "qo968idvv80tbvgziynfo5v2"
+      },
+      "to": {
+        "groupId": "ffz2ytw25xmkbdsa28ma9fc4"
       }
     }
   ],
@@ -1357,6 +1446,21 @@
     {
       "id": "vqw8v2ehzj1w42w08emze7g3k",
       "name": "Adicionais",
+      "isSessionVariable": true
+    },
+    {
+      "id": "v41edm07sypm7l5feadtsu5o",
+      "name": "Remarcacao.Indisponivel",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vvu0tv8bxmv1lk3xar8fg2os",
+      "name": "Remarcacao.Indisponivel.Motivo",
+      "isSessionVariable": true
+    },
+    {
+      "id": "v36k93to6jq6t8tvqu104f3u",
+      "name": "Remarcacao.Indisponivel.Mensagem",
       "isSessionVariable": true
     }
   ],
