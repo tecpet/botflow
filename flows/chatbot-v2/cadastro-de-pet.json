@@ -723,6 +723,30 @@
           ]
         },
         {
+          "id": "e0dtxawreiuy1wm1tnuh3aua",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vkc32a9iqbvax74yqiy5b4ai9",
+            "type": "Empty"
+          }
+        },
+        {
+          "id": "r82d4mmfyvuc21vfwaely14i",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vf6nizzxj9u58siu7aw544kc9",
+            "type": "Empty"
+          }
+        },
+        {
+          "id": "yx3vntw2031vizql3h0dd1hx",
+          "type": "Set variable",
+          "options": {
+            "variableId": "vpmgjfk5l0vf7bp7fevv2y081",
+            "type": "Empty"
+          }
+        },
+        {
           "id": "sb2osk6s239c8xm3zsw5wm0i",
           "type": "tecpet",
           "options": {
@@ -1776,6 +1800,11 @@
     {
       "id": "vh6c2faz05340bmfxnk2l5uhq",
       "name": "Raca.Nao.Aceita.Mensagem",
+      "isSessionVariable": true
+    },
+    {
+      "id": "vf6nizzxj9u58siu7aw544kc9",
+      "name": "Pet.Peso",
       "isSessionVariable": true
     }
   ],
