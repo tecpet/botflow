@@ -6,10 +6,10 @@ import {
   TecpetSDK,
 } from "@tec.pet/tecpet-sdk";
 import { createAction, option } from "@typebot.io/forge";
-import { format, parse } from "date-fns";
 import { auth } from "../../../auth";
 import { baseOptions, tecpetDefaultBaseUrl } from "../../../constants";
 import { logHandler } from "../../../helpers/logger";
+import { normalizePetBirthDate } from "../../../helpers/petBirthDate";
 
 export const editPet = createAction({
   auth,
@@ -120,12 +120,17 @@ export const EditPetHandler = async ({
     logHandler("editPet", { shopId: Number(options.shopId), petId: Number(options.petId), weight: body.weight, genre: body.genre, hair: body.hair, size: body.size, hasBirthDate: Boolean(options.petBirthDate) });
 
     if (options.petBirthDate) {
-      const parsedBirthDate = parse(
-        options.petBirthDate as string,
-        "dd/MM/yyyy",
-        new Date(),
-      );
-      body.birthDate = format(parsedBirthDate, "yyyy-MM-dd");
+      const birthDate = normalizePetBirthDate(options.petBirthDate);
+      if (birthDate) {
+        body.birthDate = birthDate;
+      } else {
+        logHandler("editPet", {
+          birthDateRejected: true,
+          rawBirthDate: String(options.petBirthDate).slice(0, 40),
+          reason:
+            "data de nascimento fora de dd/MM/yyyy e yyyy-MM-dd ou inexistente; o pet é salvo sem ela",
+        });
+      }
     }
 
     logHandler("editPet", { parsedBirthDate: body.birthDate ?? null });
