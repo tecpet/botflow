@@ -226,6 +226,20 @@ export const getAvailableTimes = createAction({
       helperText:
         'Recebe true quando os horários são restritos e outro profissional ativo atende alguma das categorias. Use para oferecer "VER OUTROS PROFISSIONAIS": com um profissional só, a opção mostraria os mesmos horários.',
     }),
+    rescheduleUnavailable: option.string.layout({
+      label: "Agendamento não pode mais ser remarcado",
+      placeholder: "Selecione",
+      inputType: "variableDropdown",
+      helperText:
+        'Recebe true quando a remarcação foi pedida para um agendamento que não está mais aberto e futuro (cancelado, em atendimento, concluído ou com a data passada). Nesse caso o bloco também grava "sem horários". Use para avisar o cliente e voltar à lista de agendamentos.',
+    }),
+    rescheduleUnavailableReason: option.string.layout({
+      label: "Motivo de não poder remarcar",
+      placeholder: "Selecione",
+      inputType: "variableDropdown",
+      helperText:
+        "CANCELED: o agendamento foi cancelado. FINISHED: está em atendimento ou já foi concluído. PAST: a data já passou. Vazio quando a remarcação não foi barrada.",
+    }),
   }),
   getSetVariableIds: ({
     availableTimes,
@@ -239,6 +253,8 @@ export const getAvailableTimes = createAction({
     restrictedToEmployees,
     restrictedEmployeeNames,
     otherEmployeesAvailable,
+    rescheduleUnavailable,
+    rescheduleUnavailableReason,
   }) => {
     const variables = [];
 
@@ -265,6 +281,11 @@ export const getAvailableTimes = createAction({
 
     if (otherEmployeesAvailable) variables.push(otherEmployeesAvailable);
 
+    if (rescheduleUnavailable) variables.push(rescheduleUnavailable);
+
+    if (rescheduleUnavailableReason)
+      variables.push(rescheduleUnavailableReason);
+
     return variables;
   },
 });
@@ -288,21 +309,75 @@ const NO_RESCHEDULE_EMPLOYEE_OUTPUTS: RescheduleEmployeeOutputs = {
 };
 
 /**
- * Grava as saídas do profissional da remarcação (troca e restrição), inclusive
- * quando não houve troca nem restrição. As variáveis duram a sessão inteira: um
- * `true` deixado por uma busca anterior faria o fluxo avisar uma troca que não
- * aconteceu, ou oferecer "VER OUTROS PROFISSIONAIS" num agendamento novo.
+ * Por que um agendamento pedido para remarcação não pode mais ser remarcado.
+ * Vazio quando a remarcação não foi barrada.
  */
-const setRescheduleEmployeeOutputs = (
-  variables: { set: (values: { id: string; value: unknown }[]) => void },
+type RescheduleUnavailableReason = "CANCELED" | "FINISHED" | "PAST" | "";
+
+const FINISHED_STATUSES = new Set<Status>([
+  Status.RECEIVED,
+  Status.IN_SERVICE,
+  Status.DONE,
+  Status.DELIVERED,
+]);
+
+const resolveRescheduleUnavailableReason = (
+  status: Status | undefined,
+  isUpcoming: boolean,
+): RescheduleUnavailableReason => {
+  if (status === Status.REMOVED) return "CANCELED";
+
+  if (status && FINISHED_STATUSES.has(status)) return "FINISHED";
+
+  if (!isUpcoming) return "PAST";
+
+  return "";
+};
+
+type BlockVariables = {
+  set: (values: { id: string; value: unknown }[]) => void;
+};
+
+/**
+ * Grava as saídas opcionais (profissional da remarcação e remarcação barrada),
+ * inclusive quando não houve troca, restrição ou bloqueio. As variáveis duram a
+ * sessão inteira: um `true` deixado por uma busca anterior faria o fluxo avisar
+ * uma troca que não aconteceu, oferecer "VER OUTROS PROFISSIONAIS" num
+ * agendamento novo ou dizer que um agendamento não pode ser remarcado.
+ */
+const setOptionalOutputs = (
+  variables: BlockVariables,
   options: Record<string, unknown>,
-  outputs: RescheduleEmployeeOutputs,
+  outputs: Record<string, unknown>,
 ) => {
   for (const [optionKey, value] of Object.entries(outputs)) {
     const variableId = options[optionKey];
 
     if (variableId) variables.set([{ id: variableId as string, value }]);
   }
+};
+
+/**
+ * Sai pelo ramo de "sem horários disponíveis" que o fluxo já tem. Usado quando
+ * não há o que buscar e quando o handler falha.
+ */
+const setNoTimesOutputs = (
+  variables: BlockVariables,
+  options: Record<string, unknown>,
+  rescheduleUnavailableReason: RescheduleUnavailableReason,
+) => {
+  variables.set([
+    { id: options.noTimesAvailable as string, value: true },
+    { id: options.availableTimes as string, value: [] },
+    // Nunca deixar indefinida: indefinido faz a condition do fluxo cair no
+    // ramo errado e oferecer "seguir sem o leva e traz" onde não há agenda.
+    { id: options.noTimesAvailableForTakeAndBring as string, value: false },
+  ]);
+  setOptionalOutputs(variables, options, {
+    ...NO_RESCHEDULE_EMPLOYEE_OUTPUTS,
+    rescheduleUnavailable: rescheduleUnavailableReason !== "",
+    rescheduleUnavailableReason,
+  });
 };
 export const GetAvailableTimesHandler = async ({
   credentials,
@@ -426,6 +501,10 @@ export const GetAvailableTimesHandler = async ({
     // ofereceria: do mesmo pet, em aberto e ainda por vir.
     let rescheduleBooking: PaGetBookingResponse | null = null;
 
+    // Preenchido quando o agendamento existe mas não é remarcável. Só vira
+    // saída quando também não há serviço escolhido (ver mais abaixo).
+    let rescheduleUnavailableReason: RescheduleUnavailableReason = "";
+
     if (candidateBookingId !== null) {
       try {
         const booking = await tecpetSdk.booking.get(
@@ -445,6 +524,11 @@ export const GetAvailableTimesHandler = async ({
 
         if (isOpen && isSamePet && isUpcoming) {
           rescheduleBooking = booking;
+        } else {
+          rescheduleUnavailableReason = resolveRescheduleUnavailableReason(
+            booking?.status,
+            isUpcoming,
+          );
         }
 
         logHandler("getAvailableTimes", {
@@ -455,6 +539,7 @@ export const GetAvailableTimesHandler = async ({
           isOpen,
           isSamePet,
           isUpcoming,
+          rescheduleUnavailableReason,
         });
       } catch (error) {
         // Agendamento inexistente, de outra loja ou API fora: tratamos como
@@ -479,14 +564,39 @@ export const GetAvailableTimesHandler = async ({
       rawBookingId,
     });
 
+    // Serviço escolhido no agendamento novo; `null` na remarcação.
+    const parsedSelectedService = rescheduleBooking
+      ? null
+      : safeJsonParse<ServiceOptionType | null>(options.selectedService, null);
+    const selectedService: ServiceOptionType | null =
+      parsedSelectedService && Number(parsedSelectedService.id) > 0
+        ? parsedSelectedService
+        : null;
+
+    // Sem agendamento remarcável e sem serviço escolhido não há o que buscar.
+    // É o caso da remarcação em "Meus agendamentos": a lista é montada com o
+    // resumo carregado na entrada do fluxo, e até o cliente tocar em
+    // "Reagendar" o agendamento pode ter sido cancelado, atendido ou ter
+    // passado. Esse fluxo não preenche o serviço escolhido, e o JSON.parse dele
+    // derrubava o handler com `"undefined" is not valid JSON` (TP-6552).
+    if (!rescheduleBooking && !selectedService) {
+      logHandler("getAvailableTimes", {
+        missingSelectedService: true,
+        candidateBookingId,
+        rescheduleUnavailable: rescheduleUnavailableReason !== "",
+        rescheduleUnavailableReason,
+      });
+
+      setNoTimesOutputs(variables, options, rescheduleUnavailableReason);
+
+      return;
+    }
+
     let services: number[] = [];
     let combos: number[] = [];
 
     let selectedAdditionalIds: number[] = [];
     let groomAdditionalIds: number[] = [];
-
-    // Serviço escolhido no agendamento novo; `null` na remarcação.
-    let selectedService: ServiceOptionType | null = null;
 
     if (rescheduleBooking) {
       // Lê do próprio agendamento em vez de `servicesIds`. Aquela variável tem
@@ -500,16 +610,10 @@ export const GetAvailableTimesHandler = async ({
       combos = (rescheduleBooking.combos ?? []).map((combo) =>
         Number(combo.id),
       );
-    } else {
-      const parsedSelectedService: ServiceOptionType = JSON.parse(
-        options.selectedService as string,
-      );
+    } else if (selectedService) {
+      const selectedId = Number(selectedService.id);
 
-      selectedService = parsedSelectedService;
-
-      const selectedId = Number(parsedSelectedService.id);
-
-      if (parsedSelectedService.type === "COMBO") {
+      if (selectedService.type === "COMBO") {
         combos = [selectedId];
       } else {
         services = [selectedId];
@@ -867,7 +971,11 @@ export const GetAvailableTimesHandler = async ({
     variables.set([
       { id: options.groomAdditionalIds as string, value: groomAdditionalIds },
     ]);
-    setRescheduleEmployeeOutputs(variables, options, rescheduleEmployeeOutputs);
+    setOptionalOutputs(variables, options, {
+      ...rescheduleEmployeeOutputs,
+      rescheduleUnavailable: false,
+      rescheduleUnavailableReason: "",
+    });
   } catch (error) {
     console.error(error);
 
@@ -887,18 +995,7 @@ export const GetAvailableTimesHandler = async ({
       error: (error as Error)?.message,
     });
 
-    variables.set([
-      { id: options.noTimesAvailable as string, value: true },
-      { id: options.availableTimes as string, value: [] },
-      // Nunca deixar indefinida: indefinido faz a condition do fluxo cair no
-      // ramo errado e oferecer "seguir sem o leva e traz" onde não há agenda.
-      { id: options.noTimesAvailableForTakeAndBring as string, value: false },
-    ]);
-    setRescheduleEmployeeOutputs(
-      variables,
-      options,
-      NO_RESCHEDULE_EMPLOYEE_OUTPUTS,
-    );
+    setNoTimesOutputs(variables, options, "");
   }
 };
 
